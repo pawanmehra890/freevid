@@ -1,0 +1,148 @@
+import React from "react";
+import { notFound } from "next/navigation";
+import { Metadata } from "next";
+import SiteHeader from "@/components/layout/SiteHeader";
+import Footer from "@/components/layout/Footer";
+import ToolShell from "@/components/tools/ToolShell";
+import FaqAccordion from "@/components/content/FaqAccordion";
+import RelatedTools from "@/components/content/RelatedTools";
+import { TOOL_ROUTES } from "@/config/routes";
+
+interface PageProps {
+  params: {
+    "tool-slug": string;
+  };
+}
+
+export async function generateStaticParams() {
+  return Object.keys(TOOL_ROUTES).map((slug) => ({
+    "tool-slug": slug,
+  }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const slug = params["tool-slug"];
+  const config = TOOL_ROUTES[slug];
+
+  if (!config) {
+    return {
+      title: "Tool Not Found | FreeVid",
+    };
+  }
+
+  const platformLabel =
+    config.platform === "general" ? "Downloader" : config.platform.toUpperCase();
+
+  return {
+    title: config.metadata.title,
+    description: config.metadata.description,
+    keywords: [
+      config.name,
+      ...(config.platform !== "general"
+        ? [`${config.platform} video downloader`, `${config.platform} downloader`]
+        : ["online video downloader"]),
+      "FreeVid",
+      "download HD video",
+    ],
+    alternates: {
+      canonical: config.metadata.canonicalPath,
+    },
+    openGraph: {
+      title: config.metadata.title,
+      description: config.metadata.description,
+      url: config.metadata.canonicalPath,
+      type: "website",
+      siteName: "FreeVid",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: config.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: config.metadata.title,
+      description: config.metadata.description,
+      images: ["/opengraph-image"],
+    },
+  };
+}
+
+export default function ToolDetailPage({ params }: PageProps) {
+  const slug = params["tool-slug"];
+  const config = TOOL_ROUTES[slug];
+
+  if (!config) {
+    notFound();
+  }
+
+  const softwareSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: config.name,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Web",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    description: config.metadata.description,
+  };
+
+  const faqSchema =
+    config.faqs && config.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: config.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <SiteHeader />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+
+      <main className="flex-1 py-8 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-10 sm:space-y-12">
+        {/* Breadcrumbs */}
+        <nav className="text-xs text-zinc-600 flex items-center gap-2 flex-wrap">
+          <a href="/" className="hover:text-zinc-900 transition-colors">Home</a>
+          <span>/</span>
+          <a
+            href={TOOL_ROUTES[config.platform] ? `/${config.platform}/` : "/"}
+            className="hover:text-zinc-900 transition-colors"
+          >
+            {config.platform === "general" ? "Downloaders" : config.platform.toUpperCase()}
+          </a>
+          <span>/</span>
+          <span className="text-emerald-700 font-semibold">{config.name}</span>
+        </nav>
+
+        {/* Interactive Tool Shell */}
+        <ToolShell config={config} />
+
+        {/* Related Tools */}
+        <RelatedTools currentSlug={config.slug} relatedSlugs={config.relatedTools} />
+
+        {/* FAQ Accordion */}
+        <FaqAccordion faqs={config.faqs} />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
