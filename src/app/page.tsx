@@ -262,6 +262,19 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white text-zinc-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "FreeVid",
+            url: "https://www.freevid.in/",
+            description:
+              "Fast, free HD video & 320kbps MP3 downloader for YouTube, YouTube Shorts, Spotify, Instagram Reels, TikTok, Facebook, Pinterest, X, Threads, and Dailymotion.",
+          }),
+        }}
+      />
       <SiteHeader />
 
       {/* Floating Action Toast Notification */}
@@ -374,6 +387,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                 {[
                   { quality: "best", label: "Best (MP4)" },
+                  { quality: "1080p", label: "1080p FHD" },
                   { quality: "720p", label: "720p HD" },
                   { quality: "480p", label: "480p" },
                   { quality: "audio", label: "Audio Only" },

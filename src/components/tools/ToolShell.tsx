@@ -579,6 +579,7 @@ export default function ToolShell({ config }: ToolShellProps) {
               <div className="flex flex-wrap gap-2">
                 {(videoInfo?.formats || [
                   { quality: "best", label: "Best Available (MP4)", hasVideo: true, hasAudio: true },
+                  { quality: "1080p", label: "1080p Full HD", hasVideo: true, hasAudio: true },
                   { quality: "720p", label: "720p HD", hasVideo: true, hasAudio: true },
                   { quality: "480p", label: "480p SD", hasVideo: true, hasAudio: true },
                   { quality: "audio", label: "Audio Only", hasVideo: false, hasAudio: true },

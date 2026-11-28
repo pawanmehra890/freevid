@@ -102,6 +102,48 @@ export default function ToolDetailPage({ params }: PageProps) {
         }
       : null;
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.freevid.in/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: config.platform === "general" ? "Downloaders" : config.platform.toUpperCase(),
+        item: TOOL_ROUTES[config.platform]
+          ? `https://www.freevid.in/${config.platform}/`
+          : "https://www.freevid.in/video-tools/",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: config.name,
+        item: `https://www.freevid.in${config.metadata.canonicalPath}`,
+      },
+    ],
+  };
+
+  const howToSchema =
+    config.instructions && config.instructions.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: `How to use ${config.name}`,
+          description: config.metadata.description,
+          step: config.instructions.map((stepText, idx) => ({
+            "@type": "HowToStep",
+            position: idx + 1,
+            text: stepText,
+          })),
+        }
+      : null;
+
   return (
     <div className="flex flex-col min-h-screen">
       <SiteHeader />
@@ -110,6 +152,16 @@ export default function ToolDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {howToSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+        />
+      )}
       {faqSchema && (
         <script
           type="application/ld+json"

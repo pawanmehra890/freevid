@@ -887,6 +887,256 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     metadata: { title: "Spotify MP3 Downloader - Download Songs in 320kbps | FreeVid", description: "Download Spotify tracks and audio in high-quality MP3 format for free.", canonicalPath: "/spotify-downloader/" }
   },
 
+  "instagram-reels-audio-downloader": {
+    slug: "instagram-reels-audio-downloader",
+    platform: "instagram",
+    name: "Instagram Reels Audio & MP3 Downloader",
+    badge: "MP3 Audio",
+    h1: "Instagram Reels Audio & MP3 Downloader",
+    intro: "Extract trending sounds, background music, and voiceovers from any public Instagram Reel directly as a clean MP3 audio file — free and instant on mobile or desktop.",
+    toolType: "audio",
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP3 Audio", "MP4 Video"],
+    instructions: [
+      "Open Instagram and tap Share → Copy Link on the Reel whose audio you want to save.",
+      "Paste the Reel link into the FreeVid box above and choose Audio Only.",
+      "Click Download to save the MP3 audio track to your phone or computer."
+    ],
+    faqs: [
+      { question: "Can I download only the audio from an Instagram Reel?", answer: "Yes, select Audio Only after pasting the Reel link to save just the sound as an MP3 file." },
+      { question: "Does it work on iPhone and Android?", answer: "Yes, it runs in Safari, Chrome, and all mobile browsers without installing any app." },
+      { question: "Is there any login or watermark?", answer: "No login is required and audio downloads are clean and unlimited." }
+    ],
+    relatedTools: ["instagram-reels-downloader", "spotify-downloader", "tiktok-to-mp3"],
+    metadata: { title: "Instagram Reels Audio Downloader - Save Reel Sound as MP3 | FreeVid", description: "Download trending Instagram Reels audio and background music as MP3 for free.", canonicalPath: "/instagram-reels-audio-downloader/" }
+  },
+
+  "youtube-shorts-to-mp3": {
+    slug: "youtube-shorts-to-mp3",
+    platform: "youtube",
+    name: "YouTube Shorts to MP3 Downloader",
+    badge: "MP3 Audio",
+    h1: "YouTube Shorts to MP3 Audio Downloader",
+    intro: "Convert and download audio from any YouTube Shorts clip into high-quality MP3 format in seconds — works on Android, iPhone, Windows, and Mac.",
+    toolType: "audio",
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP3 Audio", "MP4 (HD)"],
+    instructions: [
+      "Copy the YouTube Shorts URL from the YouTube app or browser.",
+      "Paste the Shorts link above and select Audio Only.",
+      "Click Download to save the MP3 audio directly to your device."
+    ],
+    faqs: [
+      { question: "Can I extract MP3 audio from YouTube Shorts?", answer: "Yes! Paste any YouTube Shorts link and choose Audio Only to download the MP3 track." },
+      { question: "How fast is the conversion?", answer: "Short clips convert and start downloading in just a few seconds." },
+      { question: "Is YouTube Shorts to MP3 free?", answer: "Yes, 100% free with no daily caps or signup." }
+    ],
+    relatedTools: ["youtube-shorts-downloader", "youtube-to-mp3", "spotify-downloader"],
+    metadata: { title: "YouTube Shorts to MP3 Downloader - Free Audio Saver | FreeVid", description: "Download audio and music from YouTube Shorts in high-quality MP3 format.", canonicalPath: "/youtube-shorts-to-mp3/" }
+  },
+
+  "youtube-1080p-downloader": {
+    slug: "youtube-1080p-downloader",
+    platform: "youtube",
+    name: "YouTube 1080p Full HD Downloader",
+    badge: "1080p FHD",
+    h1: "YouTube 1080p Full HD Video Downloader",
+    intro: "Download YouTube videos in crisp 1080p Full HD MP4 with merged audio — fast, clean, and compatible with every phone, tablet, and computer.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP4 (1080p FHD)", "MP4 (720p HD)", "MP3 Audio"],
+    instructions: [
+      "Copy the full YouTube video link from the address bar or Share button.",
+      "Paste the URL above and select 1080p FHD (or Best Available).",
+      "Click Download to save the Full HD MP4 video with sound."
+    ],
+    faqs: [
+      { question: "Does 1080p download include audio?", answer: "Yes, FreeVid automatically merges 1080p video and audio into one ready-to-play MP4 file." },
+      { question: "Can I also choose 720p or 480p?", answer: "Yes, you can pick 1080p, 720p, 480p, or Audio Only depending on your storage and speed." },
+      { question: "Do I need any browser extension?", answer: "No extensions or software installs are required." }
+    ],
+    relatedTools: ["youtube-downloader", "youtube-shorts-downloader", "youtube-to-mp3"],
+    metadata: { title: "YouTube 1080p Video Downloader - Save Full HD MP4 | FreeVid", description: "Download YouTube videos in 1080p Full HD MP4 with audio for free.", canonicalPath: "/youtube-1080p-downloader/" }
+  },
+
+  "x-gif-downloader": {
+    slug: "x-gif-downloader",
+    platform: "x",
+    name: "X (Twitter) GIF Downloader",
+    badge: "GIF / MP4",
+    h1: "X (Twitter) GIF Downloader Online",
+    intro: "Save animated GIFs from any X (Twitter) post as smooth, lightweight MP4 files ready to share on WhatsApp, Instagram, or Discord.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP4 (GIF Loop)"],
+    instructions: [
+      "Open the X (Twitter) post containing the GIF and copy the post link.",
+      "Paste the X/Twitter URL into the box above and click Download.",
+      "Save the MP4 file directly to your camera roll or Downloads folder."
+    ],
+    faqs: [
+      { question: "Why do X/Twitter GIFs download as MP4?", answer: "X stores GIFs internally as looping MP4 videos for sharper quality and smaller file size." },
+      { question: "Can I share the saved file on WhatsApp?", answer: "Yes, MP4 GIF loops play natively in WhatsApp, Telegram, and iMessage." },
+      { question: "Does it work on iPhone Safari?", answer: "Yes, works cleanly on iPhone, Android, Mac, and Windows." }
+    ],
+    relatedTools: ["x-video-tools", "threads-video-download-iphone", "instagram-downloader"],
+    metadata: { title: "X (Twitter) GIF Downloader - Save Twitter GIFs Free | FreeVid", description: "Download animated GIFs from X (Twitter) posts in seconds for free.", canonicalPath: "/x-gif-downloader/" }
+  },
+
+  "facebook-reels-downloader": {
+    slug: "facebook-reels-downloader",
+    platform: "facebook",
+    name: "Facebook Reels Video Downloader",
+    badge: "HD Reels",
+    h1: "Facebook Reels Downloader HD",
+    intro: "Download public Facebook Reels and Watch videos in HD 1080p or 720p MP4 with full sound and zero watermarks.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP4 (1080p / 720p)", "Audio Only"],
+    instructions: [
+      "Open the Facebook Reel, tap Share, and select Copy Link.",
+      "Paste the link into the FreeVid input bar above and pick your quality.",
+      "Click Download to save the Facebook Reel to your device."
+    ],
+    faqs: [
+      { question: "Can I download Facebook Reels in HD?", answer: "Yes, FreeVid saves public Facebook Reels in up to 1080p MP4 with audio." },
+      { question: "Do I need to log into Facebook on FreeVid?", answer: "No, never enter your Facebook password — just paste public Reel links." },
+      { question: "Can I save Facebook Reels as audio?", answer: "Yes, choose Audio Only to download just the soundtrack." }
+    ],
+    relatedTools: ["facebook-video-tools", "instagram-reels-downloader", "tiktok-without-watermark"],
+    metadata: { title: "Facebook Reels Downloader - Save FB Reels in HD MP4 | FreeVid", description: "Download Facebook Reels videos in HD MP4 with audio for free.", canonicalPath: "/facebook-reels-downloader/" }
+  },
+
+  "pinterest-idea-pin-downloader": {
+    slug: "pinterest-idea-pin-downloader",
+    platform: "pinterest",
+    name: "Pinterest Idea Pin Video Downloader",
+    badge: "HD Pins",
+    h1: "Pinterest Idea Pin Video Downloader",
+    intro: "Save Pinterest Idea Pins and vertical video pins in crisp HD MP4 directly to your phone or laptop without watermarks.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP4 (HD)"],
+    instructions: [
+      "Open the Pinterest Idea Pin and tap Share → Copy Link.",
+      "Paste the Pinterest URL above and click Download.",
+      "Save the HD MP4 video straight to your device."
+    ],
+    faqs: [
+      { question: "Does this work for Pinterest Idea Pins and short pin links (pin.it)?", answer: "Yes, both full pinterest.com links and shortened pin.it links are supported." },
+      { question: "Are downloaded Pinterest videos watermark-free?", answer: "Yes, FreeVid downloads the clean source MP4 without adding any watermark." },
+      { question: "Can I use it on iPhone and Android?", answer: "Yes, works in any mobile browser without an app." }
+    ],
+    relatedTools: ["pinterest-video-tools", "pinterest-gif-tools", "instagram-reels-downloader"],
+    metadata: { title: "Pinterest Idea Pin Downloader - Save HD Video Pins | FreeVid", description: "Download Pinterest Idea Pins and video pins in HD MP4 without watermark.", canonicalPath: "/pinterest-idea-pin-downloader/" }
+  },
+
+  "threads-video-download-iphone": {
+    slug: "threads-video-download-iphone",
+    platform: "threads",
+    name: "Threads Video Downloader for iPhone",
+    badge: "iOS / Safari",
+    h1: "Download Threads Videos on iPhone & Android",
+    intro: "Save Meta Threads videos directly to your iPhone Files or Photos app using Safari — no third-party iOS app or shortcut setup required.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP4 (HD)"],
+    instructions: [
+      "In the Threads app, tap the Share icon on a video post and choose Copy Link.",
+      "Open FreeVid in Safari, paste the link above, and tap Download.",
+      "Tap Download in the Safari prompt, then save to Photos from the Downloads icon."
+    ],
+    faqs: [
+      { question: "Where do Threads videos save on iPhone?", answer: "Safari saves the MP4 to your Downloads folder in the Files app, where you can tap Share → Save Video to move it to Photos." },
+      { question: "Does it keep the original sound?", answer: "Yes, Threads videos download with full audio." },
+      { question: "Is an Instagram or Threads login needed?", answer: "No login required for public Threads posts." }
+    ],
+    relatedTools: ["threads-video-tools", "instagram-reels-downloader", "x-video-tools"],
+    metadata: { title: "Download Threads Videos on iPhone (Safari) | FreeVid", description: "Save Meta Threads videos to iPhone and Android in HD MP4 for free.", canonicalPath: "/threads-video-download-iphone/" }
+  },
+
+  "tiktok-without-watermark": {
+    slug: "tiktok-without-watermark",
+    platform: "tiktok",
+    name: "TikTok Video Downloader Without Watermark",
+    badge: "No Watermark",
+    h1: "TikTok Video Downloader Without Watermark",
+    intro: "Download TikTok videos in clean HD MP4 without the TikTok logo or username watermark — works fast worldwide on mobile and desktop.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP4 (No Watermark)", "MP3 Audio"],
+    instructions: [
+      "Open TikTok, tap Share on the video, and select Copy Link.",
+      "Paste the TikTok URL into the input box above and choose Best Available.",
+      "Click Download to save the clean, watermark-free MP4 video."
+    ],
+    faqs: [
+      { question: "Does FreeVid remove the TikTok watermark?", answer: "Yes, FreeVid fetches the clean MP4 stream without the bouncing TikTok watermark whenever available." },
+      { question: "Can I download TikTok audio as MP3?", answer: "Yes, simply pick Audio Only to save the TikTok sound as MP3." },
+      { question: "Does it work on iPhone, Android, and PC?", answer: "Yes, FreeVid works in every modern browser with zero app installs." }
+    ],
+    relatedTools: ["tiktok-downloader", "tiktok-to-mp3", "instagram-reels-downloader"],
+    metadata: { title: "TikTok Video Downloader Without Watermark - HD MP4 | FreeVid", description: "Download TikTok videos in HD MP4 without watermark or login for free.", canonicalPath: "/tiktok-without-watermark/" }
+  },
+
+  "spotify-song-downloader-320kbps": {
+    slug: "spotify-song-downloader-320kbps",
+    platform: "spotify",
+    name: "Spotify Song to 320kbps MP3 Downloader",
+    badge: "320kbps MP3",
+    h1: "Spotify Song to 320kbps MP3 Downloader",
+    intro: "Save your favorite Spotify songs and tracks as crisp 320kbps MP3 audio files directly to your phone or computer — no Spotify Premium or software needed.",
+    toolType: "audio",
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP3 (320kbps)"],
+    instructions: [
+      "Open Spotify, tap the three dots on any song, and choose Share → Copy Song Link.",
+      "Paste the Spotify track URL into the box above and click Download.",
+      "Save the 320kbps MP3 file directly to your device."
+    ],
+    faqs: [
+      { question: "What audio quality are Spotify downloads saved in?", answer: "Tracks are saved in high-quality MP3 audio ready for offline playback on any device." },
+      { question: "Do I need Spotify Premium?", answer: "No Spotify login or Premium subscription is required." },
+      { question: "Does it work on Android and iPhone?", answer: "Yes, works directly in Chrome, Safari, and all mobile browsers." }
+    ],
+    relatedTools: ["spotify-downloader", "youtube-to-mp3", "instagram-reels-audio-downloader"],
+    metadata: { title: "Spotify Song Downloader 320kbps MP3 Online | FreeVid", description: "Download Spotify songs in 320kbps MP3 format online for free.", canonicalPath: "/spotify-song-downloader-320kbps/" }
+  },
+
+  "dailymotion-to-mp3": {
+    slug: "dailymotion-to-mp3",
+    platform: "dailymotion",
+    name: "Dailymotion Video to MP3 Downloader",
+    badge: "MP3 Audio",
+    h1: "Dailymotion Video to MP3 Audio Downloader",
+    intro: "Convert Dailymotion videos to clean MP3 audio files or save full HD MP4 videos directly in your browser without any software.",
+    toolType: "audio",
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP3 Audio", "MP4 (HD)"],
+    instructions: [
+      "Copy the Dailymotion video URL from your browser or mobile app.",
+      "Paste the URL above and select Audio Only.",
+      "Click Download to save the MP3 track to your device."
+    ],
+    faqs: [
+      { question: "Can I download both MP3 and MP4 from Dailymotion?", answer: "Yes, select Audio Only for MP3 or Best/1080p/720p for MP4 video." },
+      { question: "Is there a file length limit?", answer: "Short and standard videos convert quickly with no signup needed." },
+      { question: "Is Dailymotion to MP3 free?", answer: "Yes, completely free on mobile and desktop." }
+    ],
+    relatedTools: ["dailymotion-video-tools", "youtube-to-mp3", "spotify-downloader"],
+    metadata: { title: "Dailymotion to MP3 Converter & Audio Downloader | FreeVid", description: "Convert and download Dailymotion videos to MP3 audio for free.", canonicalPath: "/dailymotion-to-mp3/" }
+  },
+
   "video-tools": {
     slug: "video-tools",
     platform: "general",
