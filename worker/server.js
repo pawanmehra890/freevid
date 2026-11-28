@@ -105,15 +105,15 @@ app.post("/download", authMiddleware, async (req, res) => {
     } else if (quality === "1080p") {
       args.push("--merge-output-format", "mp4", "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]/best");
     } else {
-      args.push("--merge-output-format", "mp4", "-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/bestvideo+bestaudio/best");
+      args.push("--merge-output-format", "mp4", "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best");
     }
 
     args.push("--no-playlist", "--no-warnings", "-o", outputTemplate, String(url).trim());
 
     await execFileAsync(getYtDlpBin(), args, {
-      timeout: 120000,
+      timeout: 0,
       env: getEnv(),
-      maxBuffer: 10 * 1024 * 1024,
+      maxBuffer: 50 * 1024 * 1024,
     });
 
     const downloaded = fs

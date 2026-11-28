@@ -240,7 +240,7 @@ export async function POST(request: NextRequest) {
       } else if (quality === "1080p") {
         args.push("-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best");
       } else {
-        args.push("-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/bestvideo+bestaudio/best");
+        args.push("-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best");
       }
     } else {
       if (quality === "720p") {
@@ -258,9 +258,9 @@ export async function POST(request: NextRequest) {
 
     console.log("[yt-dlp] Running:", ytDlp, args.join(" "));
     await execFileAsync(ytDlp, args, {
-      timeout: 55000,
+      timeout: 0,
       env: getYtDlpEnv(),
-      maxBuffer: 10 * 1024 * 1024,
+      maxBuffer: 50 * 1024 * 1024,
     });
 
     const downloadedFile = fs
@@ -274,7 +274,6 @@ export async function POST(request: NextRequest) {
     const filePath = path.join(tmpDir, downloadedFile);
     filePathToClean = filePath;
     const stat = fs.statSync(filePath);
-    const fileBuffer = fs.readFileSync(filePath);
 
     let cleanTitle =
       isSpotify && spotifyTitle
@@ -310,14 +309,33 @@ export async function POST(request: NextRequest) {
     const contentType = contentTypeMap[actualExt] || "application/octet-stream";
     const fileName = `${cleanTitle}.${actualExt}`;
 
-    try {
-      fs.unlinkSync(filePath);
-      filePathToClean = null;
-    } catch {
-      // ignore cleanup errors
-    }
+    const nodeStream = fs.createReadStream(filePath);
+    const webStream = new ReadableStream({
+      start(controller) {
+        nodeStream.on("data", (chunk) => controller.enqueue(chunk));
+        nodeStream.on("end", () => {
+          controller.close();
+          try {
+            fs.unlinkSync(filePath);
+          } catch {}
+        });
+        nodeStream.on("error", (err) => {
+          controller.error(err);
+          try {
+            fs.unlinkSync(filePath);
+          } catch {}
+        });
+      },
+      cancel() {
+        nodeStream.destroy();
+        try {
+          fs.unlinkSync(filePath);
+        } catch {}
+      },
+    });
+    filePathToClean = null;
 
-    return new NextResponse(fileBuffer, {
+    return new NextResponse(webStream, {
       status: 200,
       headers: {
         "Content-Type": contentType,

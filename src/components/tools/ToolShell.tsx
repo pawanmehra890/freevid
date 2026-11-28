@@ -131,34 +131,24 @@ export default function ToolShell({ config }: ToolShellProps) {
     const parsed = parseAndValidateUrl(raw);
     setParsedUrl(parsed);
 
-    // For all supported social video platforms: fetch real metadata from /api/download and let user download real MP4/Audio
+    // For all supported social video platforms: fetch metadata + immediately trigger 1-click download
     if (isSocialVideoPlatform(parsed.platform)) {
-      setIsProcessing(true);
-      setProgress(25);
-      setStatusMessage(`Fetching video details from ${parsed.platform.toUpperCase()}...`);
+      const defaultQuality = config.toolType === "audio" || parsed.platform === "spotify" ? "audio" : "best";
+      setSelectedQuality(defaultQuality);
       setVideoInfo(null);
 
-      try {
-        const resp = await fetch(`/api/download?url=${encodeURIComponent(raw)}`);
-        const data = await resp.json();
+      fetch(`/api/download?url=${encodeURIComponent(raw)}`)
+        .then((r) => r.json())
+        .then((data) => {
+          if (data?.success && data?.video) setVideoInfo(data.video);
+        })
+        .catch(() => {});
 
-        if (resp.ok && data.success && data.video) {
-          setVideoInfo(data.video);
-          setSelectedQuality(config.toolType === "audio" || parsed.platform === "spotify" ? "audio" : "best");
-          setProgress(100);
-          setStatusMessage("Ready! Click Download below to save.");
-        } else {
-          if (parsed.platform === "spotify") setSelectedQuality("audio");
-          setStatusMessage("Detected! Click Download below.");
-        }
-      } catch {
-        setStatusMessage("Video detected! Click Download Video below.");
-      } finally {
-        setIsProcessing(false);
-        setTimeout(() => {
-          document.getElementById("yt-result-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 200);
-      }
+      setTimeout(() => {
+        document.getElementById("yt-result-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 150);
+
+      await handleRealYouTubeDownload(defaultQuality);
       return;
     }
 
@@ -491,14 +481,14 @@ export default function ToolShell({ config }: ToolShellProps) {
       </div>
 
       {/* Main Interactive Studio Container */}
-      <div className="glass-panel rounded-3xl p-4 sm:p-7 shadow-2xl border border-zinc-200 relative overflow-hidden">
+      <div className="glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-7 shadow-2xl border border-zinc-200 relative overflow-hidden">
         
         {/* Background glow orb */}
         <div className="absolute -top-24 -right-24 w-72 h-72 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-green-600/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* URL Downloader Bar (Primary Action) */}
-        <div className="mb-6 sm:mb-8 p-4 sm:p-5 rounded-2xl bg-zinc-50 border border-zinc-200">
+        <div className="mb-5 sm:mb-8 p-3 sm:p-5 rounded-2xl bg-zinc-50 border border-zinc-200">
           <label className="text-[11px] sm:text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2.5 flex items-center justify-between gap-2 flex-wrap">
             <span>Paste Video Link</span>
             <span className="text-[10px] text-zinc-600 font-normal normal-case">YouTube, Spotify, Instagram, TikTok, Facebook, Pinterest, X</span>
@@ -513,18 +503,18 @@ export default function ToolShell({ config }: ToolShellProps) {
               }}
               onKeyDown={(e) => e.key === "Enter" && handleUrlDownload()}
               placeholder="https://youtube.com/shorts/... or Spotify, Instagram, TikTok link"
-              className="flex-1 min-w-0 bg-zinc-50 border border-zinc-300 rounded-xl px-3.5 py-2.5 sm:py-3 text-base sm:text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="flex-1 min-w-0 bg-zinc-50 border border-zinc-300 rounded-xl px-3 sm:px-3.5 py-2.5 sm:py-3 text-base sm:text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
             <button
               type="button"
               onClick={handleUrlDownload}
-              disabled={isProcessing}
+              disabled={isProcessing || isDownloading}
               className="px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-green-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
             >
-              {isProcessing ? (
+              {isProcessing || isDownloading ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Loading...</span>
+                  <span>Downloading...</span>
                 </>
               ) : (
                 <>

@@ -117,7 +117,7 @@ export default function ToolDetailPage({ params }: PageProps) {
         />
       )}
 
-      <main className="flex-1 py-8 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-10 sm:space-y-12">
+      <main className="flex-1 py-6 sm:py-10 px-2 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8 sm:space-y-12">
         {/* Breadcrumbs */}
         <nav className="text-xs text-zinc-600 flex items-center gap-2 flex-wrap">
           <a href="/" className="hover:text-zinc-900 transition-colors">Home</a>

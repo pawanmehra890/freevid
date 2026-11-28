@@ -164,20 +164,23 @@ export default function HomePage() {
     if (isSocialVideoPlatform(parsed.platform)) {
       setActiveTab("hub");
       setYtVideoInfo(null);
-      setSelectedQuality(parsed.platform === "spotify" ? "audio" : "best");
-      showToast(`Fetching ${parsed.platform.toUpperCase()} details...`);
-      try {
-        const resp = await fetch(`/api/download?url=${encodeURIComponent(raw)}`);
-        const data = await resp.json();
-        if (resp.ok && data.success && data.video) {
-          setYtVideoInfo(data.video);
-        }
-      } catch {
-        // fallback to embed/thumbnail
-      }
+      const defaultQuality = parsed.platform === "spotify" ? "audio" : "best";
+      setSelectedQuality(defaultQuality);
+
+      // Fetch metadata in parallel so title + embed appear
+      fetch(`/api/download?url=${encodeURIComponent(raw)}`)
+        .then((r) => r.json())
+        .then((data) => {
+          if (data?.success && data?.video) setYtVideoInfo(data.video);
+        })
+        .catch(() => {});
+
       setTimeout(() => {
         document.getElementById("youtube-result-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 200);
+      }, 150);
+
+      // Immediately start the real 1-click download
+      await handleRealYouTubeVideoDownload(raw, defaultQuality);
     } else if (parsed.platform === "youtube") {
       showToast("Could not extract YouTube video ID. Please check the link.");
     } else {
@@ -269,7 +272,7 @@ export default function HomePage() {
         </div>
       )}
 
-      <main className="flex-1 pb-16 px-3 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-10">
+      <main className="flex-1 pb-16 px-2 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-8 sm:space-y-10">
         
         {/* Hero Banner */}
         <div className="text-center pt-6 sm:pt-10 space-y-2.5">
@@ -293,7 +296,7 @@ export default function HomePage() {
         {/* ======================================================== */}
         {/* DOWNLOADER HUB                                           */}
         {/* ======================================================== */}
-        <div className="rounded-3xl p-4 sm:p-6 border border-emerald-200/80 shadow-xl shadow-emerald-950/5 relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/20 to-white">
+        <div className="rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-emerald-200/80 shadow-xl shadow-emerald-950/5 relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/20 to-white">
           
           <div className="flex items-center justify-between pb-3.5 border-b border-zinc-200/80">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -318,7 +321,7 @@ export default function HomePage() {
           {/* Search Bar with Download Button */}
           <div className="mt-4">
             <div className="flex flex-col sm:flex-row gap-2.5">
-              <div className="flex-1 min-w-0 bg-white rounded-xl px-3.5 py-2.5 sm:py-3 border border-emerald-200 shadow-inner flex items-center gap-2 focus-within:ring-2 focus-within:ring-emerald-500/40">
+              <div className="flex-1 min-w-0 bg-white rounded-xl px-2.5 sm:px-3.5 py-2.5 sm:py-3 border border-emerald-200 shadow-inner flex items-center gap-2 focus-within:ring-2 focus-within:ring-emerald-500/40">
                 <LinkIcon className="w-4 h-4 text-emerald-600 shrink-0" />
                 <input
                   type="url"
@@ -338,15 +341,24 @@ export default function HomePage() {
                 disabled={isProcessing}
                 className="px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-green-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-1.5 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
               >
-                <Download className="w-4 h-4" />
-                <span>Download</span>
+                {isProcessing ? (
+                  <>
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    <span>Downloading...</span>
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-4 h-4" />
+                    <span>Download</span>
+                  </>
+                )}
               </button>
             </div>
           </div>
 
           {/* REAL SOCIAL VIDEO DETECTION CARD */}
           {parsedUrlResult && isSocialVideoPlatform(parsedUrlResult.platform) && (
-            <div id="youtube-result-card" className="mt-6 p-5 rounded-2xl bg-zinc-50 border border-emerald-200 shadow-xl space-y-4 animate-in fade-in slide-in-from-top-2">
+            <div id="youtube-result-card" className="mt-5 p-3 sm:p-5 rounded-2xl bg-zinc-50 border border-emerald-200 shadow-xl space-y-4 animate-in fade-in slide-in-from-top-2">
               {/* Header */}
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
