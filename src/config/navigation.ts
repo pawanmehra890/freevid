@@ -69,6 +69,7 @@ export const FOOTER_LINKS = {
   ],
   trust: [
     { label: "About Us", href: "/about/" },
+    { label: "Contact Us", href: "/contact/" },
     { label: "Privacy Policy", href: "/privacy-policy/" },
     { label: "Terms & Conditions", href: "/terms/" },
     { label: "Copyright / DMCA", href: "/copyright/" },

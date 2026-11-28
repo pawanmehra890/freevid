@@ -792,38 +792,50 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     slug: "threads-video-tools",
     platform: "threads",
     name: "Threads Video Downloader",
+    badge: "HD MP4",
     h1: "Threads Video Downloader",
-    intro: "Download videos from Meta Threads in HD MP4 format.",
+    intro: "Download public videos and clips from Meta Threads in HD MP4 format directly to your phone or computer with no watermark and no login.",
     toolType: "platform-info",
     capability: "official_embed_only",
     inputModes: ["authorized_direct_url"],
-    outputFormats: ["MP4 (HD)"],
+    outputFormats: ["MP4 (HD)", "Audio"],
     instructions: [
-      "Copy the Threads post link.",
-      "Paste it into the input box above and click Download."
+      "Open the Threads app or website and copy the link of the public post containing the video.",
+      "Paste the Threads URL into the input box above and click Download.",
+      "Choose your preferred quality (Best Available, 1080p, or 720p) and save the MP4 file."
     ],
-    faqs: [{ question: "Can I download Threads videos on mobile?", answer: "Yes, FreeVid works on iPhone, Android, Mac, and Windows browsers." }],
-    relatedTools: ["instagram-downloader", "x-video-tools"],
-    metadata: { title: "Threads Video Downloader | FreeVid", description: "Download Threads videos in HD MP4.", canonicalPath: "/threads-video-tools/" }
+    faqs: [
+      { question: "Can I download Threads videos on mobile?", answer: "Yes, FreeVid works on iPhone (Safari), Android (Chrome), Mac, and Windows browsers without installing an app." },
+      { question: "Are Threads videos saved with sound?", answer: "Yes, all Threads MP4 downloads include original audio in sync." },
+      { question: "Is FreeVid Threads Downloader free?", answer: "Yes, it is 100% free with unlimited downloads and no signup required." }
+    ],
+    relatedTools: ["instagram-downloader", "x-video-tools", "tiktok-downloader"],
+    metadata: { title: "Threads Video Downloader - Save HD MP4 | FreeVid", description: "Download Meta Threads videos in HD MP4 with audio for free.", canonicalPath: "/threads-video-tools/" }
   },
 
   "dailymotion-video-tools": {
     slug: "dailymotion-video-tools",
     platform: "dailymotion",
     name: "Dailymotion Video Downloader",
+    badge: "HD MP4",
     h1: "Dailymotion Video Downloader",
-    intro: "Save Dailymotion videos in HD MP4 or audio format.",
+    intro: "Save Dailymotion videos in HD 1080p, 720p, or 480p MP4 format, or extract audio tracks directly in your browser.",
     toolType: "platform-info",
     capability: "official_embed_only",
     inputModes: ["authorized_direct_url"],
     outputFormats: ["MP4 (HD)", "Audio"],
     instructions: [
-      "Copy the Dailymotion video URL.",
-      "Paste it above and click Download."
+      "Copy the Dailymotion video URL from your browser address bar or share menu.",
+      "Paste the link into the FreeVid box above and select your desired quality.",
+      "Click Download to save the MP4 or audio file directly to your device."
     ],
-    faqs: [{ question: "What qualities are supported?", answer: "FreeVid supports Best Available, 1080p, 720p, 480p, and Audio Only." }],
-    relatedTools: ["youtube-downloader", "facebook-video-tools"],
-    metadata: { title: "Dailymotion Video Downloader | FreeVid", description: "Download Dailymotion videos in HD MP4.", canonicalPath: "/dailymotion-video-tools/" }
+    faqs: [
+      { question: "What qualities are supported for Dailymotion?", answer: "FreeVid supports Best Available, 1080p, 720p, 480p MP4, and Audio Only." },
+      { question: "Do I need an account or browser extension?", answer: "No, FreeVid works online with zero registration or software installation." },
+      { question: "Does it work on Android and iPhone?", answer: "Yes, you can download Dailymotion videos on both mobile and desktop browsers." }
+    ],
+    relatedTools: ["youtube-downloader", "facebook-video-tools", "x-video-tools"],
+    metadata: { title: "Dailymotion Video Downloader - Save HD MP4 | FreeVid", description: "Download Dailymotion videos in HD MP4 or audio for free.", canonicalPath: "/dailymotion-video-tools/" }
   },
 
   "x-video-tools": {
@@ -832,19 +844,23 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     name: "X (Twitter) Video Downloader",
     badge: "HD MP4",
     h1: "X (Twitter) Video Downloader",
-    intro: "Download videos and GIFs from X (Twitter) posts in HD MP4.",
+    intro: "Download videos and animated GIFs from X (Twitter) posts in crisp HD MP4 format with full audio and zero watermarks.",
     toolType: "platform-info",
     capability: "official_embed_only",
     inputModes: ["authorized_direct_url"],
     outputFormats: ["MP4 (HD)", "Audio"],
     instructions: [
-      "Copy the X / Twitter post URL.",
-      "Paste it into the box above and click Download.",
-      "Choose your quality and save the MP4 file."
+      "Open the X (Twitter) post and tap Share → Copy link to post.",
+      "Paste the post URL into the box above and choose your preferred resolution.",
+      "Click Download to save the HD MP4 video directly to your device."
     ],
-    faqs: [{ question: "Can I download X (Twitter) videos in HD?", answer: "Yes, FreeVid downloads the highest resolution MP4 available on the post." }],
+    faqs: [
+      { question: "Can I download X (Twitter) videos in HD?", answer: "Yes, FreeVid downloads the highest resolution MP4 available on the post, up to 1080p." },
+      { question: "Can I save Twitter GIFs too?", answer: "Yes, X/Twitter GIF posts are saved as lightweight MP4 files ready to share." },
+      { question: "Does it work on iPhone and Android?", answer: "Yes, it works in Safari, Chrome, and all modern mobile browsers." }
+    ],
     relatedTools: ["spotify-downloader", "instagram-downloader", "tiktok-downloader"],
-    metadata: { title: "X (Twitter) Video Downloader - Save HD MP4 | FreeVid", description: "Download X and Twitter videos in HD MP4 for free.", canonicalPath: "/x-video-tools/" }
+    metadata: { title: "X (Twitter) Video Downloader - Save HD MP4 | FreeVid", description: "Download X and Twitter videos and GIFs in HD MP4 for free.", canonicalPath: "/x-video-tools/" }
   },
 
   "spotify-downloader": {
