@@ -65,6 +65,14 @@ export default function ToolShell({ config }: ToolShellProps) {
   const [selectedQuality, setSelectedQuality] = useState<string>("best");
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState("");
+  const [downloadPct, setDownloadPct] = useState(0);
+  const [downloadedBytes, setDownloadedBytes] = useState(0);
+  const [downloadedMedia, setDownloadedMedia] = useState<{
+    url: string;
+    blob: Blob;
+    filename: string;
+    isAudio: boolean;
+  } | null>(null);
 
   // Execution states
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -131,22 +139,11 @@ export default function ToolShell({ config }: ToolShellProps) {
     const parsed = parseAndValidateUrl(raw);
     setParsedUrl(parsed);
 
-    // For all supported social video platforms: fetch metadata + immediately trigger 1-click download
+    // For all supported social video platforms: immediately trigger 1-click download without jumping scroll
     if (isSocialVideoPlatform(parsed.platform)) {
       const defaultQuality = config.toolType === "audio" || parsed.platform === "spotify" ? "audio" : "best";
       setSelectedQuality(defaultQuality);
       setVideoInfo(null);
-
-      fetch(`/api/download?url=${encodeURIComponent(raw)}`)
-        .then((r) => r.json())
-        .then((data) => {
-          if (data?.success && data?.video) setVideoInfo(data.video);
-        })
-        .catch(() => {});
-
-      setTimeout(() => {
-        document.getElementById("yt-result-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 150);
 
       await handleRealYouTubeDownload(defaultQuality);
       return;
@@ -216,15 +213,51 @@ export default function ToolShell({ config }: ToolShellProps) {
     }, 1400);
   };
 
-  // Download actual YouTube video / audio via /api/download
+  const handleSaveDownloadedMedia = async () => {
+    if (!downloadedMedia) return;
+    const { url, blob, filename } = downloadedMedia;
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (isMobile && typeof navigator.share === "function") {
+      try {
+        const file = new File([blob], filename, { type: blob.type || "video/mp4" });
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: filename });
+          return;
+        }
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") return;
+      }
+    }
+
+    triggerBrowserFileDownload(url, filename);
+  };
+
+  // Download actual video / audio via /api/download
   const handleRealYouTubeDownload = async (qualityOverride?: string) => {
+    if (isDownloading) return;
     const raw = urlInput.trim();
     if (!raw) return;
+
+    if (downloadedMedia?.url) {
+      URL.revokeObjectURL(downloadedMedia.url);
+      setDownloadedMedia(null);
+    }
 
     const qualityToUse = qualityOverride || selectedQuality || "best";
     setIsDownloading(true);
     setErrorMessage(null);
-    setDownloadProgress(`Downloading from ${parsedUrl?.platform?.toUpperCase() || "platform"}... please wait`);
+    setDownloadPct(8);
+    setDownloadedBytes(0);
+    setDownloadProgress(`Preparing ${parsedUrl?.platform?.toUpperCase() || "media"} download...`);
+
+    let currentPct = 8;
+    const ticker = setInterval(() => {
+      if (currentPct < 88) {
+        currentPct = Math.min(88, currentPct + Math.max(1, Math.round((90 - currentPct) * 0.12)));
+        setDownloadPct(currentPct);
+      }
+    }, 600);
 
     try {
       const resp = await fetch("/api/download", {
@@ -238,19 +271,64 @@ export default function ToolShell({ config }: ToolShellProps) {
         throw new Error(errData.error || "Failed to download video");
       }
 
-      setDownloadProgress("Preparing file for your device...");
-      const blob = await resp.blob();
+      clearInterval(ticker);
+      setDownloadProgress("Downloading media...");
+
+      const contentLength = Number(resp.headers.get("Content-Length") || 0);
+      const chunks: BlobPart[] = [];
+      let received = 0;
+
+      if (resp.body) {
+        const reader = resp.body.getReader();
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (value) {
+            chunks.push(value);
+            received += value.byteLength;
+            setDownloadedBytes(received);
+
+            if (contentLength > 0) {
+              currentPct = Math.min(99, Math.max(currentPct, Math.round((received / contentLength) * 99)));
+            } else {
+              currentPct = Math.min(99, currentPct + Math.max(0.5, (99 - currentPct) * 0.15));
+            }
+            setDownloadPct(Math.round(currentPct));
+          }
+        }
+      } else {
+        const fallbackBlob = await resp.blob();
+        chunks.push(fallbackBlob);
+        received = fallbackBlob.size;
+        setDownloadedBytes(received);
+      }
+
+      setDownloadPct(100);
+      setDownloadProgress("Finalizing file...");
+
+      const contentType = resp.headers.get("Content-Type") || "application/octet-stream";
+      const blob = new Blob(chunks, { type: contentType });
       const blobUrl = URL.createObjectURL(blob);
 
       const headerFilename = resp.headers.get("X-Video-Filename");
-      const ext = qualityToUse === "audio" ? "m4a" : "mp4";
-      const cleanTitle = (videoInfo?.title || parsedUrl?.title || "youtube_video")
+      const ext = qualityToUse === "audio" ? "mp3" : "mp4";
+      const cleanTitle = (videoInfo?.title || parsedUrl?.title || "freevid_media")
         .replace(/[^a-zA-Z0-9_\-\s]/g, "")
         .replace(/\s+/g, "_")
         .substring(0, 60);
       const filename = headerFilename ? decodeURIComponent(headerFilename) : `${cleanTitle}.${ext}`;
 
-      triggerBrowserFileDownload(blobUrl, filename);
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      setDownloadedMedia({
+        url: blobUrl,
+        blob,
+        filename,
+        isAudio: qualityToUse === "audio",
+      });
+
+      if (!isMobile) {
+        triggerBrowserFileDownload(blobUrl, filename);
+      }
 
       saveDownloadItem({
         id: `dl-${Date.now()}`,
@@ -274,14 +352,16 @@ export default function ToolShell({ config }: ToolShellProps) {
         colors: ["#10b981", "#7c3aed", "#3b82f6"],
       });
 
-      setDownloadProgress("Downloaded successfully!");
-      setTimeout(() => setDownloadProgress(""), 4000);
+      setDownloadProgress("");
     } catch (err: unknown) {
+      clearInterval(ticker);
       const msg = err instanceof Error ? err.message : "Download failed";
       setErrorMessage(msg);
       setDownloadProgress("");
     } finally {
       setIsDownloading(false);
+      setDownloadPct(0);
+      setDownloadedBytes(0);
     }
   };
 
@@ -514,7 +594,7 @@ export default function ToolShell({ config }: ToolShellProps) {
               {isProcessing || isDownloading ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Downloading...</span>
+                  <span>{isDownloading ? `Downloading... ${downloadPct}%` : "Downloading..."}</span>
                 </>
               ) : (
                 <>
@@ -524,6 +604,54 @@ export default function ToolShell({ config }: ToolShellProps) {
               )}
             </button>
           </div>
+
+          {isDownloading && (
+            <div className="mt-3 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-bold text-emerald-800">
+                <span>{downloadProgress || "Downloading..."}</span>
+                <span>
+                  {downloadPct}%
+                  {downloadedBytes > 0 ? ` (${formatBytes(downloadedBytes)})` : ""}
+                </span>
+              </div>
+              <div className="w-full h-2 bg-emerald-100 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-emerald-600 via-green-500 to-teal-500 transition-all duration-300"
+                  style={{ width: `${Math.max(5, downloadPct)}%` }}
+                />
+              </div>
+            </div>
+          )}
+
+          {!isDownloading && downloadedMedia && (
+            <div className="mt-3 p-3 sm:p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 min-w-0">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span className="truncate">Ready: {downloadedMedia.filename}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSaveDownloadedMedia}
+                  className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all shrink-0"
+                >
+                  <ArrowDownToLine className="w-3.5 h-3.5" />
+                  <span>Save to Device</span>
+                </button>
+              </div>
+
+              {downloadedMedia.isAudio ? (
+                <audio controls src={downloadedMedia.url} className="w-full" />
+              ) : (
+                <video
+                  controls
+                  playsInline
+                  src={downloadedMedia.url}
+                  className="w-full max-h-80 rounded-xl bg-black"
+                />
+              )}
+            </div>
+          )}
 
           {/* Processing / Status Bar */}
           {isProcessing && (
