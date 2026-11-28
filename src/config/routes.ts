@@ -231,7 +231,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
         answer: "You can use our local Video Compressor, Trimmer, and Audio Extractor on your original master video files before uploading to YouTube."
       }
     ],
-    relatedTools: ["youtube-downloader", "youtube-to-mp3", "video-compressor"],
+    relatedTools: ["youtube-downloader", "youtube-to-mp3", "spotify-downloader"],
     metadata: {
       title: "YouTube Video Tools & Compliance Hub | FreeVid",
       description: "Official embed viewer, creator utilities, and compliant YouTube tools guide.",
@@ -261,7 +261,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
         answer: "FreeVid strictly honors YouTube's Developer Policies, copyright laws, and DRM protections. We do not provide unauthorized stream ripping."
       }
     ],
-    relatedTools: ["youtube-to-mp3", "youtube-shorts-downloader", "video-compressor"],
+    relatedTools: ["youtube-to-mp3", "youtube-shorts-downloader", "instagram-downloader"],
     metadata: {
       title: "YouTube Downloader Guide & Player | FreeVid",
       description: "Safe YouTube player embed, terms guide, and local creator tools.",
@@ -281,7 +281,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Local Processing"],
     instructions: ["Paste URL for official preview, or upload local file to edit."],
     faqs: [{ question: "Is this legal?", answer: "Yes, our tools process only files you own on your device." }],
-    relatedTools: ["youtube-downloader", "video-compressor", "video-trimmer"],
+    relatedTools: ["youtube-downloader", "youtube-to-mp3", "tiktok-downloader"],
     metadata: {
       title: "YouTube Video Toolkit | FreeVid",
       description: "Creator tools for YouTube videos.",
@@ -301,7 +301,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Vertical Video Tools"],
     instructions: ["Paste a Shorts URL to view in our responsive player frame."],
     faqs: [{ question: "How to save YouTube Shorts?", answer: "Use the YouTube mobile app's native offline download feature." }],
-    relatedTools: ["youtube-downloader", "video-trimmer", "video-to-gif"],
+    relatedTools: ["youtube-downloader", "instagram-reels-downloader", "tiktok-downloader"],
     metadata: {
       title: "YouTube Shorts Tools | FreeVid",
       description: "YouTube Shorts embedding and vertical video optimization tools.",
@@ -326,7 +326,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
       "Third-party YouTube URLs display official music platform links."
     ],
     faqs: [{ question: "Can I convert copyrighted music?", answer: "No, third-party copyrighted tracks cannot be converted." }],
-    relatedTools: ["extract-audio-from-video", "youtube-to-wav", "video-converter"],
+    relatedTools: ["spotify-downloader", "youtube-to-wav", "tiktok-to-mp3"],
     metadata: {
       title: "Audio Extraction & YouTube MP3 Guide | FreeVid",
       description: "Local video to MP3 extractor and compliance guidelines.",
@@ -486,7 +486,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
       "Use our local Video Compressor to reduce video file sizes for instant Instagram upload."
     ],
     faqs: [{ question: "Can private Instagram accounts be viewed?", answer: "No, private accounts require mutual follow authorization on Instagram." }],
-    relatedTools: ["instagram-reels-downloader", "instagram-downloader", "video-compressor"],
+    relatedTools: ["instagram-reels-downloader", "instagram-downloader", "tiktok-downloader"],
     metadata: { title: "Instagram Creator Suite | FreeVid", description: "Instagram tools & embeds", canonicalPath: "/instagram/" }
   },
 
@@ -502,7 +502,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Native Instagram Archive"],
     instructions: ["To download your Instagram history, navigate to Settings > Your Activity > Download Your Information."],
     faqs: [{ question: "How to save Instagram Reels?", answer: "Use Instagram's built-in 'Save to Camera Roll' feature on your own reels." }],
-    relatedTools: ["instagram-reels-downloader", "video-compressor"],
+    relatedTools: ["instagram-reels-downloader", "tiktok-downloader"],
     metadata: { title: "Instagram Downloader Guide | FreeVid", description: "Instagram media guide", canonicalPath: "/instagram-downloader/" }
   },
 
@@ -518,7 +518,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Instagram Ready MP4"],
     instructions: ["Upload your video to compress to Instagram bitrate standards."],
     faqs: [{ question: "What is Instagram's max video size?", answer: "Under 250MB is recommended for fast uploading." }],
-    relatedTools: ["instagram-reels-downloader", "video-trimmer"],
+    relatedTools: ["instagram-reels-downloader", "instagram-downloader"],
     metadata: { title: "Instagram Video Optimizer | FreeVid", description: "Optimize videos for Instagram", canonicalPath: "/instagram-video-downloader/" }
   },
 
@@ -535,7 +535,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Trimmed 9:16 Video", "Audio Track"],
     instructions: ["Trim your video down to 15s, 30s, or 60s for Reels."],
     faqs: [{ question: "What is the best length for Reels?", answer: "7 to 15 second loops typically get the highest engagement." }],
-    relatedTools: ["instagram-video-downloader", "video-to-gif"],
+    relatedTools: ["instagram-video-downloader", "tiktok-downloader"],
     metadata: { title: "Instagram Reels Toolkit | FreeVid", description: "Reels tools & trimmer", canonicalPath: "/instagram-reels-downloader/" }
   },
 
@@ -551,7 +551,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["High-Res JPG/PNG"],
     instructions: ["Seek to your favorite moment and export a full resolution photo cover."],
     faqs: [{ question: "Will the photo be high quality?", answer: "Yes, identical to original video frame resolution." }],
-    relatedTools: ["thumbnail-tools", "instagram"],
+    relatedTools: ["instagram-downloader", "instagram-reels-downloader"],
     metadata: { title: "Instagram Photo & Cover Grabber | FreeVid", description: "Extract covers for Instagram", canonicalPath: "/instagram-photo-downloader/" }
   },
 
@@ -567,7 +567,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["15s Story Clips"],
     instructions: ["Trim video clips to 15 second intervals."],
     faqs: [{ question: "How long can stories be?", answer: "Instagram stories are up to 60 seconds each." }],
-    relatedTools: ["instagram-reels-downloader", "video-trimmer"],
+    relatedTools: ["instagram-reels-downloader", "instagram-downloader"],
     metadata: { title: "Instagram Story Tools | FreeVid", description: "Story trimmer & optimizer", canonicalPath: "/instagram-story-downloader/" }
   },
 
@@ -583,7 +583,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Optimized Carousel Slides"],
     instructions: ["Process and compress videos for smooth carousel playback."],
     faqs: [{ question: "How many slides are allowed?", answer: "Instagram supports up to 20 slides in a single post." }],
-    relatedTools: ["instagram", "video-compressor"],
+    relatedTools: ["instagram-downloader", "tiktok-downloader"],
     metadata: { title: "Instagram Carousel Tools | FreeVid", description: "Carousel optimizer", canonicalPath: "/instagram-carousel-downloader/" }
   },
 
@@ -620,7 +620,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
       "Use our local tools to trim, compress, and extract sound from your video drafts."
     ],
     faqs: [{ question: "Can I save TikTok videos directly?", answer: "You can save videos directly within the TikTok app when the creator has enabled downloads." }],
-    relatedTools: ["tiktok-downloader", "tiktok-to-mp3", "video-compressor"],
+    relatedTools: ["tiktok-downloader", "tiktok-to-mp3", "instagram-reels-downloader"],
     metadata: { title: "TikTok Creator Hub | FreeVid", description: "TikTok tools and player embed", canonicalPath: "/tiktok/" }
   },
 
@@ -636,7 +636,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Official TikTok Save"],
     instructions: ["Open TikTok, tap the Share icon, and select 'Save video'."],
     faqs: [{ question: "Why is the Save button missing on some videos?", answer: "The creator has chosen to turn off downloads in their privacy settings." }],
-    relatedTools: ["tiktok-to-mp3", "video-compressor"],
+    relatedTools: ["tiktok-to-mp3", "instagram-reels-downloader"],
     metadata: { title: "TikTok Downloader Guide | FreeVid", description: "How to save TikTok videos", canonicalPath: "/tiktok-downloader/" }
   },
 
@@ -668,7 +668,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Story Clips"],
     instructions: ["Trim and size your video clips."],
     faqs: [{ question: "How long do TikTok stories last?", answer: "TikTok stories expire after 24 hours." }],
-    relatedTools: ["tiktok", "video-trimmer"],
+    relatedTools: ["tiktok-downloader", "tiktok-to-mp3"],
     metadata: { title: "TikTok Story Tools | FreeVid", description: "TikTok story tools", canonicalPath: "/tiktok-story-downloader/" }
   },
 
@@ -701,7 +701,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Facebook Compatible MP4"],
     instructions: ["Compress large files to speed up Facebook upload times."],
     faqs: [{ question: "What is Facebook's recommended video bitrate?", answer: "Continuous bitrates around 4 Mbps for 1080p." }],
-    relatedTools: ["video-compressor", "video-trimmer"],
+    relatedTools: ["tiktok-downloader", "youtube-downloader"],
     metadata: { title: "Facebook Video Tools | FreeVid", description: "Facebook video utilities", canonicalPath: "/facebook-video-tools/" }
   },
 
@@ -874,16 +874,19 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
   "video-tools": {
     slug: "video-tools",
     platform: "general",
-    name: "All Video Tools Directory",
-    h1: "Complete Video Utility Tools Directory",
-    intro: "Explore our complete collection of fast, private, browser-native video and audio utilities.",
+    name: "All Video Downloaders",
+    h1: "All Free Video & Audio Downloaders",
+    intro: "Download HD MP4 videos, Reels, Shorts, and 320kbps MP3 audio from YouTube, Instagram, TikTok, Spotify, Facebook, and more — completely free with no watermarks.",
     toolType: "platform-info",
-    capability: "working_local_file",
-    inputModes: ["local_file"],
-    outputFormats: ["All Utilities"],
-    instructions: ["Browse the tools above and select any utility to get started."],
-    faqs: [{ question: "Are all tools free?", answer: "Yes, every tool on FreeVid is completely free and client-side." }],
-    relatedTools: ["video-compressor", "video-converter", "video-trimmer", "video-to-gif", "extract-audio-from-video", "thumbnail-tools"],
-    metadata: { title: "Video Tools Directory | FreeVid", description: "All online video utilities", canonicalPath: "/video-tools/" }
+    capability: "official_embed_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP4 (HD / 1080p)", "MP3 (320kbps)"],
+    instructions: ["Select any platform downloader below, paste your link, and save your video or audio in seconds."],
+    faqs: [
+      { question: "Are all downloaders free?", answer: "Yes, every video and audio downloader on FreeVid is 100% free with no signup, no daily limits, and no watermarks." },
+      { question: "Which platforms can I download from?", answer: "You can download from YouTube, YouTube Shorts, Instagram Reels, TikTok, Spotify, Facebook, Pinterest, X (Twitter), Threads, and Dailymotion." }
+    ],
+    relatedTools: ["youtube-downloader", "instagram-downloader", "tiktok-downloader", "spotify-downloader", "facebook-video-tools", "x-video-tools"],
+    metadata: { title: "All Video & Audio Downloaders | FreeVid", description: "Free online video and MP3 downloaders for YouTube, Instagram, TikTok, Spotify, Facebook, and X.", canonicalPath: "/video-tools/" }
   }
 };

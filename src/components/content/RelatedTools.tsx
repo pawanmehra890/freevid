@@ -19,13 +19,13 @@ export default function RelatedTools({ currentSlug, relatedSlugs }: RelatedTools
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-bold text-zinc-900 flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-emerald-600" />
-          <span>Recommended Video Utilities</span>
+          <span>Recommended Video Downloaders</span>
         </h3>
         <a
           href="/video-tools/"
           className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
         >
-          <span>All Tools</span>
+          <span>All Downloaders</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </a>
       </div>
