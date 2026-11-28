@@ -88,15 +88,19 @@ export async function GET(request: NextRequest) {
 
   try {
     const workerUrl = process.env.MEDIA_WORKER_URL?.replace(/\/$/, "");
-    if (workerUrl && !isSpotifyUrl(url)) {
-      const workerResp = await fetch(`${workerUrl}/info?url=${encodeURIComponent(url)}`, {
-        headers: process.env.MEDIA_WORKER_SECRET
-          ? { "x-worker-secret": process.env.MEDIA_WORKER_SECRET }
-          : undefined,
-      });
-      if (workerResp.ok) {
-        const data = await workerResp.json();
-        return NextResponse.json(data);
+    if (workerUrl && !isSpotifyUrl(url) && !isTikTokUrl(url)) {
+      try {
+        const workerResp = await fetch(`${workerUrl}/info?url=${encodeURIComponent(url)}`, {
+          headers: process.env.MEDIA_WORKER_SECRET
+            ? { "x-worker-secret": process.env.MEDIA_WORKER_SECRET }
+            : undefined,
+        });
+        if (workerResp.ok) {
+          const data = await workerResp.json();
+          return NextResponse.json(data);
+        }
+      } catch (err) {
+        console.warn("[worker/info] fallback to serverless yt-dlp:", err);
       }
     }
 
@@ -166,37 +170,40 @@ export async function POST(request: NextRequest) {
     }
 
     const workerUrl = process.env.MEDIA_WORKER_URL?.replace(/\/$/, "");
-    if (workerUrl && !isSpotifyUrl(url)) {
-      const workerResp = await fetch(`${workerUrl}/download`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(process.env.MEDIA_WORKER_SECRET
-            ? { "x-worker-secret": process.env.MEDIA_WORKER_SECRET }
-            : {}),
-        },
-        body: JSON.stringify({ url, quality }),
-      });
+    if (workerUrl && !isSpotifyUrl(url) && !isTikTokUrl(url)) {
+      try {
+        const workerResp = await fetch(`${workerUrl}/download`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(process.env.MEDIA_WORKER_SECRET
+              ? { "x-worker-secret": process.env.MEDIA_WORKER_SECRET }
+              : {}),
+          },
+          body: JSON.stringify({ url, quality }),
+        });
 
-      if (!workerResp.ok) {
+        if (workerResp.ok) {
+          return new NextResponse(workerResp.body, {
+            status: 200,
+            headers: {
+              "Content-Type": workerResp.headers.get("content-type") || "video/mp4",
+              "Content-Disposition":
+                workerResp.headers.get("content-disposition") || 'attachment; filename="freevid_media.mp4"',
+              ...(workerResp.headers.get("content-length")
+                ? { "Content-Length": workerResp.headers.get("content-length")! }
+                : {}),
+              ...(workerResp.headers.get("x-video-filename")
+                ? { "X-Video-Filename": workerResp.headers.get("x-video-filename")! }
+                : {}),
+            },
+          });
+        }
         const errData = await workerResp.json().catch(() => ({}));
-        throw new Error(errData.error || `Worker error (${workerResp.status})`);
+        console.warn("[worker/download] failed, falling back to serverless yt-dlp:", errData.error || workerResp.status);
+      } catch (err) {
+        console.warn("[worker/download] error, falling back to serverless yt-dlp:", err);
       }
-
-      return new NextResponse(workerResp.body, {
-        status: 200,
-        headers: {
-          "Content-Type": workerResp.headers.get("content-type") || "video/mp4",
-          "Content-Disposition":
-            workerResp.headers.get("content-disposition") || 'attachment; filename="freevid_media.mp4"',
-          ...(workerResp.headers.get("content-length")
-            ? { "Content-Length": workerResp.headers.get("content-length")! }
-            : {}),
-          ...(workerResp.headers.get("x-video-filename")
-            ? { "X-Video-Filename": workerResp.headers.get("x-video-filename")! }
-            : {}),
-        },
-      });
     }
 
     const ytDlp = await ensureYtDlpBinary();
@@ -407,6 +414,16 @@ function isSpotifyUrl(url: string): boolean {
     const parsed = new URL(url.startsWith("http") ? url : `https://${url}`);
     const host = parsed.hostname.toLowerCase();
     return host.includes("spotify.com") || host.includes("spotify.link");
+  } catch {
+    return false;
+  }
+}
+
+function isTikTokUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url.startsWith("http") ? url : `https://${url}`);
+    const host = parsed.hostname.toLowerCase();
+    return host.includes("tiktok.com") || host.includes("vm.tiktok.com") || host.includes("vt.tiktok.com");
   } catch {
     return false;
   }
