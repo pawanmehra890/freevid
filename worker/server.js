@@ -91,21 +91,24 @@ app.post("/download", authMiddleware, async (req, res) => {
     const jobId = `freevid_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const outputTemplate = path.join(tmpDir, `${jobId}_%(id)s.%(ext)s`);
 
-    const args = ["--js-runtimes", "node"];
+    const args = ["--js-runtimes", "node", "--concurrent-fragments", "8", "--no-mtime"];
     const ffmpegPath = getFfmpegPath();
     if (ffmpegPath) args.push("--ffmpeg-location", ffmpegPath);
     if (PROXY_URL) args.push("--proxy", PROXY_URL);
 
     if (quality === "audio") {
       args.push("-f", "bestaudio", "--extract-audio", "--audio-format", "mp3", "--audio-quality", "0");
-    } else if (quality === "720p") {
-      args.push("--merge-output-format", "mp4", "-f", "bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720]/best");
-    } else if (quality === "480p") {
-      args.push("--merge-output-format", "mp4", "-f", "bestvideo[height<=480][ext=mp4]+bestaudio[ext=m4a]/best[height<=480]/best");
-    } else if (quality === "1080p") {
-      args.push("--merge-output-format", "mp4", "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]/best");
     } else {
-      args.push("--merge-output-format", "mp4", "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best");
+      const maxH =
+        quality === "720p" ? 720 : quality === "480p" ? 480 : 1080;
+      args.push(
+        "--merge-output-format",
+        "mp4",
+        "--postprocessor-args",
+        "Merger+ffmpeg:-c:v copy -c:a aac -b:a 192k -movflags +faststart",
+        "-f",
+        `bestvideo[height<=${maxH}][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=${maxH}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${maxH}][ext=mp4][acodec!=none][vcodec!=none]/bestvideo[height<=${maxH}]+bestaudio/best[height<=${maxH}]/best`
+      );
     }
 
     args.push("--no-playlist", "--no-warnings", "-o", outputTemplate, String(url).trim());
@@ -135,7 +138,7 @@ app.post("/download", authMiddleware, async (req, res) => {
     res.setHeader("Content-Length", stat.size.toString());
     res.setHeader("X-Video-Filename", encodeURIComponent(fileName));
 
-    const stream = fs.createReadStream(filePath);
+    const stream = fs.createReadStream(filePath, { highWaterMark: 256 * 1024 });
     stream.pipe(res);
     stream.on("close", () => {
       try {

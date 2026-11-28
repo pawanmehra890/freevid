@@ -66,6 +66,7 @@ export interface DownloadItem {
   progress: number;
   timestamp: number;
   url?: string;
+  sourceUrl?: string;
   thumbnail?: string;
   toolType: ToolType;
   platform?: PlatformId;

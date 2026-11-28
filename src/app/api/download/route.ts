@@ -239,16 +239,15 @@ export async function POST(request: NextRequest) {
         args.push("-f", "bestaudio[ext=m4a]/bestaudio/best");
       }
     } else if (ffmpegPath) {
-      args.push("--merge-output-format", "mp4");
-      if (quality === "720p") {
-        args.push("-f", "bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=720]+bestaudio/best[height<=720]/best");
-      } else if (quality === "480p") {
-        args.push("-f", "bestvideo[height<=480][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=480]+bestaudio/best[height<=480]/best");
-      } else if (quality === "1080p") {
-        args.push("-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best");
-      } else {
-        args.push("-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080]/best");
-      }
+      const maxH = quality === "720p" ? 720 : quality === "480p" ? 480 : 1080;
+      args.push(
+        "--merge-output-format",
+        "mp4",
+        "--postprocessor-args",
+        "Merger+ffmpeg:-c:v copy -c:a aac -b:a 192k -movflags +faststart",
+        "-f",
+        `bestvideo[height<=${maxH}][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=${maxH}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${maxH}][ext=mp4][acodec!=none][vcodec!=none]/bestvideo[height<=${maxH}]+bestaudio/best[height<=${maxH}]/best`
+      );
     } else {
       if (quality === "720p") {
         args.push("-f", "best[height<=720][ext=mp4]/best[ext=mp4]/best");
