@@ -1,210 +1,7 @@
 import { ToolPageConfig } from "@/types";
 
 export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
-  // --- REAL CLIENT-SIDE WORKING TOOLS ---
-  "video-compressor": {
-    slug: "video-compressor",
-    platform: "general",
-    name: "Video Compressor",
-    badge: "100% In-Browser",
-    h1: "Compress Video Online Without Losing Quality",
-    intro: "Fast, private client-side video compressor. Reduce MP4, WebM, and MOV file size directly in your browser without uploading to any remote server.",
-    toolType: "compress",
-    capability: "working_local_file",
-    inputModes: ["local_file"],
-    outputFormats: ["MP4 (WebM Container)", "Optimized 720p", "Optimized 480p"],
-    instructions: [
-      "Select or drag & drop any MP4, WebM, or MOV video from your device.",
-      "Choose target compression profile (High Quality 720p, Balanced 480p, or Compact).",
-      "Click 'Compress Video' to process instantly with native hardware acceleration.",
-      "Preview the compressed output and click 'Download File' to save to your device."
-    ],
-    faqs: [
-      {
-        question: "Does my video get uploaded to your servers?",
-        answer: "No! All video compression happens directly inside your web browser using HTML5 Canvas and MediaRecorder APIs. Your personal media never touches any external server."
-      },
-      {
-        question: "What video formats are supported?",
-        answer: "MP4, WebM, and MOV formats are supported by modern browsers on macOS, Windows, Linux, Android, and iOS."
-      },
-      {
-        question: "Is there any file size limit?",
-        answer: "Because processing runs in your browser's local memory, we recommend files under 500MB for optimal performance and speed."
-      }
-    ],
-    relatedTools: ["video-converter", "video-trimmer", "extract-audio-from-video"],
-    metadata: {
-      title: "Online Video Compressor - Free Client-Side Compression | FreeVid",
-      description: "Compress video files directly in your browser. 100% private, free, and zero cloud uploads.",
-      canonicalPath: "/video-compressor/"
-    }
-  },
-
-  "video-converter": {
-    slug: "video-converter",
-    platform: "general",
-    name: "Video Converter",
-    badge: "Browser Native",
-    h1: "Convert Video and Audio Formats Instantly",
-    intro: "Transform videos to MP4, WebM, MP3, or WAV format with client-side transcoding. Fast, secure, and preserves high fidelity.",
-    toolType: "convert",
-    capability: "working_local_file",
-    inputModes: ["local_file"],
-    outputFormats: ["MP4", "WebM", "MP3 Audio", "WAV Audio"],
-    instructions: [
-      "Choose any local video file from your computer or phone.",
-      "Select your desired output format (WebM Video, MP4 Video, MP3 Audio, or WAV Audio).",
-      "Click 'Convert Media' to initiate real-time browser transcoding.",
-      "Download your converted file immediately."
-    ],
-    faqs: [
-      {
-        question: "How does in-browser video conversion work?",
-        answer: "We decode your media stream locally and re-encode it through browser native WebCodecs and MediaRecorder encoders, saving output directly to your local storage."
-      },
-      {
-        question: "Can I extract audio into MP3 or WAV?",
-        answer: "Yes, our converter extracts the master audio track and encodes it into standalone MP3 or lossless PCM WAV."
-      }
-    ],
-    relatedTools: ["video-compressor", "extract-audio-from-video", "video-to-gif"],
-    metadata: {
-      title: "Free Video Converter - MP4, WebM, MP3 & WAV | FreeVid",
-      description: "Convert video and audio locally in your browser without quality loss or external uploads.",
-      canonicalPath: "/video-converter/"
-    }
-  },
-
-  "video-trimmer": {
-    slug: "video-trimmer",
-    platform: "general",
-    name: "Video Trimmer & Cutter",
-    badge: "Live Precision Timeline",
-    h1: "Trim & Cut Video Clips Online",
-    intro: "Cut unwanted sections, trim video start and end times with frame-accurate preview controls, and export clean clips in seconds.",
-    toolType: "trim",
-    capability: "working_local_file",
-    inputModes: ["local_file"],
-    outputFormats: ["Trimmed MP4/WebM"],
-    instructions: [
-      "Upload or drop your video clip into the player.",
-      "Drag the start and end timestamp sliders or type exact seconds.",
-      "Use the interactive player to preview your trimmed selection in real-time.",
-      "Click 'Export Trimmed Clip' to generate and download your trimmed file."
-    ],
-    faqs: [
-      {
-        question: "Can I preview before saving?",
-        answer: "Yes, the live preview automatically loops your selected segment so you can inspect your cuts before exporting."
-      },
-      {
-        question: "Is there any watermark added?",
-        answer: "Never! FreeVid is a completely clean utility platform. No watermarks, no registration, and no ads on exported clips."
-      }
-    ],
-    relatedTools: ["video-compressor", "video-to-gif", "thumbnail-tools"],
-    metadata: {
-      title: "Free Video Trimmer - Cut & Slice Video Clips Online | FreeVid",
-      description: "Trim video clips online with real-time frame preview. No watermarks, 100% private.",
-      canonicalPath: "/video-trimmer/"
-    }
-  },
-
-  "video-to-gif": {
-    slug: "video-to-gif",
-    platform: "general",
-    name: "Video to GIF Maker",
-    badge: "Fast GIF Export",
-    h1: "Convert Short Video Clips to Animated GIFs",
-    intro: "Create lightweight, looping animated GIFs from your video clips with customizable frame rate, width, and duration controls.",
-    toolType: "gif",
-    capability: "working_local_file",
-    inputModes: ["local_file"],
-    outputFormats: ["GIF (Animated)", "WebP Animation"],
-    instructions: [
-      "Select your video clip (clips under 15 seconds are recommended).",
-      "Set your desired loop range, resolution (320px, 480px), and FPS (10fps, 15fps, 24fps).",
-      "Click 'Generate Animated GIF'.",
-      "Download the resulting animated image file for Discord, Slack, or social media."
-    ],
-    faqs: [
-      {
-        question: "What is the recommended video length for GIFs?",
-        answer: "For quick loading and smooth playback, clips between 2 to 10 seconds produce optimal GIF file sizes."
-      }
-    ],
-    relatedTools: ["video-trimmer", "thumbnail-tools", "video-compressor"],
-    metadata: {
-      title: "Video to GIF Converter - Create Animated GIFs Online | FreeVid",
-      description: "Convert video to animated GIF in your browser. Custom FPS, resolution, and loop duration.",
-      canonicalPath: "/video-to-gif/"
-    }
-  },
-
-  "extract-audio-from-video": {
-    slug: "extract-audio-from-video",
-    platform: "general",
-    name: "Extract Audio from Video",
-    badge: "Lossless Audio",
-    h1: "Extract MP3 & WAV Audio from Video",
-    intro: "Strip background music, speech, or sound effects from your video files into crystal-clear MP3 and WAV audio tracks.",
-    toolType: "audio",
-    capability: "working_local_file",
-    inputModes: ["local_file"],
-    outputFormats: ["MP3 (320kbps)", "WAV (Uncompressed PCM)"],
-    instructions: [
-      "Choose a video containing audio from your device.",
-      "Select your target audio format (MP3 for portability, WAV for pristine studio fidelity).",
-      "Click 'Extract Audio Track'.",
-      "Listen to the audio player preview and click Download."
-    ],
-    faqs: [
-      {
-        question: "Does this affect sound quality?",
-        answer: "No, audio extraction captures the original source frequency response up to 48kHz stereo."
-      }
-    ],
-    relatedTools: ["video-converter", "video-compressor", "video-trimmer"],
-    metadata: {
-      title: "Extract Audio from Video Online - Free MP3 & WAV Extractor | FreeVid",
-      description: "Extract high quality audio from video files online. Fast, secure, and 100% in-browser.",
-      canonicalPath: "/extract-audio-from-video/"
-    }
-  },
-
-  "thumbnail-tools": {
-    slug: "thumbnail-tools",
-    platform: "general",
-    name: "Video Thumbnail Grabber",
-    badge: "HD Frame Capture",
-    h1: "Extract HD Video Frame Thumbnails",
-    intro: "Seek to any exact frame of your video and save high-resolution PNG or JPG cover thumbnails instantly.",
-    toolType: "thumbnail",
-    capability: "working_local_file",
-    inputModes: ["local_file"],
-    outputFormats: ["PNG (Lossless)", "JPG (High Quality)"],
-    instructions: [
-      "Select your video file.",
-      "Play or seek to the exact moment you want to capture.",
-      "Click 'Capture Frame'.",
-      "Download your full-resolution thumbnail image."
-    ],
-    faqs: [
-      {
-        question: "What resolution will the thumbnail be?",
-        answer: "The captured frame preserves 100% of the native video resolution (e.g. 1920x1080 for Full HD, 3840x2160 for 4K)."
-      }
-    ],
-    relatedTools: ["video-trimmer", "video-to-gif", "video-compressor"],
-    metadata: {
-      title: "Video Thumbnail Grabber - Extract High Res Frames | FreeVid",
-      description: "Capture and download high-resolution video frames as PNG or JPG images.",
-      canonicalPath: "/thumbnail-tools/"
-    }
-  },
-
-  // --- PLATFORM TOOLS (COMPLIANT SPECIFICATION WITH AUTHORIZED EMBEDS & POLICIES) ---
+  // --- PLATFORM TOOLS (DOWNLOADERS) ---
   "youtube": {
     slug: "youtube",
     platform: "youtube",
@@ -346,7 +143,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["WAV Audio"],
     instructions: ["Upload local file and convert directly to 16-bit PCM WAV."],
     faqs: [{ question: "Why WAV?", answer: "WAV is uncompressed and retains full mastering fidelity." }],
-    relatedTools: ["youtube-to-mp3", "extract-audio-from-video"],
+    relatedTools: ["youtube-to-mp3", "youtube-audio-downloader"],
     metadata: {
       title: "Local Video to WAV Converter | FreeVid",
       description: "Convert video audio to WAV format in browser.",
@@ -449,7 +246,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Official Subscription"],
     instructions: ["Open the YouTube Music app and tap Download on any eligible song."],
     faqs: [{ question: "Can web tools download YouTube Music?", answer: "No, YouTube Music audio is protected by DRM encryption." }],
-    relatedTools: ["youtube-to-mp3", "extract-audio-from-video"],
+    relatedTools: ["youtube-to-mp3", "youtube-audio-downloader"],
     metadata: { title: "YouTube Music Offline Guide | FreeVid", description: "Offline music info", canonicalPath: "/youtube-music-downloader/" }
   },
 
@@ -652,7 +449,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["MP3 Audio"],
     instructions: ["Select your video file and click 'Extract MP3 Audio'."],
     faqs: [{ question: "Can I use extracted audio in my own videos?", answer: "Ensure you have commercial rights or use royalty-free audio for monetized clips." }],
-    relatedTools: ["extract-audio-from-video", "tiktok"],
+    relatedTools: ["tiktok-audio-downloader", "tiktok"],
     metadata: { title: "TikTok Audio & MP3 Tool | FreeVid", description: "Extract audio from clips", canonicalPath: "/tiktok-to-mp3/" }
   },
 
@@ -684,7 +481,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     outputFormats: ["Audio Guide"],
     instructions: ["Tap the sound disc in the bottom right corner of the TikTok screen, then tap 'Add to Favorites'."],
     faqs: [{ question: "Can I use trending sounds on YouTube Shorts?", answer: "Check licensing, as some TikTok sounds are restricted to TikTok's in-app music library." }],
-    relatedTools: ["tiktok-to-mp3", "extract-audio-from-video"],
+    relatedTools: ["tiktok-to-mp3", "tiktok-downloader"],
     metadata: { title: "How to Download TikTok Sounds Guide | FreeVid", description: "Guide to TikTok sounds", canonicalPath: "/how-to-download-tiktok-sounds/" }
   },
 

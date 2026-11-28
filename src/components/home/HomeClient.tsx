@@ -272,57 +272,6 @@ export default function HomePage() {
     }
   };
 
-  const coreTools = [
-    {
-      title: "Video Compressor",
-      desc: "Shrink video file sizes up to 80% without quality loss.",
-      slug: "video-compressor",
-      icon: Zap,
-      badge: "Popular",
-      color: "from-emerald-600 to-green-600",
-    },
-    {
-      title: "Video Converter",
-      desc: "Convert media to MP4, WebM, MP3, and WAV.",
-      slug: "video-converter",
-      icon: Layers,
-      badge: "Fast",
-      color: "from-blue-600 to-green-600",
-    },
-    {
-      title: "Video Trimmer",
-      desc: "Cut unwanted sections with live frame preview.",
-      slug: "video-trimmer",
-      icon: Scissors,
-      badge: "Timeline",
-      color: "from-emerald-600 to-teal-600",
-    },
-    {
-      title: "Extract Audio",
-      desc: "Extract pristine 320kbps MP3 and lossless WAV audio.",
-      slug: "extract-audio-from-video",
-      icon: Music,
-      badge: "Audio",
-      color: "from-rose-600 to-pink-600",
-    },
-    {
-      title: "Video to GIF",
-      desc: "Create lightweight looping GIFs and animated clips.",
-      slug: "video-to-gif",
-      icon: Sparkles,
-      badge: "GIF",
-      color: "from-amber-600 to-orange-600",
-    },
-    {
-      title: "Thumbnail Grabber",
-      desc: "Extract full HD and 4K cover image captures as PNG.",
-      slug: "thumbnail-tools",
-      icon: ImageIcon,
-      badge: "HD Frame",
-      color: "from-violet-600 to-emerald-600",
-    },
-  ];
-
   const homepageFaqs = [
     {
       question: "Which platforms does FreeVid support?",
