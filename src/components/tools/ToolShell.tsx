@@ -260,7 +260,7 @@ export default function ToolShell({ config }: ToolShellProps) {
     }, 600);
 
     try {
-      const resp = await fetch("/api/download", {
+      const resp = await fetch("/api/download/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: raw, quality: qualityToUse }),

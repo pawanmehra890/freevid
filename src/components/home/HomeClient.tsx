@@ -141,7 +141,7 @@ export default function HomePage() {
     }, 600);
 
     try {
-      const resp = await fetch("/api/download", {
+      const resp = await fetch("/api/download/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: raw, quality }),
@@ -607,6 +607,41 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+
+        {/* Popular Downloaders (SEO Internal Links) */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base sm:text-lg font-extrabold text-zinc-900">
+              Popular Video &amp; Audio Downloaders
+            </h2>
+            <span className="text-[11px] font-semibold text-emerald-700">100% Free • HD</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+            {[
+              { label: "YouTube Downloader", href: "/youtube-downloader/" },
+              { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
+              { label: "YouTube 1080p", href: "/youtube-1080p-downloader/" },
+              { label: "YouTube to MP3", href: "/youtube-to-mp3/" },
+              { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
+              { label: "Reels Audio MP3", href: "/instagram-reels-audio-downloader/" },
+              { label: "TikTok Downloader", href: "/tiktok-downloader/" },
+              { label: "TikTok No Watermark", href: "/tiktok-without-watermark/" },
+              { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
+              { label: "Facebook Video HD", href: "/facebook-video-tools/" },
+              { label: "Pinterest Video", href: "/pinterest-video-tools/" },
+              { label: "X / Twitter Video", href: "/x-video-tools/" },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-zinc-50 hover:bg-emerald-50 border border-zinc-200 hover:border-emerald-300 text-xs font-bold text-zinc-800 hover:text-emerald-800 transition-colors"
+              >
+                <span className="truncate">{item.label}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+              </a>
+            ))}
+          </div>
+        </section>
 
         {/* How It Works & FAQs */}
         <HowItWorks />
