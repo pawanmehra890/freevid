@@ -246,7 +246,7 @@ export async function POST(request: NextRequest) {
         "--postprocessor-args",
         "Merger+ffmpeg:-c:v copy -c:a aac -b:a 192k -movflags +faststart",
         "-f",
-        `bestvideo[height<=${maxH}][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=${maxH}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${maxH}][ext=mp4][acodec!=none][vcodec!=none]/bestvideo[height<=${maxH}]+bestaudio/best[height<=${maxH}]/best`
+        `bestvideo[height<=${maxH}][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=${maxH}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${maxH}][ext=mp4][acodec!=none][vcodec!=none]/bv*[height<=${maxH}]+ba/bv*+ba/b`
       );
     } else {
       if (quality === "720p") {
