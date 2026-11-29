@@ -11,57 +11,68 @@ const PLATFORM_DETAILS: Record<
     label: string;
     contentTypes: string[];
     copyTip: string;
+    searchKeywords: string[];
   }
 > = {
   youtube: {
     label: "YouTube",
     contentTypes: ["YouTube Shorts", "1080p Full HD Videos", "720p & 480p MP4", "320kbps MP3 / M4A Audio", "HD Cover Thumbnails"],
     copyTip: "Open any YouTube video or Short, tap Share → Copy Link (or copy the URL from your browser address bar).",
+    searchKeywords: ["youtube video downloader", "yt shorts download", "youtube to mp3 320kbps", "download youtube 1080p mp4", "youtube shorts saver online free", "yt video download no app"],
   },
   instagram: {
     label: "Instagram",
     contentTypes: ["Instagram Reels", "Reels Audio (MP3)", "Public Feed Videos", "Carousel Video Clips", "Cover Thumbnails"],
     copyTip: "Open the Reel or post on Instagram, tap the three dots (⋯ / ⋮) or Share icon, and choose Copy Link.",
+    searchKeywords: ["instagram reels download", "ig video downloader", "insta reel saver hd", "instagram reels audio download mp3", "save ig video without watermark", "instagram downloader online free"],
   },
   facebook: {
     label: "Facebook",
     contentTypes: ["Facebook Reels", "fb.com/share/r/ Links", "Facebook Watch Videos", "HD MP4 with AAC Audio", "Audio Tracks"],
     copyTip: "Tap Share on any public Facebook video or Reel and select Copy Link (supports both watch and share/r/ URLs).",
+    searchKeywords: ["facebook video downloader", "fb reels download hd", "facebook share r video download", "download fb video with audio", "facebook watch saver online"],
   },
   tiktok: {
     label: "TikTok",
     contentTypes: ["TikTok Videos (No Watermark)", "HD MP4 Clips", "TikTok Sound / MP3", "Mobile & Desktop Saves"],
     copyTip: "Tap the Share arrow on any public TikTok video and select Copy Link.",
+    searchKeywords: ["tiktok video downloader without watermark", "download tiktok hd mp4", "tiktok to mp3 audio", "save tiktok no watermark online"],
   },
   spotify: {
     label: "Spotify",
     contentTypes: ["MP3 Audio Tracks", "Podcasts & Clips", "Cover Artwork", "Mobile & Desktop Audio"],
     copyTip: "Open the track on Spotify, tap the three dots (⋯) → Share → Copy Song Link.",
+    searchKeywords: ["spotify song downloader 320kbps", "spotify to mp3 online free", "download spotify track mp3"],
   },
   pinterest: {
     label: "Pinterest",
     contentTypes: ["Pinterest Video Pins", "Idea Pins", "HD MP4 Clips", "Cover Images"],
     copyTip: "Open the Pinterest video Pin, tap Share or the three dots (⋯), and tap Copy Link.",
+    searchKeywords: ["pinterest video downloader", "download pinterest video hd mp4", "save pinterest idea pin video"],
   },
   x: {
     label: "X (Twitter)",
     contentTypes: ["X / Twitter Videos", "GIF-style Clips (MP4)", "HD Video Posts", "Audio Extraction"],
     copyTip: "Tap the Share icon below any public X post containing a video and choose Copy Link.",
+    searchKeywords: ["twitter video downloader", "x video download hd mp4", "save twitter gif mp4 online"],
   },
   threads: {
     label: "Threads",
     contentTypes: ["Threads Video Posts", "HD MP4 Clips", "Audio Tracks"],
     copyTip: "Tap the Share icon on a public Threads video post and select Copy Link.",
+    searchKeywords: ["threads video downloader", "download threads video hd", "save threads reel mp4"],
   },
   dailymotion: {
     label: "Dailymotion",
     contentTypes: ["Dailymotion HD Videos", "MP4 Clips", "Audio Tracks"],
     copyTip: "Copy the Dailymotion video URL from the Share menu or browser address bar.",
+    searchKeywords: ["dailymotion video downloader", "download dailymotion hd mp4", "dailymotion to mp3"],
   },
   general: {
     label: "Social Video",
     contentTypes: ["HD MP4 Videos", "Shorts & Reels", "MP3 / M4A Audio", "Cover Thumbnails"],
     copyTip: "Copy any public video or audio link using the platform Share button or browser address bar.",
+    searchKeywords: ["free online video downloader", "hd mp4 video saver", "320kbps mp3 downloader"],
   },
 };
 
@@ -183,6 +194,22 @@ export default function SeoPlatformGuide({ config }: SeoPlatformGuideProps) {
             <p className="text-[11px] text-zinc-600 leading-relaxed">{item.desc}</p>
           </div>
         ))}
+      </div>
+
+      <div className="space-y-2 border-t border-zinc-200 pt-4">
+        <p className="text-[11px] font-bold text-zinc-700 uppercase tracking-wider">
+          Related {info.label} Searches
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {info.searchKeywords.map((kw) => (
+            <span
+              key={kw}
+              className="px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-medium"
+            >
+              {kw}
+            </span>
+          ))}
+        </div>
       </div>
 
       <p className="text-[11px] text-zinc-500 border-t border-zinc-200 pt-4 leading-relaxed">
