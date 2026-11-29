@@ -92,6 +92,15 @@ export default function ToolShell({ config }: ToolShellProps) {
   const videoPreviewRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    const paramUrl = new URLSearchParams(window.location.search).get("url");
+    if (paramUrl && paramUrl.trim()) {
+      const cleaned = paramUrl.trim();
+      setUrlInput(cleaned);
+      setParsedUrl(parseAndValidateUrl(cleaned));
+    }
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (fileUrl) URL.revokeObjectURL(fileUrl);
       if (outputResult?.url) URL.revokeObjectURL(outputResult.url);

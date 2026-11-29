@@ -56,6 +56,15 @@ export default function HomePage() {
     duration?: number;
   } | null>(null);
 
+  useEffect(() => {
+    const paramUrl = new URLSearchParams(window.location.search).get("url");
+    if (paramUrl && paramUrl.trim()) {
+      const cleaned = paramUrl.trim();
+      setUrlInput(cleaned);
+      setParsedUrlResult(parseAndValidateUrl(cleaned));
+    }
+  }, []);
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);

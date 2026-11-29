@@ -118,7 +118,7 @@ export default function ToolDetailPage({ params }: PageProps) {
         name: config.platform === "general" ? "Downloaders" : config.platform.toUpperCase(),
         item: TOOL_ROUTES[config.platform]
           ? `https://www.freevid.in/${config.platform}/`
-          : "https://www.freevid.in/video-tools/",
+          : "https://www.freevid.in/",
       },
       {
         "@type": "ListItem",
@@ -189,6 +189,71 @@ export default function ToolDetailPage({ params }: PageProps) {
 
         {/* Related Tools */}
         <RelatedTools currentSlug={config.slug} relatedSlugs={config.relatedTools} />
+
+        {/* SEO Format Comparison Table & Cross-Platform Guide */}
+        <section className="rounded-2xl sm:rounded-3xl border border-zinc-200 bg-white p-5 sm:p-8 shadow-sm space-y-6">
+          <div className="space-y-2">
+            <h2 className="text-lg sm:text-xl font-extrabold text-zinc-900">
+              {config.name} — Supported Formats &amp; Quality Options
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+              Save public videos and audio tracks directly in your browser with zero software installation, no account login, and full compatibility across iPhone (iOS Safari), Android, Windows, and macOS.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-zinc-200">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-zinc-50 text-zinc-800 font-bold border-b border-zinc-200">
+                <tr>
+                  <th className="py-3 px-4">Quality / Format</th>
+                  <th className="py-3 px-4">Container &amp; Codec</th>
+                  <th className="py-3 px-4">Best For</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-200 text-zinc-700">
+                <tr>
+                  <td className="py-3 px-4 font-semibold text-zinc-900">1080p Full HD</td>
+                  <td className="py-3 px-4">MP4 (H.264 + AAC)</td>
+                  <td className="py-3 px-4">Crisp desktop &amp; mobile playback with audio</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 font-semibold text-zinc-900">720p HD</td>
+                  <td className="py-3 px-4">MP4 (H.264 + AAC)</td>
+                  <td className="py-3 px-4">Fast downloads &amp; WhatsApp/social sharing</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 font-semibold text-zinc-900">480p SD</td>
+                  <td className="py-3 px-4">MP4 (H.264 + AAC)</td>
+                  <td className="py-3 px-4">Low data usage &amp; quick previews</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 font-semibold text-zinc-900">Audio Only</td>
+                  <td className="py-3 px-4">MP3 / M4A (up to 320kbps)</td>
+                  <td className="py-3 px-4">Music, podcasts, Reels audio &amp; ringtones</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 font-semibold text-zinc-900">HD Cover Thumbnail</td>
+                  <td className="py-3 px-4">JPG / PNG</td>
+                  <td className="py-3 px-4">Full-resolution video cover artwork</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+            {[
+              { title: "No App Required", desc: "Runs 100% online in Chrome, Safari, Edge, and Firefox." },
+              { title: "Mobile & Desktop", desc: "Works smoothly on iPhone, iPad, Android, Mac, and PC." },
+              { title: "Audio Included", desc: "Merges AAC audio cleanly so videos play with sound on iOS & Android." },
+              { title: "Quick URL Trick", desc: "Bookmark freevid.in/?url=YOUR_LINK to pre-load any video instantly." },
+            ].map((item) => (
+              <div key={item.title} className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1">
+                <h3 className="text-xs font-extrabold text-zinc-900">{item.title}</h3>
+                <p className="text-[11px] text-zinc-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* FAQ Accordion */}
         <FaqAccordion faqs={config.faqs} />
