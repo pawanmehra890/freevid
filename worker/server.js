@@ -68,7 +68,7 @@ app.get("/info", authMiddleware, async (req, res) => {
   if (!url) return res.status(400).json({ error: "Missing url" });
 
   try {
-    const args = ["--js-runtimes", "node", "--dump-json", "--no-warnings", "--no-playlist"];
+    const args = ["--js-runtimes", "node", "--remote-components", "ejs:github", "--dump-json", "--no-warnings", "--no-playlist"];
     if (PROXY_URL) args.push("--proxy", PROXY_URL);
     const cookiesPath = getCookiesFilePath();
     if (cookiesPath) args.push("--cookies", cookiesPath);
@@ -105,7 +105,7 @@ app.post("/download", authMiddleware, async (req, res) => {
     const jobId = `freevid_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const outputTemplate = path.join(tmpDir, `${jobId}_%(id)s.%(ext)s`);
 
-    const args = ["--js-runtimes", "node", "--concurrent-fragments", "8", "--no-mtime"];
+    const args = ["--js-runtimes", "node", "--remote-components", "ejs:github", "--concurrent-fragments", "8", "--no-mtime"];
     const ffmpegPath = getFfmpegPath();
     if (ffmpegPath) args.push("--ffmpeg-location", ffmpegPath);
     if (PROXY_URL) args.push("--proxy", PROXY_URL);
