@@ -19,7 +19,7 @@ const HIGH_PRIORITY_SLUGS = new Set([
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.freevid.in";
-  const lastModified = "2026-11-28T00:00:00.000Z";
+  const lastModified = "2026-11-29T00:00:00.000Z";
 
   const toolEntries: MetadataRoute.Sitemap = Object.keys(TOOL_ROUTES).map((slug) => ({
     url: `${baseUrl}/${slug}/`,
