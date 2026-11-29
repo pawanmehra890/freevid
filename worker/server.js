@@ -13,6 +13,18 @@ const PORT = process.env.PORT || 8080;
 const WORKER_SECRET = process.env.MEDIA_WORKER_SECRET || "";
 const PROXY_URL = process.env.YTDLP_PROXY || "";
 
+function getCookiesFilePath() {
+  const b64 = process.env.YTDLP_COOKIES_B64 || "";
+  const raw = process.env.YTDLP_COOKIES || "";
+  if (!b64 && !raw) return null;
+  const cookiesPath = path.join(os.tmpdir(), "ytdlp_cookies.txt");
+  if (!fs.existsSync(cookiesPath)) {
+    const content = b64 ? Buffer.from(b64, "base64").toString("utf8") : raw;
+    fs.writeFileSync(cookiesPath, content, { mode: 0o600 });
+  }
+  return cookiesPath;
+}
+
 function getYtDlpBin() {
   const candidates = [
     "/Library/Frameworks/Python.framework/Versions/3.14/bin/yt-dlp",
@@ -58,6 +70,8 @@ app.get("/info", authMiddleware, async (req, res) => {
   try {
     const args = ["--js-runtimes", "node", "--dump-json", "--no-warnings", "--no-playlist"];
     if (PROXY_URL) args.push("--proxy", PROXY_URL);
+    const cookiesPath = getCookiesFilePath();
+    if (cookiesPath) args.push("--cookies", cookiesPath);
     args.push(String(url).trim());
 
     const { stdout } = await execFileAsync(getYtDlpBin(), args, {
@@ -95,6 +109,8 @@ app.post("/download", authMiddleware, async (req, res) => {
     const ffmpegPath = getFfmpegPath();
     if (ffmpegPath) args.push("--ffmpeg-location", ffmpegPath);
     if (PROXY_URL) args.push("--proxy", PROXY_URL);
+    const cookiesPath = getCookiesFilePath();
+    if (cookiesPath) args.push("--cookies", cookiesPath);
 
     if (quality === "audio") {
       args.push("-f", "bestaudio", "--extract-audio", "--audio-format", "mp3", "--audio-quality", "0");
