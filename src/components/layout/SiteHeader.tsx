@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
@@ -49,11 +50,14 @@ export default function SiteHeader() {
         <div className="flex items-center justify-between h-14 sm:h-16">
           {/* Brand Logo */}
           <a href="/" className="flex items-center gap-2 group focus:outline-none shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 sm:w-5 sm:h-5 text-white">
-                <path d="M4 5.5v13l7.5-6.5L4 5.5zm16 0l-7.5 6.5 7.5 6.5v-13z" />
-              </svg>
-            </div>
+            <Image
+              src="/logo.jpeg"
+              alt="FreeVid"
+              width={36}
+              height={36}
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shadow-sm group-hover:scale-105 transition-transform"
+              priority
+            />
             <div className="flex flex-col">
               <span className="font-extrabold text-base sm:text-lg tracking-tight text-zinc-900 leading-none">
                 FreeVid

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { FOOTER_LINKS } from "@/config/navigation";
 import { ShieldCheck } from "lucide-react";
 
@@ -10,11 +11,13 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-sm">
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-                  <path d="M4 5.5v13l7.5-6.5L4 5.5zm16 0l-7.5 6.5 7.5 6.5v-13z" />
-                </svg>
-              </div>
+              <Image
+                src="/logo.jpeg"
+                alt="FreeVid"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-xl object-cover shadow-sm"
+              />
               <span className="font-extrabold text-lg text-zinc-900 tracking-tight">
                 FreeVid
               </span>
