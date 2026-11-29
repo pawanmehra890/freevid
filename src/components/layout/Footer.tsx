@@ -10,18 +10,15 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-zinc-200">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-3">
-            <div className="flex items-center gap-2.5">
+            <a href="/" className="inline-flex items-center">
               <Image
                 src="/logo.jpeg"
                 alt="FreeVid"
-                width={32}
-                height={32}
-                className="w-8 h-8 rounded-xl object-cover shadow-sm"
+                width={160}
+                height={77}
+                className="h-10 sm:h-12 w-auto object-contain rounded-lg"
               />
-              <span className="font-extrabold text-lg text-zinc-900 tracking-tight">
-                FreeVid
-              </span>
-            </div>
+            </a>
             <p className="text-xs text-zinc-600 leading-relaxed max-w-sm">
               Fast, free HD video &amp; MP3 downloader for YouTube, YouTube Shorts, Spotify, Instagram Reels, TikTok, Facebook, Pinterest, and X.
             </p>

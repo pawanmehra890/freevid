@@ -49,34 +49,25 @@ export default function SiteHeader() {
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16">
           {/* Brand Logo */}
-          <a href="/" className="flex items-center gap-2 group focus:outline-none shrink-0">
+          <a href="/" className="flex items-center group focus:outline-none shrink-0">
             <Image
               src="/logo.jpeg"
               alt="FreeVid"
-              width={36}
-              height={36}
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shadow-sm group-hover:scale-105 transition-transform"
+              width={180}
+              height={87}
+              className="h-11 sm:h-14 w-auto object-contain group-hover:scale-[1.03] transition-transform"
               priority
             />
-            <div className="flex flex-col">
-              <span className="font-extrabold text-base sm:text-lg tracking-tight text-zinc-900 leading-none">
-                FreeVid
-              </span>
-              <span className="text-[9px] font-semibold tracking-wider text-emerald-600 uppercase mt-0.5">
-                Video Downloader
-              </span>
-            </div>
           </a>
 
           {/* Desktop Navigation */}
           <nav ref={navRef} className="hidden lg:flex items-center gap-1">
             <a
               href="/"
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-                pathname === "/"
-                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                  : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
-              }`}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${pathname === "/"
+                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
+                }`}
             >
               Home
             </a>
@@ -89,18 +80,16 @@ export default function SiteHeader() {
                     type="button"
                     onClick={() => setOpenDropdown(isOpen ? null : menu.title)}
                     onMouseEnter={() => setOpenDropdown(menu.title)}
-                    className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                      isOpen
-                        ? "text-emerald-700 bg-emerald-50 border border-emerald-200"
-                        : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
-                    }`}
+                    className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${isOpen
+                      ? "text-emerald-700 bg-emerald-50 border border-emerald-200"
+                      : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
+                      }`}
                     aria-expanded={isOpen}
                   >
                     <span>{menu.title}</span>
                     <ChevronDown
-                      className={`w-3 h-3 text-emerald-600 transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`w-3 h-3 text-emerald-600 transition-transform ${isOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -186,9 +175,8 @@ export default function SiteHeader() {
                   >
                     <span>{menu.title}</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-emerald-600 transition-transform ${
-                        isExpanded ? "rotate-180" : ""
-                      }`}
+                      className={`w-3.5 h-3.5 text-emerald-600 transition-transform ${isExpanded ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
