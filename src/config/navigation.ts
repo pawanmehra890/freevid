@@ -45,7 +45,7 @@ export const NAVIGATION_MENUS: NavigationMenu[] = [
 export const DIRECT_PLATFORM_LINKS = [
   { label: "Spotify", href: "/spotify-downloader/" },
   { label: "Facebook", href: "/facebook-video-tools/" },
-  { label: "X", href: "/x-video-tools/" },
+  { label: "Twitter", href: "/x-video-tools/" },
   { label: "Threads", href: "/threads-video-tools/" },
   { label: "Dailymotion", href: "/dailymotion-video-tools/" },
 ];
@@ -62,7 +62,7 @@ export const FOOTER_LINKS = {
   platforms: [
     { label: "Spotify MP3 Downloader", href: "/spotify-downloader/" },
     { label: "Facebook Downloader", href: "/facebook-video-tools/" },
-    { label: "X / Twitter Downloader", href: "/x-video-tools/" },
+    { label: "Twitter Video Downloader", href: "/x-video-tools/" },
     { label: "Threads Downloader", href: "/threads-video-tools/" },
     { label: "Dailymotion Downloader", href: "/dailymotion-video-tools/" },
     { label: "YouTube to MP3", href: "/youtube-to-mp3/" },

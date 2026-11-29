@@ -654,26 +654,26 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
   "x-video-tools": {
     slug: "x-video-tools",
     platform: "x",
-    name: "X (Twitter) Video Downloader",
+    name: "Twitter Video Downloader",
     badge: "HD MP4",
-    h1: "X (Twitter) Video Downloader",
-    intro: "Download videos and animated GIFs from X (Twitter) posts in crisp HD MP4 format with full audio and zero watermarks.",
+    h1: "Twitter Video Downloader – Download Twitter Videos HD",
+    intro: "Download Twitter (X) videos and animated GIFs online in crisp HD MP4 format with full audio and zero watermarks.",
     toolType: "platform-info",
     capability: "official_embed_only",
     inputModes: ["authorized_direct_url"],
     outputFormats: ["MP4 (HD)", "Audio"],
     instructions: [
-      "Open the X (Twitter) post and tap Share → Copy link to post.",
+      "Open the Twitter (X) post and tap Share → Copy link to post.",
       "Paste the post URL into the box above and choose your preferred resolution.",
       "Click Download to save the HD MP4 video directly to your device."
     ],
     faqs: [
-      { question: "Can I download X (Twitter) videos in HD?", answer: "Yes, FreeVid downloads the highest resolution MP4 available on the post, up to 1080p." },
-      { question: "Can I save Twitter GIFs too?", answer: "Yes, X/Twitter GIF posts are saved as lightweight MP4 files ready to share." },
+      { question: "How do I download Twitter videos online in HD?", answer: "Yes, FreeVid downloads the highest resolution MP4 available on the Twitter post, up to 1080p." },
+      { question: "Can I save Twitter GIFs too?", answer: "Yes, Twitter GIF posts are saved as lightweight MP4 files ready to share." },
       { question: "Does it work on iPhone and Android?", answer: "Yes, it works in Safari, Chrome, and all modern mobile browsers." }
     ],
     relatedTools: ["spotify-downloader", "instagram-downloader", "tiktok-downloader"],
-    metadata: { title: "X (Twitter) Video Downloader - Save HD MP4 | FreeVid", description: "Download X and Twitter videos and GIFs in HD MP4 for free.", canonicalPath: "/x-video-tools/" }
+    metadata: { title: "Twitter Video Downloader - Download Twitter Videos HD | FreeVid", description: "Free online Twitter video downloader. Download Twitter videos and GIFs in HD MP4 with audio on iPhone, Android, and PC.", canonicalPath: "/x-video-tools/" }
   },
 
   "spotify-downloader": {
@@ -722,7 +722,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
       { question: "Is there any login or watermark?", answer: "No login is required and audio downloads are clean and unlimited." }
     ],
     relatedTools: ["instagram-reels-downloader", "spotify-downloader", "tiktok-to-mp3"],
-    metadata: { title: "Instagram Reels Audio Downloader - Save Reel Sound as MP3 | FreeVid", description: "Download trending Instagram Reels audio and background music as MP3 for free.", canonicalPath: "/instagram-reels-audio-downloader/" }
+    metadata: { title: "Instagram Reels Audio Finder & MP3 Downloader | FreeVid", description: "Free Instagram Reels audio finder and MP3 downloader. Download trending Instagram Reels audio and background music as MP3 for free.", canonicalPath: "/instagram-reels-audio-downloader/" }
   },
 
   "youtube-shorts-to-mp3": {

@@ -601,7 +601,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-zinc-900 text-white flex items-center justify-center shadow-md border border-zinc-700 group-hover:scale-110 transition-transform">
                   <span className="font-extrabold text-xs">𝕏</span>
                 </div>
-                <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">X</span>
+                <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">Twitter</span>
               </a>
 
               <a
@@ -638,7 +638,7 @@ export default function HomePage() {
               { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
               { label: "Facebook Video HD", href: "/facebook-video-tools/" },
               { label: "Pinterest Video", href: "/pinterest-video-tools/" },
-              { label: "X / Twitter Video", href: "/x-video-tools/" },
+              { label: "Twitter Video Download", href: "/x-video-tools/" },
             ].map((item) => (
               <a
                 key={item.href}
