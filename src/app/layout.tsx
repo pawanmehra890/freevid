@@ -4,16 +4,18 @@ import "./globals.css";
 import CookieConsent from "@/components/layout/CookieConsent";
 
 export const metadata: Metadata = {
-  title: "FreeVid - Fast HD Video Downloader & Media Studio",
+  title: "FreeVid - Free Online Video & Audio Downloader (1080p MP4 & MP3)",
   description:
-    "Download HD videos and MP3 audio from YouTube, YouTube Shorts, Spotify, Instagram Reels, TikTok, Facebook, Pinterest, and X.",
+    "Download HD 1080p MP4 videos and 320kbps MP3 audio online for free from YouTube, YouTube Shorts, Instagram Reels, TikTok (no watermark), Facebook Reels, Spotify, Pinterest, and X.",
   keywords: [
     "FreeVid",
-    "video downloader",
-    "YouTube Shorts downloader",
-    "Spotify MP3 downloader",
-    "Instagram Reels downloader",
-    "TikTok video downloader",
+    "free online video downloader",
+    "YouTube Shorts downloader 1080p",
+    "YouTube to MP3 320kbps",
+    "Instagram Reels downloader with audio",
+    "TikTok video downloader without watermark",
+    "Facebook Reels downloader HD",
+    "Spotify MP3 downloader 320kbps",
     "Pinterest video downloader",
   ],
   robots: {

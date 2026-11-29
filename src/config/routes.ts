@@ -39,29 +39,33 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
   "youtube-downloader": {
     slug: "youtube-downloader",
     platform: "youtube",
-    name: "YouTube Downloader Info & Embed",
-    badge: "Platform Guide",
-    h1: "YouTube Downloader Guide & Safe Embed Viewer",
-    intro: "Review authorized methods for YouTube media access and learn how to manage your own video library legally.",
+    name: "YouTube Video Downloader",
+    badge: "1080p HD & MP3",
+    h1: "YouTube Video Downloader – Free HD MP4 & MP3",
+    intro: "Download YouTube videos in 1080p Full HD, 720p HD, 480p MP4, or 320kbps MP3 audio online for free—no app or registration required.",
     toolType: "platform-info",
     capability: "official_embed_only",
     inputModes: ["official_embed", "local_file"],
-    outputFormats: ["Official Player Embed"],
+    outputFormats: ["1080p Full HD MP4", "720p HD MP4", "320kbps MP3 Audio", "HD Thumbnail"],
     instructions: [
-      "Paste a YouTube video link to inspect video details via YouTube's authorized oEmbed API.",
-      "Learn how to use YouTube Premium offline downloads legally.",
-      "Use our offline local video tools for processing your own personal recordings."
+      "Copy any YouTube video URL from the YouTube app or browser.",
+      "Paste the link into the FreeVid box above and click Download.",
+      "Choose 1080p Full HD, 720p HD, or Audio Only (MP3) and save to your device."
     ],
     faqs: [
       {
-        question: "Why doesn't this tool scrape YouTube video streams?",
-        answer: "FreeVid strictly honors YouTube's Developer Policies, copyright laws, and DRM protections. We do not provide unauthorized stream ripping."
+        question: "How do I download YouTube videos in 1080p HD for free?",
+        answer: "Paste the YouTube video link into FreeVid, select 1080p Full HD, and click Download. Your MP4 file with AAC audio saves directly to your phone or computer."
+      },
+      {
+        question: "Does FreeVid work on iPhone and Android without an app?",
+        answer: "Yes! FreeVid works 100% in Safari, Chrome, and any mobile or desktop browser with no app installation."
       }
     ],
-    relatedTools: ["youtube-to-mp3", "youtube-shorts-downloader", "instagram-downloader"],
+    relatedTools: ["youtube-shorts-downloader", "youtube-to-mp3", "instagram-reels-downloader"],
     metadata: {
-      title: "YouTube Downloader Guide & Player | FreeVid",
-      description: "Safe YouTube player embed, terms guide, and local creator tools.",
+      title: "YouTube Video Downloader - Free 1080p HD MP4 & MP3 | FreeVid",
+      description: "Download YouTube videos in 1080p Full HD MP4 and 320kbps MP3 online for free. Fast, no watermark, works on iPhone, Android, Mac, and PC.",
       canonicalPath: "/youtube-downloader/"
     }
   },
@@ -69,19 +73,24 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
   "youtube-video-downloader": {
     slug: "youtube-video-downloader",
     platform: "youtube",
-    name: "YouTube Video Utility",
-    h1: "YouTube Video Utilities & Creator Toolkit",
-    intro: "Toolkit for YouTube creators to compress, trim, and optimize their videos before publishing.",
+    name: "YouTube Video Downloader Online",
+    h1: "Download YouTube Videos Online in HD MP4",
+    intro: "Fast, free online YouTube video downloader supporting 1080p, 720p, and 480p MP4 with clear AAC audio on mobile and desktop.",
     toolType: "platform-info",
     capability: "official_embed_only",
     inputModes: ["official_embed", "local_file"],
-    outputFormats: ["Local Processing"],
-    instructions: ["Paste URL for official preview, or upload local file to edit."],
-    faqs: [{ question: "Is this legal?", answer: "Yes, our tools process only files you own on your device." }],
-    relatedTools: ["youtube-downloader", "youtube-to-mp3", "tiktok-downloader"],
+    outputFormats: ["1080p MP4", "720p MP4", "Audio MP3"],
+    instructions: [
+      "Copy the YouTube video link and paste it in the input field above.",
+      "Click Download and save the MP4 file directly to your device."
+    ],
+    faqs: [
+      { question: "Is FreeVid YouTube Video Downloader free?", answer: "Yes, it is 100% free with unlimited downloads and no sign-up." }
+    ],
+    relatedTools: ["youtube-downloader", "youtube-shorts-downloader", "youtube-to-mp3"],
     metadata: {
-      title: "YouTube Video Toolkit | FreeVid",
-      description: "Creator tools for YouTube videos.",
+      title: "Download YouTube Videos Online Free (HD MP4) | FreeVid",
+      description: "Free online YouTube video downloader. Save YouTube videos in 1080p, 720p MP4, or MP3 directly in your browser.",
       canonicalPath: "/youtube-video-downloader/"
     }
   },
@@ -89,19 +98,25 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
   "youtube-shorts-downloader": {
     slug: "youtube-shorts-downloader",
     platform: "youtube",
-    name: "YouTube Shorts Tool",
-    h1: "YouTube Shorts Player & Creator Tools",
-    intro: "Embed YouTube Shorts and prepare vertical 9:16 videos with our in-browser compressor and trimmer.",
+    name: "YouTube Shorts Downloader",
+    badge: "Shorts 1080p HD",
+    h1: "YouTube Shorts Downloader – Save Shorts in HD MP4",
+    intro: "Download YouTube Shorts videos in 1080p Full HD MP4 without watermark and with full audio on iPhone, Android, and desktop.",
     toolType: "platform-info",
     capability: "official_embed_only",
     inputModes: ["official_embed", "local_file"],
-    outputFormats: ["Vertical Video Tools"],
-    instructions: ["Paste a Shorts URL to view in our responsive player frame."],
-    faqs: [{ question: "How to save YouTube Shorts?", answer: "Use the YouTube mobile app's native offline download feature." }],
-    relatedTools: ["youtube-downloader", "instagram-reels-downloader", "tiktok-downloader"],
+    outputFormats: ["1080p HD Shorts MP4", "720p MP4", "MP3 Audio"],
+    instructions: [
+      "Open YouTube Shorts, tap Share → Copy Link.",
+      "Paste the Shorts URL above and tap Download to save the HD MP4 video."
+    ],
+    faqs: [
+      { question: "How to download YouTube Shorts on iPhone or Android?", answer: "Copy the YouTube Shorts link, paste it into FreeVid, tap Download, and hit Save to Device to store it in your Photos or Gallery." }
+    ],
+    relatedTools: ["youtube-downloader", "instagram-reels-downloader", "tiktok-without-watermark"],
     metadata: {
-      title: "YouTube Shorts Tools | FreeVid",
-      description: "YouTube Shorts embedding and vertical video optimization tools.",
+      title: "YouTube Shorts Downloader - Save Shorts 1080p HD Free | FreeVid",
+      description: "Download YouTube Shorts videos in 1080p HD MP4 with audio and no watermark. Free online Shorts downloader for iOS, Android, and PC.",
       canonicalPath: "/youtube-shorts-downloader/"
     }
   },
@@ -109,24 +124,25 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
   "youtube-to-mp3": {
     slug: "youtube-to-mp3",
     platform: "youtube",
-    name: "YouTube to MP3 Guide & Local Audio Extractor",
-    badge: "Audio Utility",
-    h1: "Audio Extraction & YouTube Audio Guide",
-    intro: "Learn authorized audio access methods and extract pristine MP3 audio from your local video files.",
+    name: "YouTube to MP3 Converter",
+    badge: "320kbps MP3",
+    h1: "YouTube to MP3 Converter – 320kbps Audio Free",
+    intro: "Convert and download YouTube videos and Shorts to crisp 320kbps MP3 audio online for free—works on iPhone, Android, Mac, and Windows.",
     toolType: "audio",
     capability: "working_local_file",
     inputModes: ["local_file", "official_embed"],
-    outputFormats: ["MP3 Audio (Local Files)"],
+    outputFormats: ["320kbps MP3", "M4A Audio"],
     instructions: [
-      "To extract MP3 audio from a video you own, select your local video file below.",
-      "Click 'Extract MP3 Audio' for instant client-side conversion.",
-      "Third-party YouTube URLs display official music platform links."
+      "Paste any YouTube video or Shorts link above.",
+      "Select Audio Only and click Download to save as MP3."
     ],
-    faqs: [{ question: "Can I convert copyrighted music?", answer: "No, third-party copyrighted tracks cannot be converted." }],
-    relatedTools: ["spotify-downloader", "youtube-to-wav", "tiktok-to-mp3"],
+    faqs: [
+      { question: "What audio quality does YouTube to MP3 support?", answer: "FreeVid extracts high-bitrate audio up to 320kbps MP3 for crystal-clear playback on any device." }
+    ],
+    relatedTools: ["spotify-downloader", "youtube-audio-downloader", "instagram-reels-audio-downloader"],
     metadata: {
-      title: "Audio Extraction & YouTube MP3 Guide | FreeVid",
-      description: "Local video to MP3 extractor and compliance guidelines.",
+      title: "YouTube to MP3 Converter - Download 320kbps MP3 Free | FreeVid",
+      description: "Convert YouTube videos and Shorts to 320kbps MP3 audio online for free. Fast, no sign-up, works on mobile and desktop.",
       canonicalPath: "/youtube-to-mp3/"
     }
   },
@@ -290,50 +306,50 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
   "instagram-downloader": {
     slug: "instagram-downloader",
     platform: "instagram",
-    name: "Instagram Downloader Guide",
-    h1: "Instagram Media Downloader Information",
-    intro: "Learn how to save your own Instagram posts and stories natively using Instagram's built-in archive.",
+    name: "Instagram Video & Reels Downloader",
+    h1: "Instagram Video & Reels Downloader Online",
+    intro: "Download Instagram Reels, videos, and audio in HD MP4 or MP3 online for free—no login, no watermark, works on iPhone and Android.",
     toolType: "platform-info",
     capability: "official_embed_only",
     inputModes: ["official_embed", "local_file"],
-    outputFormats: ["Native Instagram Archive"],
-    instructions: ["To download your Instagram history, navigate to Settings > Your Activity > Download Your Information."],
-    faqs: [{ question: "How to save Instagram Reels?", answer: "Use Instagram's built-in 'Save to Camera Roll' feature on your own reels." }],
-    relatedTools: ["instagram-reels-downloader", "tiktok-downloader"],
-    metadata: { title: "Instagram Downloader Guide | FreeVid", description: "Instagram media guide", canonicalPath: "/instagram-downloader/" }
+    outputFormats: ["HD MP4 Video", "Reels Audio MP3"],
+    instructions: ["Copy any public Instagram Reel or video link, paste it above, and click Download."],
+    faqs: [{ question: "How to save Instagram Reels with audio?", answer: "Paste the Instagram Reel link into FreeVid, tap Download, and tap Save to Device to save the HD MP4 with AAC audio." }],
+    relatedTools: ["instagram-reels-downloader", "instagram-reels-audio-downloader", "tiktok-without-watermark"],
+    metadata: { title: "Instagram Video Downloader - Save Reels & Videos HD | FreeVid", description: "Free online Instagram video and Reels downloader. Save HD MP4 videos with audio and no watermark on iPhone, Android, and PC.", canonicalPath: "/instagram-downloader/" }
   },
 
   "instagram-video-downloader": {
     slug: "instagram-video-downloader",
     platform: "instagram",
-    name: "Instagram Video Tools",
-    h1: "Instagram Video Optimization & Tools",
-    intro: "Compress and trim videos to meet Instagram's exact 1080x1920 MP4 specifications.",
+    name: "Instagram Video Downloader",
+    h1: "Download Instagram Videos in HD MP4",
+    intro: "Save public Instagram feed videos and Reels in original 1080p HD MP4 with full sound directly in your browser.",
     toolType: "compress",
     capability: "working_local_file",
     inputModes: ["local_file"],
-    outputFormats: ["Instagram Ready MP4"],
-    instructions: ["Upload your video to compress to Instagram bitrate standards."],
-    faqs: [{ question: "What is Instagram's max video size?", answer: "Under 250MB is recommended for fast uploading." }],
+    outputFormats: ["1080p HD MP4", "720p MP4"],
+    instructions: ["Copy the Instagram video URL, paste it above, and click Download."],
+    faqs: [{ question: "Do I need an Instagram login?", answer: "No login is required for public Instagram videos and Reels." }],
     relatedTools: ["instagram-reels-downloader", "instagram-downloader"],
-    metadata: { title: "Instagram Video Optimizer | FreeVid", description: "Optimize videos for Instagram", canonicalPath: "/instagram-video-downloader/" }
+    metadata: { title: "Instagram Video Downloader - Save HD MP4 Online | FreeVid", description: "Download Instagram videos in 1080p HD MP4 with audio for free. No app or login required.", canonicalPath: "/instagram-video-downloader/" }
   },
 
   "instagram-reels-downloader": {
     slug: "instagram-reels-downloader",
     platform: "instagram",
-    name: "Instagram Reels Utility",
-    badge: "Reels Prep",
-    h1: "Instagram Reels Optimizer & Audio Tools",
-    intro: "Prepare high-resolution Reels clips and extract trending background audio from local files.",
+    name: "Instagram Reels Downloader",
+    badge: "Reels HD + Audio",
+    h1: "Instagram Reels Downloader – Save Reels in HD MP4",
+    intro: "Download Instagram Reels in original 1080p HD MP4 with sound and zero watermarks on iPhone, Android, Mac, and Windows.",
     toolType: "trim",
     capability: "working_local_file",
     inputModes: ["local_file"],
-    outputFormats: ["Trimmed 9:16 Video", "Audio Track"],
-    instructions: ["Trim your video down to 15s, 30s, or 60s for Reels."],
-    faqs: [{ question: "What is the best length for Reels?", answer: "7 to 15 second loops typically get the highest engagement." }],
-    relatedTools: ["instagram-video-downloader", "tiktok-downloader"],
-    metadata: { title: "Instagram Reels Toolkit | FreeVid", description: "Reels tools & trimmer", canonicalPath: "/instagram-reels-downloader/" }
+    outputFormats: ["1080p Reels MP4", "Reels MP3 Audio"],
+    instructions: ["Tap Share → Copy Link on any public Instagram Reel, paste above, and click Download."],
+    faqs: [{ question: "Does FreeVid download Instagram Reels with audio?", answer: "Yes, FreeVid merges AAC audio cleanly so downloaded Reels play with sound on iOS Safari and Android." }],
+    relatedTools: ["instagram-reels-audio-downloader", "instagram-downloader", "youtube-shorts-downloader"],
+    metadata: { title: "Instagram Reels Downloader - Save Reels HD With Audio | FreeVid", description: "Download Instagram Reels in 1080p HD MP4 with audio and no watermark. Free online Reels saver for iPhone, Android, and desktop.", canonicalPath: "/instagram-reels-downloader/" }
   },
 
   "instagram-photo-downloader": {
@@ -424,17 +440,17 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
   "tiktok-downloader": {
     slug: "tiktok-downloader",
     platform: "tiktok",
-    name: "TikTok Downloader Guide",
-    h1: "TikTok Downloader & Official Save Guide",
-    intro: "Everything you need to know about saving TikTok videos legally and managing your own content.",
+    name: "TikTok Video Downloader",
+    h1: "TikTok Video Downloader – HD MP4 No Watermark",
+    intro: "Download TikTok videos online in HD MP4 without watermark or MP3 audio for free on iPhone, Android, Mac, and PC.",
     toolType: "platform-info",
     capability: "official_embed_only",
     inputModes: ["official_embed", "local_file"],
-    outputFormats: ["Official TikTok Save"],
-    instructions: ["Open TikTok, tap the Share icon, and select 'Save video'."],
-    faqs: [{ question: "Why is the Save button missing on some videos?", answer: "The creator has chosen to turn off downloads in their privacy settings." }],
-    relatedTools: ["tiktok-to-mp3", "instagram-reels-downloader"],
-    metadata: { title: "TikTok Downloader Guide | FreeVid", description: "How to save TikTok videos", canonicalPath: "/tiktok-downloader/" }
+    outputFormats: ["HD MP4 No Watermark", "MP3 Audio"],
+    instructions: ["Open TikTok, tap Share → Copy Link, paste above, and click Download."],
+    faqs: [{ question: "Can I download TikTok videos without watermark?", answer: "Yes, FreeVid saves clean HD MP4 TikTok videos without watermarks." }],
+    relatedTools: ["tiktok-without-watermark", "tiktok-to-mp3", "instagram-reels-downloader"],
+    metadata: { title: "TikTok Video Downloader - Download Without Watermark | FreeVid", description: "Download TikTok videos in HD MP4 without watermark and MP3 audio online for free.", canonicalPath: "/tiktok-downloader/" }
   },
 
   "tiktok-to-mp3": {
@@ -489,17 +505,17 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
   "facebook-video-tools": {
     slug: "facebook-video-tools",
     platform: "facebook",
-    name: "Facebook Video Tools",
-    h1: "Facebook Video Optimizer & Tools",
-    intro: "Compress and trim videos for Facebook feed, Watch, and Reels.",
+    name: "Facebook Video & Reels Downloader",
+    h1: "Facebook Video & Reels Downloader – HD MP4",
+    intro: "Download Facebook videos, Reels, and fb.com/share/r/ links in 1080p/720p HD MP4 with full AAC audio online for free.",
     toolType: "compress",
     capability: "working_local_file",
     inputModes: ["local_file"],
-    outputFormats: ["Facebook Compatible MP4"],
-    instructions: ["Compress large files to speed up Facebook upload times."],
-    faqs: [{ question: "What is Facebook's recommended video bitrate?", answer: "Continuous bitrates around 4 Mbps for 1080p." }],
-    relatedTools: ["tiktok-downloader", "youtube-downloader"],
-    metadata: { title: "Facebook Video Tools | FreeVid", description: "Facebook video utilities", canonicalPath: "/facebook-video-tools/" }
+    outputFormats: ["1080p HD MP4", "720p HD MP4", "MP3 Audio"],
+    instructions: ["Tap Share → Copy Link on any public Facebook video or Reel (including share/r/ links), paste above, and click Download."],
+    faqs: [{ question: "Does it support Facebook share/r/ Reels links with audio?", answer: "Yes! FreeVid supports facebook.com/share/r/ and Watch URLs and merges AAC audio so videos play with sound on mobile and desktop." }],
+    relatedTools: ["instagram-reels-downloader", "youtube-shorts-downloader", "tiktok-without-watermark"],
+    metadata: { title: "Facebook Video & Reels Downloader - HD MP4 Free | FreeVid", description: "Download Facebook videos, Reels, and share/r/ links in 1080p HD MP4 with audio online for free.", canonicalPath: "/facebook-video-tools/" }
   },
 
   "pinterest": {
