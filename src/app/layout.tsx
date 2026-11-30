@@ -4,9 +4,9 @@ import "./globals.css";
 import CookieConsent from "@/components/layout/CookieConsent";
 
 export const metadata: Metadata = {
-  title: "FreeVid - Free Online Video & Audio Downloader (1080p MP4 & MP3)",
+  title: "FreeVid - Free Online Video & MP3 Downloader (1080p HD)",
   description:
-    "Download HD 1080p MP4 videos and 320kbps MP3 audio online for free from YouTube, YouTube Shorts, Instagram Reels, TikTok (no watermark), Facebook Reels, Spotify, Pinterest, and X.",
+    "Download HD 1080p MP4 videos and 320kbps MP3 audio free from YouTube, Shorts, Instagram Reels, TikTok, Facebook, Twitter, and Spotify—no app needed.",
   keywords: [
     "FreeVid",
     "free online video downloader",

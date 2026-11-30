@@ -1,0 +1,29 @@
+# FreeVid (https://www.freevid.in/)
+
+> FreeVid is a fast, free browser-based online video and audio downloader for YouTube, YouTube Shorts, Instagram Reels, TikTok (no watermark), Facebook Reels, Twitter (X), Spotify (320kbps MP3), Pinterest, Threads, and Dailymotion.
+
+## Key Capabilities
+- **1080p / 720p / 480p MP4 Video Downloads**: Properly muxed H.264 + AAC audio (`-movflags +faststart`) for instant playback with sound on iPhone (iOS Safari), Android, Windows, and macOS.
+- **320kbps MP3 & M4A Audio Extraction**: Save music, podcasts, and Instagram Reels audio cleanly.
+- **Zero App or Login Required**: Runs 100% in modern mobile and desktop browsers.
+- **Quick URL Pre-Load**: Open `https://www.freevid.in/?url=VIDEO_URL` to pre-fill any public video link.
+
+## Main Pages
+- [Homepage](https://www.freevid.in/)
+- [YouTube Video Downloader](https://www.freevid.in/youtube-downloader/)
+- [YouTube Shorts Downloader](https://www.freevid.in/youtube-shorts-downloader/)
+- [YouTube to MP3 Converter](https://www.freevid.in/youtube-to-mp3/)
+- [Instagram Reels Downloader](https://www.freevid.in/instagram-reels-downloader/)
+- [Instagram Reels Audio Finder & MP3](https://www.freevid.in/instagram-reels-audio-downloader/)
+- [TikTok Video Downloader Without Watermark](https://www.freevid.in/tiktok-without-watermark/)
+- [Facebook Video & Reels Downloader](https://www.freevid.in/facebook-video-tools/)
+- [Twitter Video Downloader](https://www.freevid.in/x-video-tools/)
+- [Spotify MP3 Downloader](https://www.freevid.in/spotify-downloader/)
+- [Pinterest Video Downloader](https://www.freevid.in/pinterest-video-tools/)
+
+## Policies & Trust
+- [About FreeVid](https://www.freevid.in/about/)
+- [Privacy Policy](https://www.freevid.in/privacy-policy/)
+- [Terms of Service](https://www.freevid.in/terms/)
+- [Copyright & DMCA](https://www.freevid.in/copyright/)
+- [Contact](https://www.freevid.in/contact/)

@@ -303,11 +303,64 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "FreeVid",
-            url: "https://www.freevid.in/",
-            description:
-              "Fast, free HD video & 320kbps MP3 downloader for YouTube, YouTube Shorts, Spotify, Instagram Reels, TikTok, Facebook, Pinterest, X, Threads, and Dailymotion.",
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": "https://www.freevid.in/#organization",
+                name: "FreeVid",
+                url: "https://www.freevid.in/",
+                logo: "https://www.freevid.in/logo.jpeg",
+                sameAs: [
+                  "https://github.com/pawanmehra890/freevid",
+                ],
+              },
+              {
+                "@type": "WebSite",
+                "@id": "https://www.freevid.in/#website",
+                name: "FreeVid",
+                url: "https://www.freevid.in/",
+                publisher: { "@id": "https://www.freevid.in/#organization" },
+                description:
+                  "Free online HD 1080p MP4 video and 320kbps MP3 downloader for YouTube, Shorts, Instagram Reels, TikTok, Facebook, Twitter, Spotify, and Pinterest.",
+                potentialAction: {
+                  "@type": "SearchAction",
+                  target: "https://www.freevid.in/?url={search_term_string}",
+                  "query-input": "required name=search_term_string",
+                },
+              },
+              {
+                "@type": "WebPage",
+                "@id": "https://www.freevid.in/#webpage",
+                url: "https://www.freevid.in/",
+                name: "FreeVid - Free Online Video & MP3 Downloader (1080p HD)",
+                isPartOf: { "@id": "https://www.freevid.in/#website" },
+                about: { "@id": "https://www.freevid.in/#organization" },
+                inLanguage: "en",
+              },
+              {
+                "@type": "WebApplication",
+                name: "FreeVid Video & Audio Downloader",
+                url: "https://www.freevid.in/",
+                applicationCategory: "MultimediaApplication",
+                operatingSystem: "All",
+                offers: {
+                  "@type": "Offer",
+                  price: "0",
+                  priceCurrency: "USD",
+                },
+              },
+              {
+                "@type": "FAQPage",
+                mainEntity: homepageFaqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: faq.answer,
+                  },
+                })),
+              },
+            ],
           }),
         }}
       />
@@ -374,6 +427,7 @@ export default function HomePage() {
                 <LinkIcon className="w-4 h-4 text-emerald-600 shrink-0" />
                 <input
                   type="url"
+                  aria-label="Paste video or audio URL"
                   value={urlInput}
                   onChange={(e) => {
                     setUrlInput(e.target.value);
@@ -649,6 +703,56 @@ export default function HomePage() {
                 <ArrowRight className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               </a>
             ))}
+          </div>
+        </section>
+
+        {/* Rich Editorial Guide (SEO Word Count + H2/H3 Structure) */}
+        <section className="rounded-2xl sm:rounded-3xl border border-zinc-200 bg-zinc-50/70 p-5 sm:p-8 space-y-6">
+          <div className="space-y-2">
+            <h2 className="text-lg sm:text-2xl font-extrabold text-zinc-900">
+              Free All-in-One Online Video &amp; MP3 Downloader
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+              FreeVid is a fast, free online video downloader built to save public videos, Shorts, Reels, and MP3 audio directly in your browser without installing any app or creating an account. Whether you want a YouTube video downloader online for 1080p MP4, an Instagram Reels downloader with full audio, a TikTok video downloader without watermark, or a Twitter video downloader, FreeVid handles everything cleanly on iPhone, Android, Windows, and macOS.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 rounded-2xl bg-white border border-zinc-200 space-y-1.5">
+              <h3 className="text-sm font-extrabold text-zinc-900">
+                YouTube Video, Shorts &amp; 320kbps MP3 Downloader
+              </h3>
+              <p className="text-xs text-zinc-600 leading-relaxed">
+                Use FreeVid to download YouTube videos online for free in 1080p Full HD, 720p HD, or 480p MP4, save vertical YouTube Shorts without watermarks, or convert YouTube videos to 320kbps MP3 audio with one click.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white border border-zinc-200 space-y-1.5">
+              <h3 className="text-sm font-extrabold text-zinc-900">
+                Instagram Reels, Audio Finder &amp; Facebook Reels
+              </h3>
+              <p className="text-xs text-zinc-600 leading-relaxed">
+                Save Instagram Reels in original HD MP4 with sound, extract trending Reels audio as MP3, and download Facebook Reels (including share/r/ links) straight to your phone gallery with proper AAC audio.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white border border-zinc-200 space-y-1.5">
+              <h3 className="text-sm font-extrabold text-zinc-900">
+                TikTok No Watermark, Twitter, Pinterest &amp; Spotify
+              </h3>
+              <p className="text-xs text-zinc-600 leading-relaxed">
+                Download TikTok videos without watermark on iPhone and Android, save Twitter videos and GIFs as HD MP4, grab Pinterest video pins, and download Spotify songs as crisp 320kbps MP3 files.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-white border border-zinc-200 space-y-1.5">
+              <h3 className="text-sm font-extrabold text-zinc-900">
+                Mobile-First Playback &amp; Instant Save to Device
+              </h3>
+              <p className="text-xs text-zinc-600 leading-relaxed">
+                Unlike sites that open broken tabs on iOS Safari, FreeVid renders an inline video preview with a one-tap Save to Device button so your downloaded MP4 or MP3 saves straight to Photos, Gallery, or Files.
+              </p>
+            </div>
           </div>
         </section>
 
