@@ -27,7 +27,10 @@ import {
   ExternalLink,
   ShieldCheck,
   AlertTriangle,
-  Info
+  Info,
+  Instagram,
+  Facebook,
+  Twitter
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { parseAndValidateUrl, ParsedPlatformUrl, isSocialVideoPlatform } from "@/lib/platform-adapters/safeUrl";
@@ -647,8 +650,10 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                 href="/spotify-downloader/"
                 className="flex flex-col items-center gap-1.5 group focus:outline-none"
               >
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#1DB954] text-black flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                  <Music className="w-5 h-5" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#1DB954] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
+                    <path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12S6.2 22.5 12 22.5 22.5 17.8 22.5 12 17.8 1.5 12 1.5zm4.8 15.1c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.9-9.3-1-.4.1-.7-.1-.8-.5s.1-.7.5-.8c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.3-2.9c-.2.4-.7.5-1.1.3-2.9-1.8-7.2-2.3-10.6-1.2-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.9-1.2 8.7-.6 12 1.4.4.2.5.7.2 1zm.1-3c-3.4-2-9.1-2.2-12.4-1.2-.5.2-1.1-.1-1.2-.6-.2-.5.1-1.1.6-1.2 3.8-1.2 10.1-.9 14 1.4.5.3.6.9.3 1.4-.2.4-.8.5-1.3.2z" />
+                  </svg>
                 </div>
                 <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">Spotify</span>
               </a>
@@ -658,7 +663,9 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                 className="flex flex-col items-center gap-1.5 group focus:outline-none"
               >
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-black text-white flex items-center justify-center shadow-md border border-zinc-800 group-hover:scale-110 transition-transform">
-                  <span className="font-extrabold text-xs">Tik</span>
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z" />
+                  </svg>
                 </div>
                 <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">TikTok</span>
               </a>
@@ -668,7 +675,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                 className="flex flex-col items-center gap-1.5 group focus:outline-none"
               >
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-pink-600 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                  <span className="font-extrabold text-xs">IG</span>
+                  <Instagram className="w-5 h-5" />
                 </div>
                 <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">Instagram</span>
               </a>
@@ -678,7 +685,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                 className="flex flex-col items-center gap-1.5 group focus:outline-none"
               >
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#1877F2] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                  <span className="font-extrabold text-sm">f</span>
+                  <Facebook className="w-5 h-5" />
                 </div>
                 <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">Facebook</span>
               </a>
@@ -688,7 +695,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                 className="flex flex-col items-center gap-1.5 group focus:outline-none"
               >
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-zinc-900 text-white flex items-center justify-center shadow-md border border-zinc-700 group-hover:scale-110 transition-transform">
-                  <span className="font-extrabold text-xs">𝕏</span>
+                  <Twitter className="w-5 h-5" />
                 </div>
                 <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">Twitter</span>
               </a>
@@ -698,7 +705,9 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                 className="flex flex-col items-center gap-1.5 group focus:outline-none"
               >
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#E60023] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                  <span className="font-extrabold text-xs">P</span>
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.14-1.88 3.14-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.46-2.18 6.24-5.21 6.24-1.02 0-1.97-.53-2.3-1.15l-.63 2.39c-.23.87-.84 1.97-1.25 2.63.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
+                  </svg>
                 </div>
                 <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">Pinterest</span>
               </a>
