@@ -65,7 +65,7 @@ export default function SiteHeader() {
             <a
               href="/"
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${pathname === "/"
-                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
                 : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
                 }`}
             >
@@ -81,14 +81,14 @@ export default function SiteHeader() {
                     onClick={() => setOpenDropdown(isOpen ? null : menu.title)}
                     onMouseEnter={() => setOpenDropdown(menu.title)}
                     className={`flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${isOpen
-                      ? "text-emerald-700 bg-emerald-50 border border-emerald-200"
+                      ? "text-indigo-700 bg-indigo-50 border border-indigo-200"
                       : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
                       }`}
                     aria-expanded={isOpen}
                   >
                     <span>{menu.title}</span>
                     <ChevronDown
-                      className={`w-3 h-3 text-emerald-600 transition-transform ${isOpen ? "rotate-180" : ""
+                      className={`w-3 h-3 text-indigo-600 transition-transform ${isOpen ? "rotate-180" : ""
                         }`}
                     />
                   </button>
@@ -98,22 +98,22 @@ export default function SiteHeader() {
                       onMouseLeave={() => setOpenDropdown(null)}
                       className="absolute left-0 mt-2 w-64 rounded-2xl bg-white border border-zinc-200 shadow-xl p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                     >
-                      <div className="px-3 py-1 mb-1 text-[10px] font-bold text-emerald-700 uppercase tracking-wider border-b border-zinc-100 flex items-center justify-between">
+                      <div className="px-3 py-1 mb-1 text-[10px] font-bold text-indigo-700 uppercase tracking-wider border-b border-zinc-100 flex items-center justify-between">
                         <span>{menu.title}</span>
-                        <Sparkles className="w-3 h-3 text-emerald-600" />
+                        <Sparkles className="w-3 h-3 text-indigo-600" />
                       </div>
                       <div className="max-h-[320px] overflow-y-auto space-y-0.5 py-1">
                         {menu.items.map((item) => (
                           <a
                             key={item.href}
                             href={item.href}
-                            className="flex items-center justify-between px-3 py-1.5 text-xs font-medium text-zinc-700 hover:text-emerald-700 hover:bg-emerald-50 rounded-xl transition-colors group"
+                            className="flex items-center justify-between px-3 py-1.5 text-xs font-medium text-zinc-700 hover:text-indigo-700 hover:bg-indigo-50 rounded-xl transition-colors group"
                           >
                             <span className="truncate group-hover:translate-x-0.5 transition-transform">
                               {item.label}
                             </span>
                             {item.badge && (
-                              <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                              <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
                                 {item.badge}
                               </span>
                             )}
@@ -131,7 +131,7 @@ export default function SiteHeader() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="px-2 py-1 text-xs text-zinc-600 hover:text-emerald-700 hover:bg-zinc-100 rounded-lg transition-colors"
+                  className="px-2 py-1 text-xs text-zinc-600 hover:text-indigo-700 hover:bg-zinc-100 rounded-lg transition-colors"
                 >
                   {link.label}
                 </a>
@@ -159,7 +159,7 @@ export default function SiteHeader() {
           <div className="space-y-1 text-sm">
             <a
               href="/"
-              className="block px-3 py-2 text-xs font-semibold text-zinc-900 hover:bg-emerald-50 rounded-xl"
+              className="block px-3 py-2 text-xs font-semibold text-zinc-900 hover:bg-indigo-50 rounded-xl"
             >
               Home
             </a>
@@ -171,11 +171,11 @@ export default function SiteHeader() {
                   <button
                     type="button"
                     onClick={() => setMobileAccordion(isExpanded ? null : menu.title)}
-                    className="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-zinc-800 hover:text-emerald-700"
+                    className="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-zinc-800 hover:text-indigo-700"
                   >
                     <span>{menu.title}</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-emerald-600 transition-transform ${isExpanded ? "rotate-180" : ""
+                      className={`w-3.5 h-3.5 text-indigo-600 transition-transform ${isExpanded ? "rotate-180" : ""
                         }`}
                     />
                   </button>
@@ -186,11 +186,11 @@ export default function SiteHeader() {
                         <a
                           key={item.href}
                           href={item.href}
-                          className="flex items-center justify-between py-1 text-xs text-zinc-700 hover:text-emerald-700"
+                          className="flex items-center justify-between py-1 text-xs text-zinc-700 hover:text-indigo-700"
                         >
                           <span className="truncate">{item.label}</span>
                           {item.badge && (
-                            <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 shrink-0 ml-2">
+                            <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 shrink-0 ml-2">
                               {item.badge}
                             </span>
                           )}
@@ -203,7 +203,7 @@ export default function SiteHeader() {
             })}
 
             <div className="pt-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 px-3">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 px-3">
                 Platforms
               </span>
               <div className="grid grid-cols-2 gap-1.5 mt-2 px-2">
@@ -211,7 +211,7 @@ export default function SiteHeader() {
                   <a
                     key={link.href}
                     href={link.href}
-                    className="px-2.5 py-1.5 text-xs text-zinc-700 bg-zinc-100 hover:bg-emerald-50 rounded-lg text-center truncate"
+                    className="px-2.5 py-1.5 text-xs text-zinc-700 bg-zinc-100 hover:bg-indigo-50 rounded-lg text-center truncate"
                   >
                     {link.label}
                   </a>

@@ -31,7 +31,7 @@ export default function CookieConsent() {
     <div className="fixed bottom-4 left-4 right-4 z-50 max-w-2xl mx-auto rounded-2xl bg-white/95 backdrop-blur-xl border border-zinc-200 p-4 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
       <p className="text-[11px] sm:text-xs text-zinc-700 leading-relaxed">
         FreeVid uses cookies and third-party advertising partners (such as Google AdSense) to improve your experience. See our{" "}
-        <a href="/privacy-policy/" className="text-emerald-700 underline hover:text-emerald-600">
+        <a href="/privacy-policy/" className="text-indigo-700 underline hover:text-indigo-600">
           Privacy Policy
         </a>
         .
@@ -47,7 +47,7 @@ export default function CookieConsent() {
         <button
           type="button"
           onClick={() => handleChoice("accepted")}
-          className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
+          className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors"
         >
           Accept
         </button>

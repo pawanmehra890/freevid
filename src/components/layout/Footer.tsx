@@ -22,7 +22,7 @@ export default function Footer() {
             <p className="text-xs text-zinc-600 leading-relaxed max-w-sm">
               Fast, free HD video &amp; MP3 downloader for YouTube, YouTube Shorts, Spotify, Instagram Reels, TikTok, Facebook, Pinterest, and X.
             </p>
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
+            <div className="flex items-center gap-2 text-xs font-semibold text-indigo-700">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>Fast HD Downloads • No Registration Required</span>
             </div>
@@ -36,7 +36,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               {FOOTER_LINKS.tools.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="hover:text-emerald-700 transition-colors">
+                  <a href={link.href} className="hover:text-indigo-700 transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -52,7 +52,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               {FOOTER_LINKS.platforms.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="hover:text-emerald-700 transition-colors">
+                  <a href={link.href} className="hover:text-indigo-700 transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -68,7 +68,7 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               {FOOTER_LINKS.trust.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="hover:text-emerald-700 transition-colors">
+                  <a href={link.href} className="hover:text-indigo-700 transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -80,9 +80,9 @@ export default function Footer() {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
           <p>© {new Date().getFullYear()} FreeVid. All rights reserved.</p>
           <div className="flex items-center gap-3">
-            <a href="/" className="hover:text-emerald-700 font-semibold transition-colors">English</a>
+            <a href="/" className="hover:text-indigo-700 font-semibold transition-colors">English</a>
             <span>•</span>
-            <a href="/hi/" className="hover:text-emerald-700 font-semibold transition-colors">हिंदी (Hindi)</a>
+            <a href="/hi/" className="hover:text-indigo-700 font-semibold transition-colors">हिंदी (Hindi)</a>
             <span>•</span>
             <span>HD Video &amp; Audio Downloader</span>
           </div>

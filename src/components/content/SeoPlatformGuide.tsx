@@ -140,7 +140,7 @@ export default function SeoPlatformGuide({ config }: SeoPlatformGuideProps) {
           {info.contentTypes.map((type) => (
             <span
               key={type}
-              className="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200"
+              className="px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200"
             >
               {type}
             </span>

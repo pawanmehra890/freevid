@@ -216,7 +216,7 @@ export default function ToolShell({ config }: ToolShellProps) {
           particleCount: 60,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ["#10b981", "#16f174", "#22c55e"],
+          colors: ["#4f46e5", "#16f174", "#22c55e"],
         });
 
       setIsProcessing(false);
@@ -355,7 +355,7 @@ export default function ToolShell({ config }: ToolShellProps) {
         particleCount: 60,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ["#10b981", "#7c3aed", "#3b82f6"],
+        colors: ["#4f46e5", "#7c3aed", "#3b82f6"],
       });
 
       setDownloadProgress("");
@@ -553,8 +553,8 @@ export default function ToolShell({ config }: ToolShellProps) {
       {/* Tool Header Card */}
       <div className="text-center space-y-2.5 px-1">
         {config.badge && (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
             <span>{config.badge}</span>
           </span>
         )}
@@ -570,12 +570,12 @@ export default function ToolShell({ config }: ToolShellProps) {
       <div className="glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-7 shadow-2xl border border-zinc-200 relative overflow-hidden">
         
         {/* Background glow orb */}
-        <div className="absolute -top-24 -right-24 w-72 h-72 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-72 h-72 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-green-600/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* URL Downloader Bar (Primary Action) */}
         <div className="mb-5 sm:mb-8 p-3 sm:p-5 rounded-2xl bg-zinc-50 border border-zinc-200">
-          <label className="text-[11px] sm:text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2.5 flex items-center justify-between gap-2 flex-wrap">
+          <label className="text-[11px] sm:text-xs font-bold text-indigo-700 uppercase tracking-wider mb-2.5 flex items-center justify-between gap-2 flex-wrap">
             <span>Paste Video Link</span>
             <span className="text-[10px] text-zinc-600 font-normal normal-case">YouTube, Spotify, Instagram, TikTok, Facebook, Pinterest, X</span>
           </label>
@@ -589,13 +589,13 @@ export default function ToolShell({ config }: ToolShellProps) {
               }}
               onKeyDown={(e) => e.key === "Enter" && handleUrlDownload()}
               placeholder="https://youtube.com/shorts/... or Spotify, Instagram, TikTok link"
-              className="flex-1 min-w-0 bg-zinc-50 border border-zinc-300 rounded-xl px-3 sm:px-3.5 py-2.5 sm:py-3 text-base sm:text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="flex-1 min-w-0 bg-zinc-50 border border-zinc-300 rounded-xl px-3 sm:px-3.5 py-2.5 sm:py-3 text-base sm:text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <button
               type="button"
               onClick={handleUrlDownload}
               disabled={isProcessing || isDownloading}
-              className="px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-green-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
+              className="px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
             >
               {isProcessing || isDownloading ? (
                 <>
@@ -612,17 +612,17 @@ export default function ToolShell({ config }: ToolShellProps) {
           </div>
 
           {isDownloading && (
-            <div className="mt-3 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-bold text-emerald-800">
+            <div className="mt-3 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-bold text-indigo-800">
                 <span>{downloadProgress || "Downloading..."}</span>
                 <span>
                   {downloadPct}%
                   {downloadedBytes > 0 ? ` (${formatBytes(downloadedBytes)})` : ""}
                 </span>
               </div>
-              <div className="w-full h-2 bg-emerald-100 rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-indigo-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-emerald-600 via-green-500 to-teal-500 transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-indigo-600 via-violet-600 to-violet-500 transition-all duration-300"
                   style={{ width: `${Math.max(5, downloadPct)}%` }}
                 />
               </div>
@@ -630,16 +630,16 @@ export default function ToolShell({ config }: ToolShellProps) {
           )}
 
           {!isDownloading && downloadedMedia && (
-            <div className="mt-3 p-3 sm:p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+            <div className="mt-3 p-3 sm:p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 min-w-0">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-2 text-xs font-bold text-indigo-800 min-w-0">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
                   <span className="truncate">Ready: {downloadedMedia.filename}</span>
                 </div>
                 <button
                   type="button"
                   onClick={handleSaveDownloadedMedia}
-                  className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all shrink-0"
+                  className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all shrink-0"
                 >
                   <ArrowDownToLine className="w-3.5 h-3.5" />
                   <span>Save to Device</span>
@@ -661,17 +661,17 @@ export default function ToolShell({ config }: ToolShellProps) {
 
           {/* Processing / Status Bar */}
           {isProcessing && (
-            <div className="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold text-emerald-800">
+            <div className="mt-4 p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2">
+              <div className="flex items-center justify-between text-xs font-bold text-indigo-800">
                 <span className="flex items-center gap-2">
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-emerald-600" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-indigo-600" />
                   <span>{statusMessage}</span>
                 </span>
                 <span>{progress}%</span>
               </div>
               <div className="w-full h-2 bg-zinc-50 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-emerald-500 to-[#16f174] rounded-full transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-indigo-500 to-[#16f174] rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -681,11 +681,11 @@ export default function ToolShell({ config }: ToolShellProps) {
 
         {/* Social Video Detected: Real Metadata + Real Video & Thumbnail Download */}
         {parsedUrl && isSocialVideoPlatform(parsedUrl.platform) && (
-          <div id="yt-result-card" className="mb-8 p-5 sm:p-6 rounded-2xl bg-zinc-50 border border-emerald-200 shadow-xl space-y-5 animate-in fade-in slide-in-from-top-2">
+          <div id="yt-result-card" className="mb-8 p-5 sm:p-6 rounded-2xl bg-zinc-50 border border-indigo-200 shadow-xl space-y-5 animate-in fade-in slide-in-from-top-2">
             {/* Header */}
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+              <div className="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+                <CheckCircle2 className="w-5 h-5 text-indigo-600 shrink-0" />
                 <span>{videoInfo?.title || parsedUrl.title}</span>
               </div>
               <div className="flex items-center gap-2">
@@ -695,11 +695,11 @@ export default function ToolShell({ config }: ToolShellProps) {
                   </span>
                 )}
                 {videoInfo?.duration ? (
-                  <span className="text-[10px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold">
+                  <span className="text-[10px] px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold">
                     {Math.floor(videoInfo.duration / 60)}:{String(Math.floor(videoInfo.duration % 60)).padStart(2, "0")}
                   </span>
                 ) : null}
-                <span className="text-[10px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold uppercase">
+                <span className="text-[10px] px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold uppercase">
                   {parsedUrl.platform}
                 </span>
               </div>
@@ -707,7 +707,7 @@ export default function ToolShell({ config }: ToolShellProps) {
 
             {/* Quality Selector */}
             <div className="space-y-2">
-              <label className="block text-xs font-bold text-emerald-700 uppercase tracking-wider">
+              <label className="block text-xs font-bold text-indigo-700 uppercase tracking-wider">
                 Select Format &amp; Quality
               </label>
               <div className="flex flex-wrap gap-2">
@@ -724,7 +724,7 @@ export default function ToolShell({ config }: ToolShellProps) {
                     onClick={() => setSelectedQuality(fmt.quality)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
                       selectedQuality === fmt.quality
-                        ? "bg-emerald-600 text-white border-emerald-400 shadow-sm"
+                        ? "bg-indigo-600 text-white border-indigo-400 shadow-sm"
                         : "bg-zinc-100 text-zinc-700 border-zinc-200 hover:bg-zinc-200"
                     }`}
                   >
@@ -736,11 +736,11 @@ export default function ToolShell({ config }: ToolShellProps) {
 
             {/* Download Progress / Error */}
             {downloadProgress && (
-              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-semibold flex items-center gap-2">
                 {isDownloading ? (
-                  <RefreshCw className="w-4 h-4 animate-spin text-emerald-600 shrink-0" />
+                  <RefreshCw className="w-4 h-4 animate-spin text-indigo-600 shrink-0" />
                 ) : (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
                 )}
                 <span>{downloadProgress}</span>
               </div>
@@ -759,7 +759,7 @@ export default function ToolShell({ config }: ToolShellProps) {
                 type="button"
                 disabled={isDownloading}
                 onClick={() => handleRealYouTubeDownload()}
-                className="py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-green-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60"
+                className="py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60"
               >
                 {isDownloading ? (
                   <>
@@ -814,7 +814,7 @@ export default function ToolShell({ config }: ToolShellProps) {
         <ol className="space-y-3">
           {config.instructions.map((step, idx) => (
             <li key={idx} className="flex items-start gap-3 text-sm text-zinc-700">
-              <span className="w-6 h-6 rounded-full bg-emerald-600/40 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 border border-emerald-200">
+              <span className="w-6 h-6 rounded-full bg-indigo-600/40 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 border border-indigo-200">
                 {idx + 1}
               </span>
               <span>{step}</span>

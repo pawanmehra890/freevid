@@ -26,7 +26,7 @@ export default function TermsPage() {
             <h2 className="text-base sm:text-lg font-bold text-zinc-900">1. Acceptance of Terms</h2>
             <p>
               By accessing and using FreeVid (freevid.in), you accept and agree to be bound by these Terms &amp; Conditions and our{" "}
-              <a href="/privacy-policy/" className="text-emerald-600 underline">
+              <a href="/privacy-policy/" className="text-indigo-600 underline">
                 Privacy Policy
               </a>
               . If you do not agree with any part of these terms, please discontinue using the website.
@@ -44,7 +44,7 @@ export default function TermsPage() {
             <h2 className="text-base sm:text-lg font-bold text-zinc-900">3. Intellectual Property &amp; DMCA</h2>
             <p>
               FreeVid does not host, store, or claim ownership over any third-party videos or audio accessed through user-submitted URLs. All trademarks, logos, and media belong to their respective owners. If you are a copyright owner and believe content is being misused, please review our{" "}
-              <a href="/copyright/" className="text-emerald-600 underline">
+              <a href="/copyright/" className="text-indigo-600 underline">
                 Copyright / DMCA Policy
               </a>
               .
@@ -76,7 +76,7 @@ export default function TermsPage() {
             <h2 className="text-base sm:text-lg font-bold text-zinc-900">7. Changes to Terms</h2>
             <p>
               We may revise these Terms &amp; Conditions at any time without prior notice. Continued use of FreeVid after updates constitutes your acceptance of the revised terms. For inquiries, contact{" "}
-              <a href="mailto:mehrapawan070@gmail.com" className="text-emerald-600 underline">
+              <a href="mailto:mehrapawan070@gmail.com" className="text-indigo-600 underline">
                 mehrapawan070@gmail.com
               </a>
               .

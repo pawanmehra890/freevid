@@ -34,7 +34,7 @@ export default function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Pawan Mehra"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-base sm:text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-base sm:text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
           />
         </div>
         <div className="space-y-1.5">
@@ -48,7 +48,7 @@ export default function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-base sm:text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-base sm:text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
           />
         </div>
       </div>
@@ -61,7 +61,7 @@ export default function ContactForm() {
           id="contact-topic"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-base sm:text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+          className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-base sm:text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
         >
           <option value="General Support">General Support / Download Help</option>
           <option value="Copyright / DMCA">Copyright / DMCA Request</option>
@@ -81,14 +81,14 @@ export default function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us how we can help..."
-          className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-base sm:text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 resize-y"
+          className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-base sm:text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 resize-y"
         />
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity"
         >
           <Send className="w-4 h-4" />
           <span>Send via Email App</span>
@@ -96,7 +96,7 @@ export default function ContactForm() {
 
         <a
           href="mailto:mehrapawan070@gmail.com"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 hover:underline"
         >
           <Mail className="w-3.5 h-3.5" />
           <span>mehrapawan070@gmail.com</span>
@@ -104,7 +104,7 @@ export default function ContactForm() {
       </div>
 
       {opened && (
-        <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+        <div className="flex items-center gap-2 text-xs text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl p-3">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>
             Your email app has been opened with your message. If it did not open, please email{" "}

@@ -18,7 +18,7 @@ export default function FaqAccordion({ faqs, locale = "en" }: FaqAccordionProps)
   return (
     <div className="w-full max-w-4xl mx-auto space-y-4 pt-8">
       <div className="text-center space-y-2 mb-6">
-        <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest flex items-center justify-center gap-1.5">
+        <span className="text-xs font-bold text-indigo-600 uppercase tracking-widest flex items-center justify-center gap-1.5">
           <HelpCircle className="w-4 h-4" />
           <span>{isHi ? "अक्सर पूछे जाने वाले सवाल" : "Frequently Asked Questions"}</span>
         </span>
@@ -38,12 +38,12 @@ export default function FaqAccordion({ faqs, locale = "en" }: FaqAccordionProps)
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="w-full flex items-center justify-between p-5 text-left text-sm sm:text-base font-bold text-zinc-900 hover:text-emerald-700 transition-colors"
+                className="w-full flex items-center justify-between p-5 text-left text-sm sm:text-base font-bold text-zinc-900 hover:text-indigo-700 transition-colors"
                 aria-expanded={isOpen}
               >
                 <span>{faq.question}</span>
                 <ChevronDown
-                  className={`w-5 h-5 text-emerald-600 transition-transform duration-200 shrink-0 ml-4 ${isOpen ? "rotate-180" : ""
+                  className={`w-5 h-5 text-indigo-600 transition-transform duration-200 shrink-0 ml-4 ${isOpen ? "rotate-180" : ""
                     }`}
                 />
               </button>

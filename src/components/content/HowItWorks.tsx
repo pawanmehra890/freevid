@@ -54,7 +54,7 @@ export default function HowItWorks({ locale = "en" }: { locale?: "en" | "hi" }) 
   return (
     <section className="w-full max-w-6xl mx-auto py-10 px-4">
       <div className="text-center space-y-2 mb-8">
-        <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-widest">
+        <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest">
           {isHi ? "आसान 3-स्टेप प्रोसेस" : "Simple 3-Step Process"}
         </span>
         <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-zinc-900">
@@ -68,12 +68,12 @@ export default function HowItWorks({ locale = "en" }: { locale?: "en" | "hi" }) 
           return (
             <div
               key={index}
-              className="glass-panel rounded-3xl p-5 sm:p-6 border border-zinc-200 relative overflow-hidden group hover:border-emerald-400/50 transition-all hover:-translate-y-1"
+              className="glass-panel rounded-3xl p-5 sm:p-6 border border-zinc-200 relative overflow-hidden group hover:border-indigo-400/50 transition-all hover:-translate-y-1"
             >
-              <div className="absolute top-4 right-4 text-2xl sm:text-3xl font-extrabold text-emerald-600/20">
+              <div className="absolute top-4 right-4 text-2xl sm:text-3xl font-extrabold text-indigo-600/20">
                 {item.step}
               </div>
-              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <div className="w-11 h-11 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                 <Icon className="w-5 h-5" />
               </div>
               <h3 className="text-base sm:text-lg font-bold text-zinc-900 mb-1.5">{item.title}</h3>

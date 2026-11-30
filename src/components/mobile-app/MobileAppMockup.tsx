@@ -148,7 +148,7 @@ export default function MobileAppMockup() {
       {/* Floating Action Toast */}
       {toastMessage && (
         <div className="fixed top-20 z-50 px-5 py-2.5 rounded-full bg-purple-600 text-white font-bold text-xs shadow-2xl border border-purple-400 flex items-center gap-2 animate-in fade-in slide-in-from-top-4">
-          <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+          <CheckCircle2 className="w-4 h-4 text-indigo-300" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -630,7 +630,7 @@ export default function MobileAppMockup() {
                         ) : item.status === "failed" ? (
                           <span className="text-red-500 font-bold">Failed</span>
                         ) : (
-                          <span className="text-emerald-600 font-bold">100%</span>
+                          <span className="text-indigo-600 font-bold">100%</span>
                         )}
                       </div>
 
@@ -641,7 +641,7 @@ export default function MobileAppMockup() {
                             ? "bg-red-500 w-full"
                             : item.status === "processing"
                               ? "bg-purple-600"
-                              : "bg-emerald-500 w-full"
+                              : "bg-indigo-500 w-full"
                             }`}
                           style={{
                             width: item.status === "processing" ? `${item.progress}%` : undefined,

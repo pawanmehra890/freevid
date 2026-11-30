@@ -34,7 +34,7 @@ export default function CopyrightPage() {
           <p>
             If you are a copyright owner or authorized representative and believe any link or material on FreeVid infringes your copyright, please send a DMCA notice with complete details to:
           </p>
-          <div className="p-3 rounded-xl bg-zinc-100 border border-zinc-200 text-xs font-mono text-emerald-700">
+          <div className="p-3 rounded-xl bg-zinc-100 border border-zinc-200 text-xs font-mono text-indigo-700">
             Email: mehrapawan070@gmail.com
           </div>
         </div>

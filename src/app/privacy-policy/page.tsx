@@ -23,8 +23,8 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="glass-panel rounded-3xl p-5 sm:p-8 space-y-5 border border-zinc-200 text-xs sm:text-sm text-zinc-700 leading-relaxed">
-          <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-start gap-3">
+            <ShieldCheck className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
             <div>
               <h2 className="font-bold text-zinc-900 text-sm">Your Privacy Matters</h2>
               <p className="text-xs text-zinc-700 mt-1">
@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
                 href="https://policies.google.com/technologies/ads"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-600 underline hover:text-emerald-700"
+                className="text-indigo-600 underline hover:text-indigo-700"
               >
                 https://policies.google.com/technologies/ads
               </a>
@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
                 href="https://adssettings.google.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-600 underline hover:text-emerald-700"
+                className="text-indigo-600 underline hover:text-indigo-700"
               >
                 https://adssettings.google.com
               </a>
@@ -93,7 +93,7 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-base sm:text-lg font-bold text-zinc-900">6. GDPR &amp; CCPA Privacy Rights</h2>
             <p>
               Depending on your region (including the EEA under GDPR and California under CCPA), you have the right to request access to, correction of, or deletion of any personal data we may hold, as well as the right to opt out of personalized advertising. To exercise these rights, please contact us at{" "}
-              <a href="mailto:mehrapawan070@gmail.com" className="text-emerald-600 underline">
+              <a href="mailto:mehrapawan070@gmail.com" className="text-indigo-600 underline">
                 mehrapawan070@gmail.com
               </a>
               .
@@ -111,11 +111,11 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-base sm:text-lg font-bold text-zinc-900">8. Consent &amp; Contact</h2>
             <p>
               By using our website, you hereby consent to our Privacy Policy and agree to its{" "}
-              <a href="/terms/" className="text-emerald-600 underline">
+              <a href="/terms/" className="text-indigo-600 underline">
                 Terms &amp; Conditions
               </a>
               . For any questions, contact{" "}
-              <a href="mailto:mehrapawan070@gmail.com" className="text-emerald-600 underline">
+              <a href="mailto:mehrapawan070@gmail.com" className="text-indigo-600 underline">
                 mehrapawan070@gmail.com
               </a>
               .

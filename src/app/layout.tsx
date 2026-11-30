@@ -85,7 +85,7 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body className="min-h-screen flex flex-col justify-between bg-white text-zinc-900 selection:bg-emerald-500 selection:text-white">
+      <body className="min-h-screen flex flex-col justify-between bg-white text-zinc-900 selection:bg-indigo-500 selection:text-white">
         {gtmId && (
           <noscript>
             <iframe

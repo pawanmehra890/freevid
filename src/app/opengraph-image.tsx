@@ -16,7 +16,7 @@ export default function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #050d08 0%, #0d2a18 50%, #06130b 100%)",
+          background: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)",
           color: "#ffffff",
           fontFamily: "sans-serif",
           padding: "60px",
@@ -35,8 +35,8 @@ export default function Image() {
               width: "68px",
               height: "68px",
               borderRadius: "18px",
-              background: "#16f174",
-              color: "#050d08",
+              background: "linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)",
+              color: "#ffffff",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -55,7 +55,7 @@ export default function Image() {
           style={{
             fontSize: "34px",
             fontWeight: 700,
-            color: "#d1fae5",
+            color: "#e0e7ff",
             textAlign: "center",
             maxWidth: "900px",
             lineHeight: 1.3,
@@ -70,7 +70,7 @@ export default function Image() {
             display: "flex",
             gap: "16px",
             fontSize: "20px",
-            color: "#6ee7b7",
+            color: "#a5b4fc",
           }}
         >
           <span>YouTube</span>

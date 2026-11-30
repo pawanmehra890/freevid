@@ -15,7 +15,7 @@ export default function AboutPage() {
       <SiteHeader />
       <main className="flex-1 max-w-4xl mx-auto w-full py-10 sm:py-12 px-4 sm:px-6 space-y-8">
         <div className="text-center space-y-2.5">
-          <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest">
+          <span className="text-xs font-bold text-indigo-600 uppercase tracking-widest">
             About FreeVid
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">About FreeVid</h1>
@@ -32,17 +32,17 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-2">
-              <Download className="w-5 h-5 text-emerald-600" />
+              <Download className="w-5 h-5 text-indigo-600" />
               <h3 className="font-bold text-zinc-900 text-sm">HD MP4 &amp; MP3</h3>
               <p className="text-xs text-zinc-600">Download 1080p, 720p, and 480p videos or 320kbps MP3 audio in seconds.</p>
             </div>
             <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-2">
-              <Zap className="w-5 h-5 text-emerald-600" />
+              <Zap className="w-5 h-5 text-indigo-600" />
               <h3 className="font-bold text-zinc-900 text-sm">No App Needed</h3>
               <p className="text-xs text-zinc-600">Works natively in Safari, Chrome, and all mobile and desktop browsers.</p>
             </div>
             <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-600" />
+              <ShieldCheck className="w-5 h-5 text-indigo-600" />
               <h3 className="font-bold text-zinc-900 text-sm">No Login Required</h3>
               <p className="text-xs text-zinc-600">Paste any supported link and download immediately without an account.</p>
             </div>
@@ -50,7 +50,7 @@ export default function AboutPage() {
 
           <p className="text-xs text-zinc-600 pt-2">
             Questions or feedback? Reach us at{" "}
-            <a href="mailto:mehrapawan070@gmail.com" className="text-emerald-700 underline">
+            <a href="mailto:mehrapawan070@gmail.com" className="text-indigo-700 underline">
               mehrapawan070@gmail.com
             </a>
             .

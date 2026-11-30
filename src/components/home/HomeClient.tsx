@@ -236,7 +236,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
         particleCount: 60,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ["#10b981", "#7c3aed", "#3b82f6"],
+        colors: ["#4f46e5", "#7c3aed", "#3b82f6"],
       });
       showToast(`Saved "${filename}"!`);
     } catch (err: unknown) {
@@ -386,7 +386,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
 
       {/* Floating Action Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92vw] max-w-md px-4 py-3 rounded-2xl bg-emerald-600 text-white font-semibold text-xs shadow-2xl border border-emerald-400 flex items-center gap-2.5 animate-in fade-in slide-in-from-top-4">
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92vw] max-w-md px-4 py-3 rounded-2xl bg-indigo-600 text-white font-semibold text-xs shadow-2xl border border-indigo-400 flex items-center gap-2.5 animate-in fade-in slide-in-from-top-4">
           <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
           <span className="leading-snug break-words">{toastMessage}</span>
         </div>
@@ -396,8 +396,8 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
         
         {/* Hero Banner */}
         <div className="text-center pt-6 sm:pt-10 space-y-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-700 border border-emerald-200">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-indigo-50 to-violet-50 text-indigo-700 border border-indigo-200">
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
             <span>{isHi ? "तेज़ और फ्री HD डाउनलोडर" : "Fast & Free HD Downloader"}</span>
           </span>
 
@@ -405,14 +405,14 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
             {isHi ? (
               <>
                 YouTube, Reels और Videos{" "}
-                <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-green-500 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-indigo-600 via-violet-500 to-purple-500 bg-clip-text text-transparent">
                   फ्री में डाउनलोड करें
                 </span>
               </>
             ) : (
               <>
                 Save Videos &amp;{" "}
-                <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-green-500 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-indigo-600 via-violet-500 to-purple-500 bg-clip-text text-transparent">
                   Reels Instantly
                 </span>
               </>
@@ -429,11 +429,11 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
         {/* ======================================================== */}
         {/* DOWNLOADER HUB                                           */}
         {/* ======================================================== */}
-        <div className="rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-emerald-200/80 shadow-xl shadow-emerald-950/5 relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/20 to-white">
+        <div className="rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-indigo-200/80 shadow-xl shadow-indigo-950/5 relative overflow-hidden bg-gradient-to-b from-white via-indigo-50/20 to-white">
           
           <div className="flex items-center justify-between pb-3.5 border-b border-zinc-200/80">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-md shadow-emerald-600/20 shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-md shadow-indigo-600/20 shrink-0">
                 <Download className="w-4 h-4 text-white" />
               </div>
               <div className="min-w-0">
@@ -446,7 +446,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
               </div>
             </div>
 
-            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-700 border border-emerald-200 shrink-0">
+            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gradient-to-r from-indigo-50 to-violet-50 text-indigo-700 border border-indigo-200 shrink-0">
               MP4 • MP3
             </span>
           </div>
@@ -454,8 +454,8 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
           {/* Search Bar with Download Button */}
           <div className="mt-4">
             <div className="flex flex-col sm:flex-row gap-2.5">
-              <div className="flex-1 min-w-0 bg-white rounded-xl px-2.5 sm:px-3.5 py-2.5 sm:py-3 border border-emerald-200 shadow-inner flex items-center gap-2 focus-within:ring-2 focus-within:ring-emerald-500/40">
-                <LinkIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="flex-1 min-w-0 bg-white rounded-xl px-2.5 sm:px-3.5 py-2.5 sm:py-3 border border-indigo-200 shadow-inner flex items-center gap-2 focus-within:ring-2 focus-within:ring-indigo-500/40">
+                <LinkIcon className="w-4 h-4 text-indigo-600 shrink-0" />
                 <input
                   type="url"
                   aria-label={isHi ? "वीडियो या ऑडियो लिंक पेस्ट करें" : "Paste video or audio URL"}
@@ -477,7 +477,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                 type="button"
                 onClick={handleMainDownloadAction}
                 disabled={isProcessing}
-                className="px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-emerald-600 via-green-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-1.5 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-60 shrink-0"
+                className="px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-1.5 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-60 shrink-0"
               >
                 {isProcessing ? (
                   <>
@@ -494,17 +494,17 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
             </div>
 
             {isProcessing && (
-              <div className="mt-3 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-bold text-emerald-800">
+              <div className="mt-3 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-bold text-indigo-800">
                   <span>{downloadStatus || "Downloading..."}</span>
                   <span>
                     {downloadProgress}%
                     {downloadedBytes > 0 ? ` (${formatBytes(downloadedBytes)})` : ""}
                   </span>
                 </div>
-                <div className="w-full h-2 bg-emerald-100 rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-indigo-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-emerald-600 via-green-500 to-teal-500 transition-all duration-300"
+                    className="h-full bg-gradient-to-r from-indigo-600 via-violet-600 to-violet-500 transition-all duration-300"
                     style={{ width: `${Math.max(5, downloadProgress)}%` }}
                   />
                 </div>
@@ -512,16 +512,16 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
             )}
 
             {!isProcessing && downloadedMedia && (
-              <div className="mt-3 p-3 sm:p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+              <div className="mt-3 p-3 sm:p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 min-w-0">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-bold text-indigo-800 min-w-0">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
                     <span className="truncate">Ready: {downloadedMedia.filename}</span>
                   </div>
                   <button
                     type="button"
                     onClick={handleSaveDownloadedMedia}
-                    className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all shrink-0"
+                    className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all shrink-0"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Save to Device</span>
@@ -544,14 +544,14 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
 
           {/* REAL SOCIAL VIDEO DETECTION CARD */}
           {parsedUrlResult && isSocialVideoPlatform(parsedUrlResult.platform) && (
-            <div id="youtube-result-card" className="mt-5 p-3 sm:p-5 rounded-2xl bg-zinc-50 border border-emerald-200 shadow-xl space-y-4 animate-in fade-in slide-in-from-top-2">
+            <div id="youtube-result-card" className="mt-5 p-3 sm:p-5 rounded-2xl bg-zinc-50 border border-indigo-200 shadow-xl space-y-4 animate-in fade-in slide-in-from-top-2">
               {/* Header */}
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
                   <span>{ytVideoInfo?.title || parsedUrlResult.title}</span>
                 </div>
-                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 uppercase font-bold">
+                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 uppercase font-bold">
                   {parsedUrlResult.platform}
                 </span>
               </div>
@@ -571,7 +571,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                     onClick={() => setSelectedQuality(opt.quality)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
                       selectedQuality === opt.quality
-                        ? "bg-emerald-600 text-white border-emerald-400"
+                        ? "bg-indigo-600 text-white border-indigo-400"
                         : "bg-zinc-100 text-zinc-700 border-zinc-200 hover:bg-zinc-200"
                     }`}
                   >
@@ -586,7 +586,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                   type="button"
                   disabled={isProcessing}
                   onClick={() => handleRealYouTubeVideoDownload()}
-                  className="py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-green-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60"
+                  className="py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-violet-500 hover:from-indigo-500 hover:to-violet-400 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60"
                 >
                   {isProcessing ? (
                     <>
@@ -635,11 +635,11 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
           {/* Supported Platforms */}
           <div className="mt-5 pt-3 border-t border-zinc-200">
             <div className="flex items-center justify-center gap-2 mb-3">
-              <div className="h-px bg-emerald-900/50 w-8 sm:w-16" />
+              <div className="h-px bg-indigo-900/50 w-8 sm:w-16" />
               <span className="text-[10px] sm:text-[11px] font-bold text-zinc-600 uppercase tracking-wider">
                 {isHi ? "सपोर्टेड प्लेटफॉर्म्स" : "Supported Platforms"}
               </span>
-              <div className="h-px bg-emerald-900/50 w-8 sm:w-16" />
+              <div className="h-px bg-indigo-900/50 w-8 sm:w-16" />
             </div>
 
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-4 max-w-xl mx-auto">
@@ -712,7 +712,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
             <h2 className="text-base sm:text-lg font-extrabold text-zinc-900">
               {isHi ? "पॉपुलर वीडियो और ऑडियो डाउनलोडर" : "Popular Video & Audio Downloaders"}
             </h2>
-            <span className="text-[11px] font-semibold text-emerald-700">
+            <span className="text-[11px] font-semibold text-indigo-700">
               {isHi ? "100% फ्री • HD" : "100% Free • HD"}
             </span>
           </div>
@@ -750,10 +750,10 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
               <a
                 key={item.href}
                 href={item.href}
-                className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-zinc-50 hover:bg-emerald-50 border border-zinc-200 hover:border-emerald-300 text-xs font-bold text-zinc-800 hover:text-emerald-800 transition-colors"
+                className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-zinc-50 hover:bg-indigo-50 border border-zinc-200 hover:border-indigo-300 text-xs font-bold text-zinc-800 hover:text-indigo-800 transition-colors"
               >
                 <span className="truncate">{item.label}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
               </a>
             ))}
           </div>

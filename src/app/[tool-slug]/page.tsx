@@ -182,7 +182,7 @@ export default function ToolDetailPage({ params }: PageProps) {
             {config.platform === "general" ? "Downloaders" : config.platform.toUpperCase()}
           </a>
           <span>/</span>
-          <span className="text-emerald-700 font-semibold">{config.name}</span>
+          <span className="text-indigo-700 font-semibold">{config.name}</span>
         </nav>
 
         {/* Interactive Tool Shell */}
