@@ -6,9 +6,11 @@ import { FAQItem } from "@/types";
 
 interface FaqAccordionProps {
   faqs: FAQItem[];
+  locale?: "en" | "hi";
 }
 
-export default function FaqAccordion({ faqs }: FaqAccordionProps) {
+export default function FaqAccordion({ faqs, locale = "en" }: FaqAccordionProps) {
+  const isHi = locale === "hi";
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   if (!faqs || faqs.length === 0) return null;
@@ -18,10 +20,10 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
       <div className="text-center space-y-2 mb-6">
         <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest flex items-center justify-center gap-1.5">
           <HelpCircle className="w-4 h-4" />
-          <span>Frequently Asked Questions</span>
+          <span>{isHi ? "अक्सर पूछे जाने वाले सवाल" : "Frequently Asked Questions"}</span>
         </span>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">
-          Everything You Need to Know
+          {isHi ? "जरूरी जानकारी" : "Everything You Need to Know"}
         </h2>
       </div>
 

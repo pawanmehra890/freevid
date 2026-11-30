@@ -279,20 +279,38 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
     }
   };
 
-  const homepageFaqs = [
-    {
-      question: "Which platforms does FreeVid support?",
-      answer: "FreeVid supports YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads, and Dailymotion.",
-    },
-    {
-      question: "What video and audio formats can I download?",
-      answer: "You can download videos in HD MP4 (1080p, 720p, 480p, or Best Available), extract MP3 audio (320kbps), or save full-resolution cover thumbnails.",
-    },
-    {
-      question: "Is FreeVid free and does it work on mobile?",
-      answer: "Yes, FreeVid is completely free with no registration required, and works smoothly on iPhone, Android, Mac, and Windows browsers.",
-    },
-  ];
+  const homepageFaqs = isHi
+    ? [
+        {
+          question: "FreeVid कौन-कौन से प्लेटफॉर्म्स सपोर्ट करता है?",
+          answer:
+            "FreeVid YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads और Dailymotion को सपोर्ट करता है।",
+        },
+        {
+          question: "मैं कौन-कौन से वीडियो और ऑडियो फॉर्मेट डाउनलोड कर सकता हूँ?",
+          answer:
+            "आप HD MP4 (1080p, 720p, 480p या Best Available) में वीडियो डाउनलोड कर सकते हैं, 320kbps MP3 ऑडियो निकाल सकते हैं, या फुल-रेजोल्यूशन कवर थंबनेल सेव कर सकते हैं।",
+        },
+        {
+          question: "क्या FreeVid फ्री है और मोबाइल पर चलता है?",
+          answer:
+            "हाँ, FreeVid पूरी तरह फ्री है, इसमें किसी लॉगिन या ऐप की जरूरत नहीं है, और यह iPhone, Android, Mac और Windows ब्राउज़र पर आसानी से चलता है।",
+        },
+      ]
+    : [
+        {
+          question: "Which platforms does FreeVid support?",
+          answer: "FreeVid supports YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads, and Dailymotion.",
+        },
+        {
+          question: "What video and audio formats can I download?",
+          answer: "You can download videos in HD MP4 (1080p, 720p, 480p, or Best Available), extract MP3 audio (320kbps), or save full-resolution cover thumbnails.",
+        },
+        {
+          question: "Is FreeVid free and does it work on mobile?",
+          answer: "Yes, FreeVid is completely free with no registration required, and works smoothly on iPhone, Android, Mac, and Windows browsers.",
+        },
+      ];
 
   return (
     <div className="flex flex-col min-h-screen bg-white text-zinc-900">
@@ -328,17 +346,19 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
               },
               {
                 "@type": "WebPage",
-                "@id": "https://www.freevid.in/#webpage",
-                url: "https://www.freevid.in/",
-                name: "FreeVid - Free Online Video & MP3 Downloader (1080p HD)",
+                "@id": isHi ? "https://www.freevid.in/hi/#webpage" : "https://www.freevid.in/#webpage",
+                url: isHi ? "https://www.freevid.in/hi/" : "https://www.freevid.in/",
+                name: isHi
+                  ? "FreeVid हिंदी - फ्री ऑनलाइन वीडियो और MP3 डाउनलोडर (1080p HD)"
+                  : "FreeVid - Free Online Video & MP3 Downloader (1080p HD)",
                 isPartOf: { "@id": "https://www.freevid.in/#website" },
                 about: { "@id": "https://www.freevid.in/#organization" },
-                inLanguage: "en",
+                inLanguage: isHi ? "hi" : "en",
               },
               {
                 "@type": "WebApplication",
                 name: "FreeVid Video & Audio Downloader",
-                url: "https://www.freevid.in/",
+                url: isHi ? "https://www.freevid.in/hi/" : "https://www.freevid.in/",
                 applicationCategory: "MultimediaApplication",
                 operatingSystem: "All",
                 offers: {
@@ -378,15 +398,15 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
         <div className="text-center pt-6 sm:pt-10 space-y-2.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-700 border border-emerald-200">
             <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Fast &amp; Free HD Downloader</span>
+            <span>{isHi ? "तेज़ और फ्री HD डाउनलोडर" : "Fast & Free HD Downloader"}</span>
           </span>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-900 leading-tight">
             {isHi ? (
               <>
-                YouTube, Reels &amp; Videos{" "}
+                YouTube, Reels और Videos{" "}
                 <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-green-500 bg-clip-text text-transparent">
-                  Free Download Karein
+                  फ्री में डाउनलोड करें
                 </span>
               </>
             ) : (
@@ -401,7 +421,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
 
           <p className="max-w-xl mx-auto text-xs sm:text-sm text-zinc-600 leading-relaxed">
             {isHi
-              ? "YouTube Shorts, Instagram Reels, Facebook Reels, TikTok, Twitter, aur Spotify se 1080p HD MP4 video aur 320kbps MP3 audio bina kisi app ke free download karein."
+              ? "YouTube Shorts, Instagram Reels, Facebook Reels, TikTok, Twitter और Spotify से 1080p HD MP4 वीडियो और 320kbps MP3 ऑडियो बिना किसी ऐप के फ्री डाउनलोड करें।"
               : "Download HD videos, Shorts, Reels, and MP3 audio from YouTube, Spotify, Instagram, TikTok, Facebook, Pinterest, and Twitter."}
           </p>
         </div>
@@ -418,10 +438,10 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
               </div>
               <div className="min-w-0">
                 <h2 className="text-sm sm:text-base font-extrabold text-zinc-900 leading-tight truncate">
-                  Video &amp; Audio Downloader
+                  {isHi ? "वीडियो और ऑडियो डाउनलोडर" : "Video & Audio Downloader"}
                 </h2>
                 <p className="text-[11px] text-zinc-600 truncate">
-                  Paste any link below to save in HD
+                  {isHi ? "HD में सेव करने के लिए नीचे कोई भी लिंक पेस्ट करें" : "Paste any link below to save in HD"}
                 </p>
               </div>
             </div>
@@ -438,14 +458,18 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                 <LinkIcon className="w-4 h-4 text-emerald-600 shrink-0" />
                 <input
                   type="url"
-                  aria-label="Paste video or audio URL"
+                  aria-label={isHi ? "वीडियो या ऑडियो लिंक पेस्ट करें" : "Paste video or audio URL"}
                   value={urlInput}
                   onChange={(e) => {
                     setUrlInput(e.target.value);
                     handleUrlSubmit(e.target.value);
                   }}
                   onKeyDown={(e) => e.key === "Enter" && handleMainDownloadAction()}
-                  placeholder="Paste YouTube, Spotify, Instagram, TikTok, Pinterest link..."
+                  placeholder={
+                    isHi
+                      ? "YouTube, Spotify, Instagram, TikTok, Pinterest का लिंक पेस्ट करें..."
+                      : "Paste YouTube, Spotify, Instagram, TikTok, Pinterest link..."
+                  }
                   className="w-full min-w-0 text-base sm:text-sm text-zinc-900 placeholder:text-zinc-400 bg-transparent focus:outline-none"
                 />
               </div>
@@ -458,12 +482,12 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                 {isProcessing ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" />
-                    <span>Downloading... {downloadProgress}%</span>
+                    <span>{isHi ? `डाउनलोड हो रहा है... ${downloadProgress}%` : `Downloading... ${downloadProgress}%`}</span>
                   </>
                 ) : (
                   <>
                     <Download className="w-4 h-4" />
-                    <span>Download</span>
+                    <span>{isHi ? "डाउनलोड करें" : "Download"}</span>
                   </>
                 )}
               </button>
@@ -613,7 +637,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
             <div className="flex items-center justify-center gap-2 mb-3">
               <div className="h-px bg-emerald-900/50 w-8 sm:w-16" />
               <span className="text-[10px] sm:text-[11px] font-bold text-zinc-600 uppercase tracking-wider">
-                Supported Platforms
+                {isHi ? "सपोर्टेड प्लेटफॉर्म्स" : "Supported Platforms"}
               </span>
               <div className="h-px bg-emerald-900/50 w-8 sm:w-16" />
             </div>
@@ -686,25 +710,43 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-base sm:text-lg font-extrabold text-zinc-900">
-              Popular Video &amp; Audio Downloaders
+              {isHi ? "पॉपुलर वीडियो और ऑडियो डाउनलोडर" : "Popular Video & Audio Downloaders"}
             </h2>
-            <span className="text-[11px] font-semibold text-emerald-700">100% Free • HD</span>
+            <span className="text-[11px] font-semibold text-emerald-700">
+              {isHi ? "100% फ्री • HD" : "100% Free • HD"}
+            </span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-            {[
-              { label: "YouTube Downloader", href: "/youtube-downloader/" },
-              { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
-              { label: "YouTube 1080p", href: "/youtube-1080p-downloader/" },
-              { label: "YouTube to MP3", href: "/youtube-to-mp3/" },
-              { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
-              { label: "Reels Audio MP3", href: "/instagram-reels-audio-downloader/" },
-              { label: "TikTok Downloader", href: "/tiktok-downloader/" },
-              { label: "TikTok No Watermark", href: "/tiktok-without-watermark/" },
-              { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
-              { label: "Facebook Video HD", href: "/facebook-video-tools/" },
-              { label: "Pinterest Video", href: "/pinterest-video-tools/" },
-              { label: "Twitter Video Download", href: "/x-video-tools/" },
-            ].map((item) => (
+            {(isHi
+              ? [
+                  { label: "YouTube डाउनलोडर", href: "/youtube-downloader/" },
+                  { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
+                  { label: "YouTube 1080p HD", href: "/youtube-1080p-downloader/" },
+                  { label: "YouTube से MP3", href: "/youtube-to-mp3/" },
+                  { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
+                  { label: "Reels ऑडियो MP3", href: "/instagram-reels-audio-downloader/" },
+                  { label: "TikTok डाउनलोडर", href: "/tiktok-downloader/" },
+                  { label: "TikTok बिना वॉटरमार्क", href: "/tiktok-without-watermark/" },
+                  { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
+                  { label: "Facebook वीडियो HD", href: "/facebook-video-tools/" },
+                  { label: "Pinterest वीडियो", href: "/pinterest-video-tools/" },
+                  { label: "Twitter वीडियो डाउनलोड", href: "/x-video-tools/" },
+                ]
+              : [
+                  { label: "YouTube Downloader", href: "/youtube-downloader/" },
+                  { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
+                  { label: "YouTube 1080p", href: "/youtube-1080p-downloader/" },
+                  { label: "YouTube to MP3", href: "/youtube-to-mp3/" },
+                  { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
+                  { label: "Reels Audio MP3", href: "/instagram-reels-audio-downloader/" },
+                  { label: "TikTok Downloader", href: "/tiktok-downloader/" },
+                  { label: "TikTok No Watermark", href: "/tiktok-without-watermark/" },
+                  { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
+                  { label: "Facebook Video HD", href: "/facebook-video-tools/" },
+                  { label: "Pinterest Video", href: "/pinterest-video-tools/" },
+                  { label: "Twitter Video Download", href: "/x-video-tools/" },
+                ]
+            ).map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -721,55 +763,75 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
         <section className="rounded-2xl sm:rounded-3xl border border-zinc-200 bg-zinc-50/70 p-5 sm:p-8 space-y-6">
           <div className="space-y-2">
             <h2 className="text-lg sm:text-2xl font-extrabold text-zinc-900">
-              Free All-in-One Online Video &amp; MP3 Downloader
+              {isHi
+                ? "फ्री ऑल-इन-वन ऑनलाइन वीडियो और MP3 डाउनलोडर"
+                : "Free All-in-One Online Video & MP3 Downloader"}
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-              FreeVid is a fast, free online video downloader built to save public videos, Shorts, Reels, and MP3 audio directly in your browser without installing any app or creating an account. Whether you want a YouTube video downloader online for 1080p MP4, an Instagram Reels downloader with full audio, a TikTok video downloader without watermark, or a Twitter video downloader, FreeVid handles everything cleanly on iPhone, Android, Windows, and macOS.
+              {isHi
+                ? "FreeVid एक तेज़ और फ्री ऑनलाइन वीडियो डाउनलोडर है जिससे आप बिना किसी ऐप या अकाउंट के अपने ब्राउज़र में पब्लिक वीडियो, Shorts, Reels और MP3 ऑडियो सेव कर सकते हैं। चाहे आपको 1080p MP4 में YouTube वीडियो डाउनलोड करना हो, फुल ऑडियो के साथ Instagram Reels सेव करनी हो, बिना वॉटरमार्क TikTok वीडियो डाउनलोड करना हो या Twitter वीडियो सेव करना हो — FreeVid iPhone, Android, Windows और macOS पर तेज़ी से काम करता है।"
+                : "FreeVid is a fast, free online video downloader built to save public videos, Shorts, Reels, and MP3 audio directly in your browser without installing any app or creating an account. Whether you want a YouTube video downloader online for 1080p MP4, an Instagram Reels downloader with full audio, a TikTok video downloader without watermark, or a Twitter video downloader, FreeVid handles everything cleanly on iPhone, Android, Windows, and macOS."}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-white border border-zinc-200 space-y-1.5">
               <h3 className="text-sm font-extrabold text-zinc-900">
-                YouTube Video, Shorts &amp; 320kbps MP3 Downloader
+                {isHi
+                  ? "YouTube वीडियो, Shorts और 320kbps MP3 डाउनलोडर"
+                  : "YouTube Video, Shorts & 320kbps MP3 Downloader"}
               </h3>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Use FreeVid to download YouTube videos online for free in 1080p Full HD, 720p HD, or 480p MP4, save vertical YouTube Shorts without watermarks, or convert YouTube videos to 320kbps MP3 audio with one click.
+                {isHi
+                  ? "FreeVid से आप 1080p Full HD, 720p HD या 480p MP4 में YouTube वीडियो फ्री डाउनलोड कर सकते हैं, बिना वॉटरमार्क YouTube Shorts सेव कर सकते हैं, या एक क्लिक में YouTube वीडियो को 320kbps MP3 ऑडियो में बदल सकते हैं।"
+                  : "Use FreeVid to download YouTube videos online for free in 1080p Full HD, 720p HD, or 480p MP4, save vertical YouTube Shorts without watermarks, or convert YouTube videos to 320kbps MP3 audio with one click."}
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-white border border-zinc-200 space-y-1.5">
               <h3 className="text-sm font-extrabold text-zinc-900">
-                Instagram Reels, Audio Finder &amp; Facebook Reels
+                {isHi
+                  ? "Instagram Reels, ऑडियो और Facebook Reels डाउनलोडर"
+                  : "Instagram Reels, Audio Finder & Facebook Reels"}
               </h3>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Save Instagram Reels in original HD MP4 with sound, extract trending Reels audio as MP3, and download Facebook Reels (including share/r/ links) straight to your phone gallery with proper AAC audio.
+                {isHi
+                  ? "ओरिजिनल HD MP4 और साउंड के साथ Instagram Reels सेव करें, ट्रेंडिंग Reels का ऑडियो MP3 में निकालें, और Facebook Reels (share/r/ लिंक सहित) को सही AAC ऑडियो के साथ सीधे फोन गैलरी में डाउनलोड करें।"
+                  : "Save Instagram Reels in original HD MP4 with sound, extract trending Reels audio as MP3, and download Facebook Reels (including share/r/ links) straight to your phone gallery with proper AAC audio."}
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-white border border-zinc-200 space-y-1.5">
               <h3 className="text-sm font-extrabold text-zinc-900">
-                TikTok No Watermark, Twitter, Pinterest &amp; Spotify
+                {isHi
+                  ? "TikTok बिना वॉटरमार्क, Twitter, Pinterest और Spotify"
+                  : "TikTok No Watermark, Twitter, Pinterest & Spotify"}
               </h3>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Download TikTok videos without watermark on iPhone and Android, save Twitter videos and GIFs as HD MP4, grab Pinterest video pins, and download Spotify songs as crisp 320kbps MP3 files.
+                {isHi
+                  ? "iPhone और Android पर बिना वॉटरमार्क TikTok वीडियो डाउनलोड करें, Twitter वीडियो और GIF को HD MP4 में सेव करें, Pinterest वीडियो पिन डाउनलोड करें, और Spotify गाने 320kbps MP3 में सेव करें।"
+                  : "Download TikTok videos without watermark on iPhone and Android, save Twitter videos and GIFs as HD MP4, grab Pinterest video pins, and download Spotify songs as crisp 320kbps MP3 files."}
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-white border border-zinc-200 space-y-1.5">
               <h3 className="text-sm font-extrabold text-zinc-900">
-                Mobile-First Playback &amp; Instant Save to Device
+                {isHi
+                  ? "मोबाइल-फर्स्ट प्लेबैक और तुरंत डिवाइस में सेव"
+                  : "Mobile-First Playback & Instant Save to Device"}
               </h3>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Unlike sites that open broken tabs on iOS Safari, FreeVid renders an inline video preview with a one-tap Save to Device button so your downloaded MP4 or MP3 saves straight to Photos, Gallery, or Files.
+                {isHi
+                  ? "दूसरी वेबसाइट्स की तरह नया टूटा हुआ टैब खोलने के बजाय, FreeVid इनलाइन वीडियो प्रीव्यू और एक-टैप Save to Device बटन देता है ताकि आपका MP4 या MP3 सीधे Photos, Gallery या Files में सेव हो जाए।"
+                  : "Unlike sites that open broken tabs on iOS Safari, FreeVid renders an inline video preview with a one-tap Save to Device button so your downloaded MP4 or MP3 saves straight to Photos, Gallery, or Files."}
               </p>
             </div>
           </div>
         </section>
 
         {/* How It Works & FAQs */}
-        <HowItWorks />
-        <FaqAccordion faqs={homepageFaqs} />
+        <HowItWorks locale={locale} />
+        <FaqAccordion faqs={homepageFaqs} locale={locale} />
 
       </main>
 

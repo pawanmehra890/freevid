@@ -1,39 +1,64 @@
 import React from "react";
 import { Link2, SlidersHorizontal, DownloadCloud } from "lucide-react";
 
-export default function HowItWorks() {
-  const steps = [
-    {
-      step: "01",
-      icon: Link2,
-      title: "Paste Video Link",
-      description:
-        "Copy the video or audio URL from YouTube, YouTube Shorts, Spotify, Instagram Reels, TikTok, Pinterest, or X and paste it above.",
-    },
-    {
-      step: "02",
-      icon: SlidersHorizontal,
-      title: "Select Quality & Format",
-      description:
-        "Choose Best Available (MP4), 1080p Full HD, 720p HD, 480p, or Audio Only.",
-    },
-    {
-      step: "03",
-      icon: DownloadCloud,
-      title: "Download Instantly",
-      description:
-        "Click Download to save the HD video or cover thumbnail straight to your phone or computer.",
-    },
-  ];
+export default function HowItWorks({ locale = "en" }: { locale?: "en" | "hi" }) {
+  const isHi = locale === "hi";
+  const steps = isHi
+    ? [
+        {
+          step: "01",
+          icon: Link2,
+          title: "वीडियो लिंक पेस्ट करें",
+          description:
+            "YouTube, YouTube Shorts, Spotify, Instagram Reels, TikTok, Pinterest या X से वीडियो/ऑडियो लिंक कॉपी करके ऊपर पेस्ट करें।",
+        },
+        {
+          step: "02",
+          icon: SlidersHorizontal,
+          title: "क्वालिटी और फॉर्मेट चुनें",
+          description:
+            "Best Available (MP4), 1080p Full HD, 720p HD, 480p या सिर्फ ऑडियो (MP3) चुनें।",
+        },
+        {
+          step: "03",
+          icon: DownloadCloud,
+          title: "तुरंत डाउनलोड करें",
+          description:
+            "डाउनलोड बटन दबाएं और HD वीडियो या कवर थंबनेल सीधे अपने फोन या कंप्यूटर में सेव करें।",
+        },
+      ]
+    : [
+        {
+          step: "01",
+          icon: Link2,
+          title: "Paste Video Link",
+          description:
+            "Copy the video or audio URL from YouTube, YouTube Shorts, Spotify, Instagram Reels, TikTok, Pinterest, or X and paste it above.",
+        },
+        {
+          step: "02",
+          icon: SlidersHorizontal,
+          title: "Select Quality & Format",
+          description:
+            "Choose Best Available (MP4), 1080p Full HD, 720p HD, 480p, or Audio Only.",
+        },
+        {
+          step: "03",
+          icon: DownloadCloud,
+          title: "Download Instantly",
+          description:
+            "Click Download to save the HD video or cover thumbnail straight to your phone or computer.",
+        },
+      ];
 
   return (
     <section className="w-full max-w-6xl mx-auto py-10 px-4">
       <div className="text-center space-y-2 mb-8">
         <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-widest">
-          Simple 3-Step Process
+          {isHi ? "आसान 3-स्टेप प्रोसेस" : "Simple 3-Step Process"}
         </span>
         <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-zinc-900">
-          How FreeVid Works
+          {isHi ? "FreeVid कैसे काम करता है" : "How FreeVid Works"}
         </h2>
       </div>
 
