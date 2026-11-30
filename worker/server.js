@@ -9,6 +9,30 @@ const execFileAsync = promisify(execFile);
 const app = express();
 app.use(express.json());
 
+const ALLOWED_ORIGINS = new Set([
+  "https://www.freevid.in",
+  "https://freevid.in",
+  "http://localhost:3000",
+]);
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, x-worker-secret");
+  res.setHeader(
+    "Access-Control-Expose-Headers",
+    "Content-Length, Content-Disposition, X-Video-Filename"
+  );
+  if (req.method === "OPTIONS") {
+    return res.status(204).end();
+  }
+  next();
+});
+
 const PORT = process.env.PORT || 8080;
 const WORKER_SECRET = process.env.MEDIA_WORKER_SECRET || "";
 const PROXY_URL = process.env.YTDLP_PROXY || "";
@@ -68,7 +92,7 @@ app.get("/info", authMiddleware, async (req, res) => {
   if (!url) return res.status(400).json({ error: "Missing url" });
 
   try {
-    const args = ["--js-runtimes", "deno,node", "--remote-components", "ejs:github", "--dump-json", "--no-warnings", "--no-playlist"];
+    const args = ["--js-runtimes", "node", "--remote-components", "ejs:github", "--dump-json", "--no-warnings", "--no-playlist"];
     if (PROXY_URL) args.push("--proxy", PROXY_URL);
     const cookiesPath = getCookiesFilePath();
     if (cookiesPath) args.push("--cookies", cookiesPath);
@@ -105,7 +129,17 @@ app.post("/download", authMiddleware, async (req, res) => {
     const jobId = `freevid_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const outputTemplate = path.join(tmpDir, `${jobId}_%(id)s.%(ext)s`);
 
-    const args = ["--js-runtimes", "deno,node", "--remote-components", "ejs:github", "--concurrent-fragments", "8", "--no-mtime"];
+    const args = [
+      "--js-runtimes",
+      "deno,node",
+      "--remote-components",
+      "ejs:github",
+      "--concurrent-fragments",
+      "8",
+      "--http-chunk-size",
+      "10M",
+      "--no-mtime",
+    ];
     const ffmpegPath = getFfmpegPath();
     if (ffmpegPath) args.push("--ffmpeg-location", ffmpegPath);
     if (PROXY_URL) args.push("--proxy", PROXY_URL);
@@ -159,13 +193,13 @@ app.post("/download", authMiddleware, async (req, res) => {
     stream.on("close", () => {
       try {
         fs.unlinkSync(filePath);
-      } catch {}
+      } catch { }
     });
   } catch (err) {
     if (filePathToClean) {
       try {
         fs.unlinkSync(filePathToClean);
-      } catch {}
+      } catch { }
     }
     res.status(500).json({ error: err.message || "Download failed" });
   }

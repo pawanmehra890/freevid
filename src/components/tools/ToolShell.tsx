@@ -32,6 +32,7 @@ import { convertVideoToGifClientSide } from "@/lib/media/gifMaker";
 import { parseAndValidateUrl, ParsedPlatformUrl, isSocialVideoPlatform } from "@/lib/platform-adapters/safeUrl";
 import { saveDownloadItem, formatBytes } from "@/lib/storage/downloadsStore";
 import { generateSyntheticMediaBlob, triggerBrowserFileDownload } from "@/lib/media/sampleGenerator";
+import { fetchMediaDownload } from "@/lib/media/directDownload";
 
 interface ToolShellProps {
   config: ToolPageConfig;
@@ -269,11 +270,7 @@ export default function ToolShell({ config }: ToolShellProps) {
     }, 600);
 
     try {
-      const resp = await fetch("/api/download/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: raw, quality: qualityToUse }),
-      });
+      const resp = await fetchMediaDownload(raw, qualityToUse, parsedUrl?.platform);
 
       if (!resp.ok) {
         const errData = await resp.json().catch(() => ({}));

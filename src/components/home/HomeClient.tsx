@@ -33,6 +33,7 @@ import confetti from "canvas-confetti";
 import { parseAndValidateUrl, ParsedPlatformUrl, isSocialVideoPlatform } from "@/lib/platform-adapters/safeUrl";
 import { saveDownloadItem, formatBytes } from "@/lib/storage/downloadsStore";
 import { triggerBrowserFileDownload } from "@/lib/media/sampleGenerator";
+import { fetchMediaDownload } from "@/lib/media/directDownload";
 
 export default function HomePage() {
   const [urlInput, setUrlInput] = useState("");
@@ -150,11 +151,7 @@ export default function HomePage() {
     }, 600);
 
     try {
-      const resp = await fetch("/api/download/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: raw, quality }),
-      });
+      const resp = await fetchMediaDownload(raw, quality, parsed.platform);
 
       if (!resp.ok) {
         const err = await resp.json().catch(() => ({}));
