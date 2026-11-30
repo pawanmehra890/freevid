@@ -35,7 +35,8 @@ import { saveDownloadItem, formatBytes } from "@/lib/storage/downloadsStore";
 import { triggerBrowserFileDownload } from "@/lib/media/sampleGenerator";
 import { fetchMediaDownload } from "@/lib/media/directDownload";
 
-export default function HomePage() {
+export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
+  const isHi = locale === "hi";
   const [urlInput, setUrlInput] = useState("");
   const [parsedUrlResult, setParsedUrlResult] = useState<ParsedPlatformUrl | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -381,14 +382,27 @@ export default function HomePage() {
           </span>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-900 leading-tight">
-            Save Videos &amp;{" "}
-            <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-green-500 bg-clip-text text-transparent">
-              Reels Instantly
-            </span>
+            {isHi ? (
+              <>
+                YouTube, Reels &amp; Videos{" "}
+                <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-green-500 bg-clip-text text-transparent">
+                  Free Download Karein
+                </span>
+              </>
+            ) : (
+              <>
+                Save Videos &amp;{" "}
+                <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-green-500 bg-clip-text text-transparent">
+                  Reels Instantly
+                </span>
+              </>
+            )}
           </h1>
 
           <p className="max-w-xl mx-auto text-xs sm:text-sm text-zinc-600 leading-relaxed">
-            Download HD videos, Shorts, Reels, and MP3 audio from YouTube, Spotify, Instagram, TikTok, Facebook, Pinterest, and X.
+            {isHi
+              ? "YouTube Shorts, Instagram Reels, Facebook Reels, TikTok, Twitter, aur Spotify se 1080p HD MP4 video aur 320kbps MP3 audio bina kisi app ke free download karein."
+              : "Download HD videos, Shorts, Reels, and MP3 audio from YouTube, Spotify, Instagram, TikTok, Facebook, Pinterest, and Twitter."}
           </p>
         </div>
 

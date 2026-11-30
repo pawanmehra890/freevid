@@ -79,7 +79,13 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
           <p>© {new Date().getFullYear()} FreeVid. All rights reserved.</p>
-          <p className="text-zinc-500">HD Video &amp; Audio Downloader</p>
+          <div className="flex items-center gap-3">
+            <a href="/" className="hover:text-emerald-700 font-semibold transition-colors">English</a>
+            <span>•</span>
+            <a href="/hi/" className="hover:text-emerald-700 font-semibold transition-colors">हिंदी (Hindi)</a>
+            <span>•</span>
+            <span>HD Video &amp; Audio Downloader</span>
+          </div>
         </div>
       </div>
     </footer>
