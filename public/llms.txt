@@ -9,7 +9,8 @@
 - **Quick URL Pre-Load**: Open `https://www.freevid.in/?url=VIDEO_URL` to pre-fill any public video link.
 
 ## Main Pages
-- [Homepage](https://www.freevid.in/)
+- [Homepage (English)](https://www.freevid.in/)
+- [Homepage (Hindi / हिंदी)](https://www.freevid.in/hi/)
 - [YouTube Video Downloader](https://www.freevid.in/youtube-downloader/)
 - [YouTube Shorts Downloader](https://www.freevid.in/youtube-shorts-downloader/)
 - [YouTube to MP3 Converter](https://www.freevid.in/youtube-to-mp3/)

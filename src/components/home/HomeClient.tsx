@@ -286,36 +286,63 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
 
   const homepageFaqs = isHi
     ? [
-      {
-        question: "FreeVid कौन-कौन से प्लेटफॉर्म्स सपोर्ट करता है?",
-        answer:
-          "FreeVid YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads और Dailymotion को सपोर्ट करता है।",
-      },
-      {
-        question: "मैं कौन-कौन से वीडियो और ऑडियो फॉर्मेट डाउनलोड कर सकता हूँ?",
-        answer:
-          "आप HD MP4 (1080p, 720p, 480p या Best Available) में वीडियो डाउनलोड कर सकते हैं, 320kbps MP3 ऑडियो निकाल सकते हैं, या फुल-रेजोल्यूशन कवर थंबनेल सेव कर सकते हैं।",
-      },
-      {
-        question: "क्या FreeVid फ्री है और मोबाइल पर चलता है?",
-        answer:
-          "हाँ, FreeVid पूरी तरह फ्री है, इसमें किसी लॉगिन या ऐप की जरूरत नहीं है, और यह iPhone, Android, Mac और Windows ब्राउज़र पर आसानी से चलता है।",
-      },
-    ]
+        {
+          question: "FreeVid कौन-कौन से प्लेटफॉर्म्स सपोर्ट करता है?",
+          answer:
+            "FreeVid YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads और Dailymotion को सपोर्ट करता है।",
+        },
+        {
+          question: "मैं कौन-कौन से वीडियो और ऑडियो फॉर्मेट डाउनलोड कर सकता हूँ?",
+          answer:
+            "आप HD MP4 (1080p, 720p, 480p या Best Available) में वीडियो डाउनलोड कर सकते हैं, 320kbps MP3 ऑडियो निकाल सकते हैं, या फुल-रेजोल्यूशन कवर थंबनेल सेव कर सकते हैं।",
+        },
+        {
+          question: "Instagram Reels ऑडियो के साथ मोबाइल गैलरी में कैसे डाउनलोड करें?",
+          answer:
+            "Instagram Reel का लिंक कॉपी करें, ऊपर पेस्ट बॉक्स में डालें और डाउनलोड करें। FreeVid ओरिजिनल HD MP4 को AAC ऑडियो के साथ प्रोसेस करता है जिसे आप 1-टैप में फोन गैलरी में सेव कर सकते हैं।",
+        },
+        {
+          question: "YouTube वीडियो को 320kbps MP3 में कैसे बदलें?",
+          answer:
+            "YouTube या YouTube Shorts का लिंक पेस्ट करें और Audio Only (MP3) चुनें — FreeVid कुछ ही सेकंड में साफ 320kbps MP3 ऑडियो तैयार कर देगा।",
+        },
+        {
+          question: "क्या TikTok वीडियो बिना वॉटरमार्क के डाउनलोड होते हैं?",
+          answer:
+            "हाँ, FreeVid TikTok वीडियो को बिना वॉटरमार्क के HD MP4 फॉर्मेट में iPhone, Android और PC पर सीधे डाउनलोड करने देता है।",
+        },
+        {
+          question: "क्या FreeVid फ्री है और मोबाइल पर सुरक्षित है?",
+          answer:
+            "हाँ, FreeVid पूरी तरह फ्री है, इसमें किसी लॉगिन या ऐप की जरूरत नहीं है, और यह iPhone, Android, Mac और Windows ब्राउज़र पर सुरक्षित रूप से चलता है।",
+        },
+      ]
     : [
-      {
-        question: "Which platforms does FreeVid support?",
-        answer: "FreeVid supports YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads, and Dailymotion.",
-      },
-      {
-        question: "What video and audio formats can I download?",
-        answer: "You can download videos in HD MP4 (1080p, 720p, 480p, or Best Available), extract MP3 audio (320kbps), or save full-resolution cover thumbnails.",
-      },
-      {
-        question: "Is FreeVid free and does it work on mobile?",
-        answer: "Yes, FreeVid is completely free with no registration required, and works smoothly on iPhone, Android, Mac, and Windows browsers.",
-      },
-    ];
+        {
+          question: "Which platforms does FreeVid support?",
+          answer: "FreeVid supports YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads, and Dailymotion.",
+        },
+        {
+          question: "What video and audio formats can I download?",
+          answer: "You can download videos in HD MP4 (1080p, 720p, 480p, or Best Available), extract MP3 audio (320kbps), or save full-resolution cover thumbnails.",
+        },
+        {
+          question: "How do I download Instagram Reels with audio to my gallery?",
+          answer: "Copy the Instagram Reel link, paste it into FreeVid, and tap Download. FreeVid saves an inline HD MP4 with full AAC audio and a one-tap Save to Device button for iPhone Photos and Android Gallery.",
+        },
+        {
+          question: "How do I convert a YouTube video to 320kbps MP3 online?",
+          answer: "Paste any YouTube or YouTube Shorts URL above and select Audio Only (MP3) to extract crisp 320kbps MP3 audio directly in your browser without installing software.",
+        },
+        {
+          question: "Can I download TikTok videos without watermark?",
+          answer: "Yes, FreeVid downloads public TikTok videos without watermark in clean HD MP4 quality on iOS, Android, Windows, and macOS.",
+        },
+        {
+          question: "Is FreeVid free, safe, and mobile-friendly?",
+          answer: "Yes, FreeVid is 100% free with no account registration or app download required, and works smoothly on iPhone Safari, Android Chrome, and desktop browsers.",
+        },
+      ];
 
   return (
     <div className="flex flex-col min-h-screen bg-white text-zinc-900">
@@ -371,6 +398,23 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                   price: "0",
                   priceCurrency: "USD",
                 },
+              },
+              {
+                "@type": "HowTo",
+                name: isHi
+                  ? "FreeVid से HD वीडियो और MP3 कैसे डाउनलोड करें"
+                  : "How to Download HD Videos & MP3s with FreeVid",
+                step: isHi
+                  ? [
+                      { "@type": "HowToStep", position: 1, text: "YouTube, Instagram Reels, TikTok, Facebook या Spotify से वीडियो या ऑडियो का लिंक कॉपी करें।" },
+                      { "@type": "HowToStep", position: 2, text: "FreeVid के पेस्ट बॉक्स में लिंक डालें और 1080p HD MP4 या 320kbps MP3 क्वालिटी चुनें।" },
+                      { "@type": "HowToStep", position: 3, text: "डाउनलोड करें बटन दबाएं और Save to Device से सीधे अपने फोन या PC में सेव करें।" },
+                    ]
+                  : [
+                      { "@type": "HowToStep", position: 1, text: "Copy the video or audio URL from YouTube, Instagram Reels, TikTok, Facebook, or Spotify." },
+                      { "@type": "HowToStep", position: 2, text: "Paste the link into FreeVid and select 1080p HD MP4 or 320kbps MP3." },
+                      { "@type": "HowToStep", position: 3, text: "Tap Download and save the file straight to your phone gallery or computer." },
+                    ],
               },
               {
                 "@type": "FAQPage",
@@ -873,6 +917,45 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                   : "Unlike sites that open broken tabs on iOS Safari, FreeVid renders an inline video preview with a one-tap Save to Device button so your downloaded MP4 or MP3 saves straight to Photos, Gallery, or Files."}
               </p>
             </div>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-zinc-200 bg-white">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-zinc-200 bg-indigo-50/70 text-zinc-900">
+                  <th className="py-2.5 px-3 font-extrabold">{isHi ? "प्लेटफॉर्म" : "Platform"}</th>
+                  <th className="py-2.5 px-3 font-extrabold">{isHi ? "वीडियो क्वालिटी" : "Video Quality"}</th>
+                  <th className="py-2.5 px-3 font-extrabold">{isHi ? "ऑडियो / खास फीचर" : "Audio / Key Feature"}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-100 text-zinc-700">
+                <tr>
+                  <td className="py-2 px-3 font-semibold text-zinc-900">YouTube &amp; Shorts</td>
+                  <td className="py-2 px-3">1080p Full HD, 720p, 480p MP4</td>
+                  <td className="py-2 px-3">320kbps MP3 + Thumbnail</td>
+                </tr>
+                <tr>
+                  <td className="py-2 px-3 font-semibold text-zinc-900">Instagram Reels</td>
+                  <td className="py-2 px-3">1080p Original HD MP4</td>
+                  <td className="py-2 px-3">{isHi ? "फुल AAC ऑडियो + MP3 एक्सट्रैक्ट" : "Full AAC Audio + MP3 Extract"}</td>
+                </tr>
+                <tr>
+                  <td className="py-2 px-3 font-semibold text-zinc-900">TikTok</td>
+                  <td className="py-2 px-3">HD MP4 (1080p / 720p)</td>
+                  <td className="py-2 px-3">{isHi ? "बिना वॉटरमार्क डाउनलोड" : "No Watermark Download"}</td>
+                </tr>
+                <tr>
+                  <td className="py-2 px-3 font-semibold text-zinc-900">Facebook, X &amp; Pinterest</td>
+                  <td className="py-2 px-3">HD MP4 &amp; GIF</td>
+                  <td className="py-2 px-3">{isHi ? "सीधे फोन गैलरी में सेव" : "Direct Phone Gallery Save"}</td>
+                </tr>
+                <tr>
+                  <td className="py-2 px-3 font-semibold text-zinc-900">Spotify</td>
+                  <td className="py-2 px-3">{isHi ? "कवर आर्ट + ऑडियो" : "Cover Art + Audio"}</td>
+                  <td className="py-2 px-3">320kbps MP3</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
