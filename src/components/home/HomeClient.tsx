@@ -876,6 +876,49 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
           </div>
         </section>
 
+        {/* Trending Search Tags (Internal SEO Links) */}
+        <section className="space-y-2.5">
+          <h2 className="text-sm sm:text-base font-extrabold text-zinc-900">
+            {isHi ? "ट्रेंडिंग सर्च टैग्स" : "Trending Search Tags"}
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {(isHi
+              ? [
+                  { label: "Instagram Reels डाउनलोड", href: "/instagram-reels-downloader/" },
+                  { label: "YouTube वीडियो 1080p HD", href: "/youtube-1080p-downloader/" },
+                  { label: "YouTube Shorts डाउनलोड", href: "/youtube-shorts-downloader/" },
+                  { label: "YouTube से MP3 320kbps", href: "/youtube-to-mp3/" },
+                  { label: "TikTok बिना वॉटरमार्क", href: "/tiktok-without-watermark/" },
+                  { label: "Facebook Reels गैलरी सेव", href: "/facebook-video-tools/" },
+                  { label: "Spotify गाने MP3 डाउनलोड", href: "/spotify-downloader/" },
+                  { label: "Reels ऑडियो MP3", href: "/instagram-reels-audio-downloader/" },
+                  { label: "Pinterest वीडियो पिन", href: "/pinterest-video-tools/" },
+                  { label: "Twitter / X वीडियो डाउनलोड", href: "/x-video-tools/" },
+                ]
+              : [
+                  { label: "Instagram Reels Downloader", href: "/instagram-reels-downloader/" },
+                  { label: "YouTube 1080p Downloader", href: "/youtube-1080p-downloader/" },
+                  { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
+                  { label: "YouTube to MP3 320kbps", href: "/youtube-to-mp3/" },
+                  { label: "TikTok No Watermark", href: "/tiktok-without-watermark/" },
+                  { label: "Facebook Reels to Gallery", href: "/facebook-video-tools/" },
+                  { label: "Spotify MP3 Downloader", href: "/spotify-downloader/" },
+                  { label: "Reels Audio MP3", href: "/instagram-reels-audio-downloader/" },
+                  { label: "Pinterest Video Saver", href: "/pinterest-video-tools/" },
+                  { label: "Twitter Video Downloader", href: "/x-video-tools/" },
+                ]
+            ).map((tag) => (
+              <a
+                key={tag.label}
+                href={tag.href}
+                className="px-3 py-1.5 rounded-full bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-200 text-[11px] font-semibold text-indigo-700 transition-colors"
+              >
+                #{tag.label}
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* How It Works & FAQs */}
         <HowItWorks locale={locale} />
         <FaqAccordion faqs={homepageFaqs} locale={locale} />

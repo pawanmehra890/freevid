@@ -6,12 +6,16 @@ export const metadata: Metadata = {
   description:
     "YouTube video, YouTube Shorts, Instagram Reels, Facebook Reels aur Spotify MP3 bina kisi app ke 1080p HD mein free download karein.",
   keywords: [
+    "FreeVid Hindi",
+    "freevid.in",
     "instagram reels download kaise kare",
-    "youtube video download online free",
-    "youtube shorts download hindi",
+    "instagram reels video download with audio",
+    "youtube video download online free 1080p",
+    "youtube shorts download kaise kare",
     "facebook reels video download in gallery",
     "youtube to mp3 converter 320 kbps",
-    "FreeVid",
+    "tiktok video download without watermark",
+    "spotify song download mp3 free",
   ],
   alternates: {
     canonical: "/hi/",
