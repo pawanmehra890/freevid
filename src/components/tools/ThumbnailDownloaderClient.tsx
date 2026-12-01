@@ -154,8 +154,56 @@ export default function ThumbnailDownloaderClient({
         },
       ];
 
+  const pageUrl = isHi
+    ? "https://www.freevid.in/hi/youtube-thumbnail-downloader/"
+    : "https://www.freevid.in/youtube-thumbnail-downloader/";
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: isHi ? "FreeVid YouTube थंबनेल डाउनलोडर" : "FreeVid YouTube Thumbnail Downloader",
+        operatingSystem: "All",
+        applicationCategory: "MultimediaApplication",
+        inLanguage: isHi ? "hi" : "en",
+        url: pageUrl,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: isHi ? "होम" : "Home",
+            item: isHi ? "https://www.freevid.in/hi/" : "https://www.freevid.in/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: isHi ? "YouTube थंबनेल डाउनलोडर" : "YouTube Thumbnail Downloader",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-white text-zinc-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SiteHeader />
 
       <main className="flex-1 py-8 sm:py-12 px-3 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-8">
@@ -240,6 +288,7 @@ export default function ThumbnailDownloaderClient({
                   className="rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-sm flex flex-col"
                 >
                   <div className="aspect-video bg-zinc-100 relative overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={src}
                       alt={`YouTube ${q.labelEn} thumbnail for ${videoId}`}
