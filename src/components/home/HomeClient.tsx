@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 import HowItWorks from "@/components/content/HowItWorks";
 import FaqAccordion from "@/components/content/FaqAccordion";
 import { TOOL_ROUTES } from "@/config/routes";
-import { 
+import {
   Link as LinkIcon,
   Download,
   Share2,
@@ -30,7 +30,9 @@ import {
   Info,
   Instagram,
   Facebook,
-  Twitter
+  Twitter,
+  ClipboardPaste,
+  X
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { parseAndValidateUrl, ParsedPlatformUrl, isSocialVideoPlatform } from "@/lib/platform-adapters/safeUrl";
@@ -93,7 +95,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
       const blob = await resp.blob();
       const url = URL.createObjectURL(blob);
       triggerBrowserFileDownload(url, `${title.toLowerCase().replace(/[^a-z0-9]/g, "_")}_thumb.jpg`);
-      
+
       confetti({
         particleCount: 40,
         spread: 60,
@@ -284,36 +286,36 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
 
   const homepageFaqs = isHi
     ? [
-        {
-          question: "FreeVid कौन-कौन से प्लेटफॉर्म्स सपोर्ट करता है?",
-          answer:
-            "FreeVid YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads और Dailymotion को सपोर्ट करता है।",
-        },
-        {
-          question: "मैं कौन-कौन से वीडियो और ऑडियो फॉर्मेट डाउनलोड कर सकता हूँ?",
-          answer:
-            "आप HD MP4 (1080p, 720p, 480p या Best Available) में वीडियो डाउनलोड कर सकते हैं, 320kbps MP3 ऑडियो निकाल सकते हैं, या फुल-रेजोल्यूशन कवर थंबनेल सेव कर सकते हैं।",
-        },
-        {
-          question: "क्या FreeVid फ्री है और मोबाइल पर चलता है?",
-          answer:
-            "हाँ, FreeVid पूरी तरह फ्री है, इसमें किसी लॉगिन या ऐप की जरूरत नहीं है, और यह iPhone, Android, Mac और Windows ब्राउज़र पर आसानी से चलता है।",
-        },
-      ]
+      {
+        question: "FreeVid कौन-कौन से प्लेटफॉर्म्स सपोर्ट करता है?",
+        answer:
+          "FreeVid YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads और Dailymotion को सपोर्ट करता है।",
+      },
+      {
+        question: "मैं कौन-कौन से वीडियो और ऑडियो फॉर्मेट डाउनलोड कर सकता हूँ?",
+        answer:
+          "आप HD MP4 (1080p, 720p, 480p या Best Available) में वीडियो डाउनलोड कर सकते हैं, 320kbps MP3 ऑडियो निकाल सकते हैं, या फुल-रेजोल्यूशन कवर थंबनेल सेव कर सकते हैं।",
+      },
+      {
+        question: "क्या FreeVid फ्री है और मोबाइल पर चलता है?",
+        answer:
+          "हाँ, FreeVid पूरी तरह फ्री है, इसमें किसी लॉगिन या ऐप की जरूरत नहीं है, और यह iPhone, Android, Mac और Windows ब्राउज़र पर आसानी से चलता है।",
+      },
+    ]
     : [
-        {
-          question: "Which platforms does FreeVid support?",
-          answer: "FreeVid supports YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads, and Dailymotion.",
-        },
-        {
-          question: "What video and audio formats can I download?",
-          answer: "You can download videos in HD MP4 (1080p, 720p, 480p, or Best Available), extract MP3 audio (320kbps), or save full-resolution cover thumbnails.",
-        },
-        {
-          question: "Is FreeVid free and does it work on mobile?",
-          answer: "Yes, FreeVid is completely free with no registration required, and works smoothly on iPhone, Android, Mac, and Windows browsers.",
-        },
-      ];
+      {
+        question: "Which platforms does FreeVid support?",
+        answer: "FreeVid supports YouTube, YouTube Shorts, Spotify (MP3), Instagram Reels, TikTok, Facebook, Pinterest, X (Twitter), Threads, and Dailymotion.",
+      },
+      {
+        question: "What video and audio formats can I download?",
+        answer: "You can download videos in HD MP4 (1080p, 720p, 480p, or Best Available), extract MP3 audio (320kbps), or save full-resolution cover thumbnails.",
+      },
+      {
+        question: "Is FreeVid free and does it work on mobile?",
+        answer: "Yes, FreeVid is completely free with no registration required, and works smoothly on iPhone, Android, Mac, and Windows browsers.",
+      },
+    ];
 
   return (
     <div className="flex flex-col min-h-screen bg-white text-zinc-900">
@@ -396,7 +398,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
       )}
 
       <main className="flex-1 pb-16 px-2 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-8 sm:space-y-10">
-        
+
         {/* Hero Banner */}
         <div className="text-center pt-6 sm:pt-10 space-y-2.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-indigo-50 to-violet-50 text-indigo-700 border border-indigo-200">
@@ -433,7 +435,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
         {/* DOWNLOADER HUB                                           */}
         {/* ======================================================== */}
         <div className="rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-indigo-200/80 shadow-xl shadow-indigo-950/5 relative overflow-hidden bg-gradient-to-b from-white via-indigo-50/20 to-white">
-          
+
           <div className="flex items-center justify-between pb-3.5 border-b border-zinc-200/80">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-md shadow-indigo-600/20 shrink-0">
@@ -457,7 +459,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
           {/* Search Bar with Download Button */}
           <div className="mt-4">
             <div className="flex flex-col sm:flex-row gap-2.5">
-              <div className="flex-1 min-w-0 bg-white rounded-xl px-2.5 sm:px-3.5 py-2.5 sm:py-3 border border-indigo-200 shadow-inner flex items-center gap-2 focus-within:ring-2 focus-within:ring-indigo-500/40">
+              <div className="flex-1 min-w-0 bg-white rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 border border-indigo-200 shadow-inner flex items-center gap-2 focus-within:ring-2 focus-within:ring-indigo-500/40">
                 <LinkIcon className="w-4 h-4 text-indigo-600 shrink-0" />
                 <input
                   type="url"
@@ -475,6 +477,43 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                   }
                   className="w-full min-w-0 text-base sm:text-sm text-zinc-900 placeholder:text-zinc-400 bg-transparent focus:outline-none"
                 />
+                {urlInput ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUrlInput("");
+                      setParsedUrlResult(null);
+                      setYtVideoInfo(null);
+                      setDownloadedMedia(null);
+                    }}
+                    aria-label={isHi ? "लिंक साफ़ करें" : "Clear link"}
+                    className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors shrink-0"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        const text = await navigator.clipboard.readText();
+                        if (text && text.trim()) {
+                          const trimmed = text.trim();
+                          setUrlInput(trimmed);
+                          handleUrlSubmit(trimmed);
+                        } else {
+                          showToast(isHi ? "क्लिपबोर्ड खाली है" : "Clipboard is empty");
+                        }
+                      } catch {
+                        showToast(isHi ? "कृपया लिंक यहाँ पेस्ट करें" : "Tap the input and paste your link");
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition-colors shrink-0"
+                  >
+                    <ClipboardPaste className="w-3.5 h-3.5" />
+                    <span>{isHi ? "पेस्ट" : "Paste"}</span>
+                  </button>
+                )}
               </div>
               <button
                 type="button"
@@ -572,11 +611,10 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                     key={opt.quality}
                     type="button"
                     onClick={() => setSelectedQuality(opt.quality)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
-                      selectedQuality === opt.quality
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${selectedQuality === opt.quality
                         ? "bg-indigo-600 text-white border-indigo-400"
                         : "bg-zinc-100 text-zinc-700 border-zinc-200 hover:bg-zinc-200"
-                    }`}
+                      }`}
                   >
                     {opt.label}
                   </button>
@@ -728,33 +766,33 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
             {(isHi
               ? [
-                  { label: "YouTube डाउनलोडर", href: "/youtube-downloader/" },
-                  { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
-                  { label: "YouTube 1080p HD", href: "/youtube-1080p-downloader/" },
-                  { label: "YouTube से MP3", href: "/youtube-to-mp3/" },
-                  { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
-                  { label: "Reels ऑडियो MP3", href: "/instagram-reels-audio-downloader/" },
-                  { label: "TikTok डाउनलोडर", href: "/tiktok-downloader/" },
-                  { label: "TikTok बिना वॉटरमार्क", href: "/tiktok-without-watermark/" },
-                  { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
-                  { label: "Facebook वीडियो HD", href: "/facebook-video-tools/" },
-                  { label: "Pinterest वीडियो", href: "/pinterest-video-tools/" },
-                  { label: "Twitter वीडियो डाउनलोड", href: "/x-video-tools/" },
-                ]
+                { label: "YouTube डाउनलोडर", href: "/youtube-downloader/" },
+                { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
+                { label: "YouTube 1080p HD", href: "/youtube-1080p-downloader/" },
+                { label: "YouTube से MP3", href: "/youtube-to-mp3/" },
+                { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
+                { label: "Reels ऑडियो MP3", href: "/instagram-reels-audio-downloader/" },
+                { label: "TikTok डाउनलोडर", href: "/tiktok-downloader/" },
+                { label: "TikTok बिना वॉटरमार्क", href: "/tiktok-without-watermark/" },
+                { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
+                { label: "Facebook वीडियो HD", href: "/facebook-video-tools/" },
+                { label: "Pinterest वीडियो", href: "/pinterest-video-tools/" },
+                { label: "Twitter वीडियो डाउनलोड", href: "/x-video-tools/" },
+              ]
               : [
-                  { label: "YouTube Downloader", href: "/youtube-downloader/" },
-                  { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
-                  { label: "YouTube 1080p", href: "/youtube-1080p-downloader/" },
-                  { label: "YouTube to MP3", href: "/youtube-to-mp3/" },
-                  { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
-                  { label: "Reels Audio MP3", href: "/instagram-reels-audio-downloader/" },
-                  { label: "TikTok Downloader", href: "/tiktok-downloader/" },
-                  { label: "TikTok No Watermark", href: "/tiktok-without-watermark/" },
-                  { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
-                  { label: "Facebook Video HD", href: "/facebook-video-tools/" },
-                  { label: "Pinterest Video", href: "/pinterest-video-tools/" },
-                  { label: "Twitter Video Download", href: "/x-video-tools/" },
-                ]
+                { label: "YouTube Downloader", href: "/youtube-downloader/" },
+                { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
+                { label: "YouTube 1080p", href: "/youtube-1080p-downloader/" },
+                { label: "YouTube to MP3", href: "/youtube-to-mp3/" },
+                { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
+                { label: "Reels Audio MP3", href: "/instagram-reels-audio-downloader/" },
+                { label: "TikTok Downloader", href: "/tiktok-downloader/" },
+                { label: "TikTok No Watermark", href: "/tiktok-without-watermark/" },
+                { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
+                { label: "Facebook Video HD", href: "/facebook-video-tools/" },
+                { label: "Pinterest Video", href: "/pinterest-video-tools/" },
+                { label: "Twitter Video Download", href: "/x-video-tools/" },
+              ]
             ).map((item) => (
               <a
                 key={item.href}

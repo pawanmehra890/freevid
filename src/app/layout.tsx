@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import CookieConsent from "@/components/layout/CookieConsent";
+
+export const viewport: Viewport = {
+  themeColor: "#4f46e5",
+};
 
 export const metadata: Metadata = {
   title: "FreeVid - Free Online Video & MP3 Downloader (1080p HD)",
@@ -28,7 +32,7 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL("https://www.freevid.in"),
   openGraph: {
-    title: "FreeVid - Fast HD Video Downloader & Media Studio",
+    title: "FreeVid - Fast HD Video & MP3 Downloader",
     description: "Save HD videos, Reels & Spotify MP3s from YouTube, Instagram, TikTok, Pinterest & X.",
     type: "website",
     siteName: "FreeVid",
@@ -36,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FreeVid - Fast HD Video Downloader & Media Studio",
+    title: "FreeVid - Fast HD Video & MP3 Downloader",
     description: "Save HD videos, Reels & Spotify MP3s from YouTube, Instagram, TikTok, Pinterest & X.",
     images: ["/opengraph-image"],
   },
@@ -54,8 +58,6 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta name="google-adsense-account" content="ca-pub-4772456800814466" />
-        <link rel="icon" href="/logo.jpeg" />
-        <link rel="apple-touch-icon" href="/logo.jpeg" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4772456800814466"
