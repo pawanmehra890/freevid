@@ -8,6 +8,7 @@ import FaqAccordion from "@/components/content/FaqAccordion";
 import RelatedTools from "@/components/content/RelatedTools";
 import SeoPlatformGuide from "@/components/content/SeoPlatformGuide";
 import { TOOL_ROUTES } from "@/config/routes";
+import { HINDI_TOOL_ROUTES } from "@/config/hindiRoutes";
 
 interface PageProps {
   params: {
@@ -47,6 +48,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ],
     alternates: {
       canonical: config.metadata.canonicalPath,
+      ...(HINDI_TOOL_ROUTES[slug]
+        ? {
+            languages: {
+              en: `/${slug}/`,
+              hi: `/hi/${slug}/`,
+              "x-default": `/${slug}/`,
+            },
+          }
+        : {}),
     },
     openGraph: {
       title: config.metadata.title,

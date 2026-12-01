@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { TOOL_ROUTES } from "@/config/routes";
+import { HINDI_TOOL_SLUGS } from "@/config/hindiRoutes";
 
 const HIGH_PRIORITY_SLUGS = new Set([
   "youtube-downloader",
@@ -28,9 +29,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: HIGH_PRIORITY_SLUGS.has(slug) ? 0.9 : 0.7,
   }));
 
+  const hindiToolEntries: MetadataRoute.Sitemap = HINDI_TOOL_SLUGS.map((slug) => ({
+    url: `${baseUrl}/hi/${slug}/`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
   const staticEntries: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified, changeFrequency: "daily", priority: 1.0 },
     { url: `${baseUrl}/hi/`, lastModified, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/youtube-thumbnail-downloader/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/about/`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/contact/`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/privacy-policy/`, lastModified, changeFrequency: "monthly", priority: 0.5 },
@@ -38,5 +47,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/copyright/`, lastModified, changeFrequency: "monthly", priority: 0.5 },
   ];
 
-  return [...staticEntries, ...toolEntries];
+  return [...staticEntries, ...hindiToolEntries, ...toolEntries];
 }

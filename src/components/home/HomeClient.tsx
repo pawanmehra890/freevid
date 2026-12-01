@@ -810,23 +810,23 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
             {(isHi
               ? [
-                { label: "YouTube डाउनलोडर", href: "/youtube-downloader/" },
-                { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
-                { label: "YouTube 1080p HD", href: "/youtube-1080p-downloader/" },
-                { label: "YouTube से MP3", href: "/youtube-to-mp3/" },
-                { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
+                { label: "YouTube डाउनलोडर", href: "/hi/youtube-downloader/" },
+                { label: "YouTube Shorts HD", href: "/hi/youtube-shorts-downloader/" },
+                { label: "YouTube थंबनेल 4K", href: "/hi/youtube-thumbnail-downloader/" },
+                { label: "YouTube से MP3", href: "/hi/youtube-to-mp3/" },
+                { label: "Instagram Reels", href: "/hi/instagram-reels-downloader/" },
                 { label: "Reels ऑडियो MP3", href: "/instagram-reels-audio-downloader/" },
                 { label: "TikTok डाउनलोडर", href: "/tiktok-downloader/" },
-                { label: "TikTok बिना वॉटरमार्क", href: "/tiktok-without-watermark/" },
+                { label: "TikTok बिना वॉटरमार्क", href: "/hi/tiktok-without-watermark/" },
                 { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
-                { label: "Facebook वीडियो HD", href: "/facebook-video-tools/" },
+                { label: "Facebook वीडियो HD", href: "/hi/facebook-video-tools/" },
                 { label: "Pinterest वीडियो", href: "/pinterest-video-tools/" },
                 { label: "Twitter वीडियो डाउनलोड", href: "/x-video-tools/" },
               ]
               : [
                 { label: "YouTube Downloader", href: "/youtube-downloader/" },
                 { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
-                { label: "YouTube 1080p", href: "/youtube-1080p-downloader/" },
+                { label: "YouTube Thumbnail 4K", href: "/youtube-thumbnail-downloader/" },
                 { label: "YouTube to MP3", href: "/youtube-to-mp3/" },
                 { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
                 { label: "Reels Audio MP3", href: "/instagram-reels-audio-downloader/" },

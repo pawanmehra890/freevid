@@ -13,7 +13,10 @@
 - [Homepage (Hindi / हिंदी)](https://www.freevid.in/hi/)
 - [YouTube Video Downloader](https://www.freevid.in/youtube-downloader/)
 - [YouTube Shorts Downloader](https://www.freevid.in/youtube-shorts-downloader/)
+- [YouTube 4K Thumbnail Downloader](https://www.freevid.in/youtube-thumbnail-downloader/)
 - [YouTube to MP3 Converter](https://www.freevid.in/youtube-to-mp3/)
+- [Hindi YouTube Downloader](https://www.freevid.in/hi/youtube-downloader/)
+- [Hindi Instagram Reels Downloader](https://www.freevid.in/hi/instagram-reels-downloader/)
 - [Instagram Reels Downloader](https://www.freevid.in/instagram-reels-downloader/)
 - [Instagram Reels Audio Finder & MP3](https://www.freevid.in/instagram-reels-audio-downloader/)
 - [TikTok Video Downloader Without Watermark](https://www.freevid.in/tiktok-without-watermark/)
@@ -21,7 +24,6 @@
 - [Twitter Video Downloader](https://www.freevid.in/x-video-tools/)
 - [Spotify MP3 Downloader](https://www.freevid.in/spotify-downloader/)
 - [Pinterest Video Downloader](https://www.freevid.in/pinterest-video-tools/)
-
 ## Policies & Trust
 - [About FreeVid](https://www.freevid.in/about/)
 - [Privacy Policy](https://www.freevid.in/privacy-policy/)

@@ -1,0 +1,242 @@
+import { ToolPageConfig } from "@/types";
+
+export const HINDI_TOOL_SLUGS = [
+  "youtube-downloader",
+  "youtube-shorts-downloader",
+  "youtube-to-mp3",
+  "instagram-reels-downloader",
+  "tiktok-without-watermark",
+  "facebook-video-tools",
+  "youtube-thumbnail-downloader",
+] as const;
+
+export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
+  "youtube-downloader": {
+    slug: "youtube-downloader",
+    platform: "youtube",
+    name: "YouTube वीडियो डाउनलोडर हिंदी",
+    badge: "1080p HD & MP3",
+    h1: "YouTube वीडियो डाउनलोड कैसे करें – फ्री HD MP4 & MP3",
+    intro:
+      "YouTube वीडियो को 1080p Full HD, 720p HD, 480p MP4 या 320kbps MP3 ऑडियो में बिना किसी ऐप के फ्री डाउनलोड करें।",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p Full HD MP4", "720p HD MP4", "320kbps MP3 ऑडियो", "HD थंबनेल"],
+    instructions: [
+      "YouTube ऐप या ब्राउज़र से किसी भी वीडियो का लिंक कॉपी करें।",
+      "ऊपर बॉक्स में लिंक पेस्ट करें और Download बटन दबाएं।",
+      "1080p Full HD MP4 या Audio Only (MP3) चुनकर सीधे फोन या PC में सेव करें।",
+    ],
+    faqs: [
+      {
+        question: "YouTube वीडियो 1080p HD में फ्री डाउनलोड कैसे करें?",
+        answer:
+          "YouTube वीडियो का लिंक कॉपी करके ऊपर बॉक्स में पेस्ट करें, 1080p Full HD चुनें और Download दबाएं। आपका वीडियो साफ ऑडियो के साथ सीधे गैलरी में सेव हो जाएगा।",
+      },
+      {
+        question: "क्या यह iPhone और Android दोनों पर बिना ऐप के चलता है?",
+        answer:
+          "हाँ, FreeVid Safari, Chrome और हर मोबाइल/डेस्कटॉप ब्राउज़र पर बिना किसी ऐप के चलता है।",
+      },
+    ],
+    relatedTools: ["youtube-shorts-downloader", "youtube-to-mp3", "instagram-reels-downloader"],
+    metadata: {
+      title: "YouTube वीडियो डाउनलोड कैसे करें (1080p HD & MP3) | FreeVid हिंदी",
+      description:
+        "YouTube वीडियो को 1080p Full HD MP4 और 320kbps MP3 में बिना ऐप के फ्री डाउनलोड करें। iPhone, Android और PC पर तेज़ और सुरक्षित।",
+      canonicalPath: "/hi/youtube-downloader/",
+    },
+  },
+
+  "youtube-shorts-downloader": {
+    slug: "youtube-shorts-downloader",
+    platform: "youtube",
+    name: "YouTube Shorts डाउनलोडर हिंदी",
+    badge: "Shorts 1080p HD",
+    h1: "YouTube Shorts वीडियो डाउनलोड कैसे करें (HD & बिना वॉटरमार्क)",
+    intro:
+      "YouTube Shorts को 1080p HD MP4 फॉर्मेट में बिना वॉटरमार्क के सीधे अपने मोबाइल गैलरी में फ्री सेव करें।",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p HD Shorts MP4", "720p MP4", "320kbps MP3"],
+    instructions: [
+      "YouTube Shorts के Share बटन पर क्लिक करके लिंक कॉपी करें।",
+      "ऊपर FreeVid बॉक्स में लिंक पेस्ट करें और Download दबाएं।",
+      "Save to Device दबाकर Short वीडियो सीधे फोन गैलरी में सेव करें।",
+    ],
+    faqs: [
+      {
+        question: "YouTube Shorts गैलरी में कैसे सेव करें?",
+        answer:
+          "Short का URL ऊपर पेस्ट करके Download दबाएं और प्रीव्यू आने पर Save to Device पर टैप करें।",
+      },
+    ],
+    relatedTools: ["youtube-downloader", "youtube-to-mp3", "instagram-reels-downloader"],
+    metadata: {
+      title: "YouTube Shorts डाउनलोड कैसे करें HD में फ्री | FreeVid हिंदी",
+      description:
+        "YouTube Shorts को 1080p HD MP4 में बिना वॉटरमार्क के मोबाइल गैलरी में फ्री डाउनलोड करें।",
+      canonicalPath: "/hi/youtube-shorts-downloader/",
+    },
+  },
+
+  "youtube-to-mp3": {
+    slug: "youtube-to-mp3",
+    platform: "youtube",
+    name: "YouTube से MP3 कन्वर्टर हिंदी",
+    badge: "320kbps MP3",
+    h1: "YouTube वीडियो को 320kbps MP3 ऑडियो में कैसे बदलें",
+    intro:
+      "किसी भी YouTube वीडियो, गाने या पॉडकास्ट को साफ 320kbps MP3 ऑडियो में 1 क्लिक में फ्री डाउनलोड करें।",
+    toolType: "audio",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["320kbps MP3", "M4A ऑडियो"],
+    instructions: [
+      "YouTube वीडियो या गाने का लिंक कॉपी करें।",
+      "ऊपर पेस्ट बॉक्स में डालें और Audio Only / MP3 चुनें।",
+      "कुछ सेकंड में 320kbps MP3 फाइल डाउनलोड हो जाएगी।",
+    ],
+    faqs: [
+      {
+        question: "क्या YouTube से MP3 डाउनलोड करने के लिए कोई सॉफ्टवेयर चाहिए?",
+        answer:
+          "नहीं, FreeVid सीधे ब्राउज़र में काम करता है और 320kbps तक क्लियर MP3 देता है।",
+      },
+    ],
+    relatedTools: ["youtube-downloader", "spotify-downloader", "instagram-reels-audio-downloader"],
+    metadata: {
+      title: "YouTube से MP3 डाउनलोड (320kbps ऑडियो कन्वर्टर) | FreeVid हिंदी",
+      description:
+        "YouTube वीडियो और गानों को 320kbps MP3 ऑडियो में फ्री और तेज़ी से कन्वर्ट व डाउनलोड करें।",
+      canonicalPath: "/hi/youtube-to-mp3/",
+    },
+  },
+
+  "instagram-reels-downloader": {
+    slug: "instagram-reels-downloader",
+    platform: "instagram",
+    name: "Instagram Reels डाउनलोडर हिंदी",
+    badge: "Reels HD + ऑडियो",
+    h1: "Instagram Reels ऑडियो के साथ डाउनलोड कैसे करें",
+    intro:
+      "Instagram Reels वीडियो को फुल HD 1080p और ओरिजिनल साउंड (AAC ऑडियो) के साथ सीधे फोन गैलरी में सेव करें।",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p HD Reels MP4", "Reels MP3 ऑडियो"],
+    instructions: [
+      "Instagram ऐप में Reel के Share / Link बटन से URL कॉपी करें।",
+      "ऊपर FreeVid बॉक्स में लिंक पेस्ट करके Download दबाएं।",
+      "Save to Device पर क्लिक करें — Reel ऑडियो के साथ सेव हो जाएगी।",
+    ],
+    faqs: [
+      {
+        question: "Instagram Reels बिना किसी ऐप के गैलरी में कैसे सेव करें?",
+        answer:
+          "Reel का लिंक कॉपी करके FreeVid में पेस्ट करें। FreeVid बिना लॉगिन के HD वीडियो और साउंड के साथ सेव करने देता है।",
+      },
+    ],
+    relatedTools: ["instagram-reels-audio-downloader", "facebook-video-tools", "tiktok-without-watermark"],
+    metadata: {
+      title: "Instagram Reels डाउनलोड कैसे करें (HD + ऑडियो) | FreeVid हिंदी",
+      description:
+        "Instagram Reels को ओरिजिनल HD क्वालिटी और पूरे ऑडियो के साथ सीधे फोन गैलरी में फ्री डाउनलोड करें।",
+      canonicalPath: "/hi/instagram-reels-downloader/",
+    },
+  },
+
+  "tiktok-without-watermark": {
+    slug: "tiktok-without-watermark",
+    platform: "tiktok",
+    name: "TikTok बिना वॉटरमार्क डाउनलोडर हिंदी",
+    badge: "No Watermark HD",
+    h1: "TikTok वीडियो बिना वॉटरमार्क डाउनलोड कैसे करें",
+    intro:
+      "TikTok वीडियो को बिना लोगो/वॉटरमार्क के साफ 1080p HD MP4 और MP3 में डाउनलोड करें।",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["HD MP4 (No Watermark)", "MP3 ऑडियो"],
+    instructions: [
+      "TikTok वीडियो का लिंक कॉपी करें।",
+      "ऊपर बॉक्स में पेस्ट करके Download पर क्लिक करें।",
+      "बिना वॉटरमार्क HD MP4 वीडियो सेव करें।",
+    ],
+    faqs: [
+      {
+        question: "क्या TikTok वीडियो बिना वॉटरमार्क डाउनलोड होते हैं?",
+        answer:
+          "हाँ, FreeVid पब्लिक TikTok वीडियो को बिना वॉटरमार्क के HD MP4 में सेव करता है।",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "youtube-shorts-downloader", "facebook-video-tools"],
+    metadata: {
+      title: "TikTok वीडियो बिना वॉटरमार्क डाउनलोड करें (HD) | FreeVid हिंदी",
+      description:
+        "TikTok वीडियो को बिना वॉटरमार्क के HD MP4 और MP3 फॉर्मेट में फ्री डाउनलोड करें।",
+      canonicalPath: "/hi/tiktok-without-watermark/",
+    },
+  },
+
+  "facebook-video-tools": {
+    slug: "facebook-video-tools",
+    platform: "facebook",
+    name: "Facebook Reels & वीडियो डाउनलोडर हिंदी",
+    badge: "FB Reels & HD MP4",
+    h1: "Facebook Reels और वीडियो फोन गैलरी में कैसे डाउनलोड करें",
+    intro:
+      "Facebook Reels (`share/r/` लिंक सहित) और पब्लिक वीडियो को साफ AAC ऑडियो के साथ HD MP4 में डाउनलोड करें।",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p / 720p HD MP4", "AAC ऑडियो"],
+    instructions: [
+      "Facebook वीडियो या Reel के Share बटन से Copy Link दबाएं।",
+      "FreeVid में लिंक पेस्ट करें और Download पर क्लिक करें।",
+      "Save to Device से वीडियो सीधे फोन गैलरी में सेव करें।",
+    ],
+    faqs: [
+      {
+        question: "क्या Facebook share/r/ Reels लिंक डाउनलोड होते हैं?",
+        answer:
+          "हाँ, FreeVid Facebook के सामान्य वीडियो और share/r/ Reels दोनों को ऑडियो सहित HD में डाउनलोड करता है।",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "youtube-downloader", "x-video-tools"],
+    metadata: {
+      title: "Facebook Reels और वीडियो डाउनलोडर (HD गैलरी सेव) | FreeVid हिंदी",
+      description:
+        "Facebook Reels और HD वीडियो को सही ऑडियो के साथ सीधे अपने मोबाइल गैलरी में फ्री डाउनलोड करें।",
+      canonicalPath: "/hi/facebook-video-tools/",
+    },
+  },
+
+  "youtube-thumbnail-downloader": {
+    slug: "youtube-thumbnail-downloader",
+    platform: "youtube",
+    name: "YouTube थंबनेल डाउनलोडर हिंदी",
+    badge: "4K & 1080p HD",
+    h1: "YouTube थंबनेल डाउनलोडर (4K & HD)",
+    intro: "किसी भी YouTube वीडियो का 1280×720 HD थंबनेल तुरंत फ्री डाउनलोड करें।",
+    toolType: "thumbnail",
+    capability: "official_embed_only",
+    inputModes: ["official_embed"],
+    outputFormats: ["1280×720 MaxRes JPG", "640×480 SD JPG", "480×360 HQ JPG"],
+    instructions: [
+      "YouTube वीडियो का लिंक कॉपी करें।",
+      "ऊपर पेस्ट करें और थंबनेल निकालें दबाएं।",
+      "अपनी पसंद की क्वालिटी (4K/HD) पर Download दबाएं।",
+    ],
+    faqs: [],
+    relatedTools: ["youtube-downloader", "youtube-shorts-downloader"],
+    metadata: {
+      title: "YouTube थंबनेल डाउनलोडर (4K & 1080p HD फ्री) | FreeVid हिंदी",
+      description:
+        "किसी भी YouTube वीडियो या Shorts का 1280×720 HD थंबनेल 1 क्लिक में फ्री डाउनलोड करें।",
+      canonicalPath: "/hi/youtube-thumbnail-downloader/",
+    },
+  },
+};
