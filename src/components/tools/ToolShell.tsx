@@ -20,7 +20,9 @@ import {
   ShieldCheck,
   Check,
   Zap,
-  ArrowDownToLine
+  ArrowDownToLine,
+  ClipboardPaste,
+  X
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { ToolPageConfig, ToolType } from "@/types";
@@ -571,7 +573,7 @@ export default function ToolShell({ config }: ToolShellProps) {
         
         {/* Background glow orb */}
         <div className="absolute -top-24 -right-24 w-72 h-72 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-green-600/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-violet-600/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* URL Downloader Bar (Primary Action) */}
         <div className="mb-5 sm:mb-8 p-3 sm:p-5 rounded-2xl bg-zinc-50 border border-zinc-200">
@@ -580,17 +582,53 @@ export default function ToolShell({ config }: ToolShellProps) {
             <span className="text-[10px] text-zinc-600 font-normal normal-case">YouTube, Spotify, Instagram, TikTok, Facebook, Pinterest, X</span>
           </label>
           <div className="flex flex-col sm:flex-row gap-2.5">
-            <input
-              type="url"
-              value={urlInput}
-              onChange={(e) => {
-                setUrlInput(e.target.value);
-                if (errorMessage) setErrorMessage(null);
-              }}
-              onKeyDown={(e) => e.key === "Enter" && handleUrlDownload()}
-              placeholder="https://youtube.com/shorts/... or Spotify, Instagram, TikTok link"
-              className="flex-1 min-w-0 bg-zinc-50 border border-zinc-300 rounded-xl px-3 sm:px-3.5 py-2.5 sm:py-3 text-base sm:text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
+            <div className="flex-1 min-w-0 bg-white border border-zinc-300 rounded-xl px-3 sm:px-3.5 py-2 sm:py-2.5 flex items-center gap-2 focus-within:ring-2 focus-within:ring-indigo-500">
+              <input
+                type="url"
+                value={urlInput}
+                onChange={(e) => {
+                  setUrlInput(e.target.value);
+                  if (errorMessage) setErrorMessage(null);
+                }}
+                onKeyDown={(e) => e.key === "Enter" && handleUrlDownload()}
+                placeholder="https://youtube.com/shorts/... or Spotify, Instagram, TikTok link"
+                className="w-full min-w-0 bg-transparent text-base sm:text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none"
+              />
+              {urlInput ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUrlInput("");
+                    if (errorMessage) setErrorMessage(null);
+                  }}
+                  aria-label="Clear link"
+                  className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 transition-colors shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const text = await navigator.clipboard.readText();
+                      if (text && text.trim()) {
+                        setUrlInput(text.trim());
+                        if (errorMessage) setErrorMessage(null);
+                      } else {
+                        setErrorMessage("Clipboard is empty. Copy a video link first.");
+                      }
+                    } catch {
+                      setErrorMessage("Tap inside the box and paste your video link.");
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition-colors shrink-0"
+                >
+                  <ClipboardPaste className="w-3.5 h-3.5" />
+                  <span>Paste</span>
+                </button>
+              )}
+            </div>
             <button
               type="button"
               onClick={handleUrlDownload}

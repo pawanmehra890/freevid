@@ -137,10 +137,37 @@ export default function SiteHeader() {
                 </a>
               ))}
             </div>
+
+            <div className="flex items-center gap-0.5 border-l border-zinc-200 pl-2 ml-1">
+              <a
+                href="/"
+                className={`px-2 py-1 text-[11px] font-bold rounded-lg transition-colors ${!pathname?.startsWith("/hi")
+                  ? "bg-indigo-600 text-white"
+                  : "text-zinc-600 hover:text-indigo-700 hover:bg-zinc-100"
+                  }`}
+              >
+                EN
+              </a>
+              <a
+                href="/hi/"
+                className={`px-2 py-1 text-[11px] font-bold rounded-lg transition-colors ${pathname?.startsWith("/hi")
+                  ? "bg-indigo-600 text-white"
+                  : "text-zinc-600 hover:text-indigo-700 hover:bg-zinc-100"
+                  }`}
+              >
+                हिंदी
+              </a>
+            </div>
           </nav>
 
           {/* Mobile Menu Toggle */}
           <div className="flex items-center gap-2 lg:hidden">
+            <a
+              href={pathname?.startsWith("/hi") ? "/" : "/hi/"}
+              className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200"
+            >
+              {pathname?.startsWith("/hi") ? "EN" : "हिंदी"}
+            </a>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
