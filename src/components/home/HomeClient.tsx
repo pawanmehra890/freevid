@@ -794,6 +794,23 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                 <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">Pinterest</span>
               </a>
             </div>
+
+            <div className="mt-4 pt-3 border-t border-zinc-100 text-center">
+              <p className="text-[11px] text-zinc-600">
+                <span className="font-bold text-indigo-700">
+                  {isHi ? "⚡ प्रो ट्रिक (URL हैक): " : "⚡ Pro Tip (URL Trick): "}
+                </span>
+                {isHi
+                  ? "किसी भी YouTube या Instagram लिंक में डोमेन की जगह "
+                  : "Replace the domain with "}
+                <code className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold border border-indigo-200">
+                  freevid.in
+                </code>
+                {isHi
+                  ? " लिखें (जैसे freevid.in/watch?v=... या freevid.in/reel/...) — वीडियो तुरंत लोड हो जाएगा!"
+                  : " (e.g. freevid.in/watch?v=... or freevid.in/shorts/...) to load it instantly!"}
+              </p>
+            </div>
           </div>
         </div>
 
