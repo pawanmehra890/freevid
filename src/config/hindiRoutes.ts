@@ -8,6 +8,7 @@ export const HINDI_TOOL_SLUGS = [
   "tiktok-without-watermark",
   "facebook-video-tools",
   "youtube-thumbnail-downloader",
+  "youtube-tag-extractor",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -237,6 +238,32 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       description:
         "किसी भी YouTube वीडियो या Shorts का 1280×720 HD थंबनेल 1 क्लिक में फ्री डाउनलोड करें।",
       canonicalPath: "/hi/youtube-thumbnail-downloader/",
+    },
+  },
+
+  "youtube-tag-extractor": {
+    slug: "youtube-tag-extractor",
+    platform: "youtube",
+    name: "YouTube टैग एक्सट्रैक्टर हिंदी",
+    badge: "SEO Tags & Hashtags",
+    h1: "YouTube टैग, टाइटल और हैशटैग एक्सट्रैक्टर",
+    intro: "किसी भी YouTube वीडियो या Shorts के SEO Tags और #Hashtags 1 क्लिक में निकालें और कॉपी करें।",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed"],
+    outputFormats: ["Video Tags", "Hashtags", "Title & Description"],
+    instructions: [
+      "YouTube वीडियो या Shorts का लिंक कॉपी करें।",
+      "ऊपर पेस्ट करें और Tags निकालें दबाएं।",
+      "1 क्लिक में सभी Tags कॉपी करें।",
+    ],
+    faqs: [],
+    relatedTools: ["youtube-thumbnail-downloader", "youtube-downloader"],
+    metadata: {
+      title: "YouTube टैग एक्सट्रैक्टर - वीडियो Tags और Hashtags निकालें | FreeVid हिंदी",
+      description:
+        "किसी भी YouTube वीडियो या Shorts के SEO Tags, Title, Description और #Hashtags 1 क्लिक में फ्री निकालें और कॉपी करें।",
+      canonicalPath: "/hi/youtube-tag-extractor/",
     },
   },
 };

@@ -5,6 +5,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "@/components/layout/Footer";
 import ToolShell from "@/components/tools/ToolShell";
 import ThumbnailDownloaderClient from "@/components/tools/ThumbnailDownloaderClient";
+import YouTubeTagExtractorClient from "@/components/tools/YouTubeTagExtractorClient";
 import FaqAccordion from "@/components/content/FaqAccordion";
 import RelatedTools from "@/components/content/RelatedTools";
 import { HINDI_TOOL_ROUTES, HINDI_TOOL_SLUGS } from "@/config/hindiRoutes";
@@ -62,6 +63,9 @@ export default function HindiToolPage({ params }: PageProps) {
   const slug = params["tool-slug"];
   if (slug === "youtube-thumbnail-downloader") {
     return <ThumbnailDownloaderClient locale="hi" />;
+  }
+  if (slug === "youtube-tag-extractor") {
+    return <YouTubeTagExtractorClient locale="hi" />;
   }
 
   const config = HINDI_TOOL_ROUTES[slug];

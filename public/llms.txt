@@ -15,6 +15,7 @@
 - [YouTube Video Downloader](https://www.freevid.in/youtube-downloader/)
 - [YouTube Shorts Downloader](https://www.freevid.in/youtube-shorts-downloader/)
 - [YouTube 4K Thumbnail Downloader](https://www.freevid.in/youtube-thumbnail-downloader/)
+- [YouTube Tag & Hashtag Extractor](https://www.freevid.in/youtube-tag-extractor/)
 - [YouTube to MP3 Converter](https://www.freevid.in/youtube-to-mp3/)
 - [Hindi YouTube Downloader](https://www.freevid.in/hi/youtube-downloader/)
 - [Hindi Instagram Reels Downloader](https://www.freevid.in/hi/instagram-reels-downloader/)
