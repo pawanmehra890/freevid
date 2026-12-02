@@ -136,6 +136,15 @@ export default function SiteHeader() {
                   {link.label}
                 </a>
               ))}
+              <a
+                href="/blog/"
+                className={`px-2 py-1 text-xs rounded-lg transition-colors ${pathname?.startsWith("/blog")
+                  ? "bg-indigo-50 text-indigo-700 font-semibold"
+                  : "text-zinc-600 hover:text-indigo-700 hover:bg-zinc-100"
+                  }`}
+              >
+                Blog
+              </a>
             </div>
 
             <div className="flex items-center gap-0.5 border-l border-zinc-200 pl-2 ml-1">

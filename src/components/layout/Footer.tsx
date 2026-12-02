@@ -84,6 +84,8 @@ export default function Footer() {
             <span>•</span>
             <a href="/hi/" className="hover:text-indigo-700 font-semibold transition-colors">हिंदी (Hindi)</a>
             <span>•</span>
+            <a href="/blog/" className="hover:text-indigo-700 font-semibold transition-colors">Blog</a>
+            <span>•</span>
             <span>HD Video &amp; Audio Downloader</span>
           </div>
         </div>

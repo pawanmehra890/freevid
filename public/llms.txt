@@ -11,6 +11,7 @@
 ## Main Pages
 - [Homepage (English)](https://www.freevid.in/)
 - [Homepage (Hindi / हिंदी)](https://www.freevid.in/hi/)
+- [Blog & Guides](https://www.freevid.in/blog/)
 - [YouTube Video Downloader](https://www.freevid.in/youtube-downloader/)
 - [YouTube Shorts Downloader](https://www.freevid.in/youtube-shorts-downloader/)
 - [YouTube 4K Thumbnail Downloader](https://www.freevid.in/youtube-thumbnail-downloader/)
@@ -24,6 +25,7 @@
 - [Twitter Video Downloader](https://www.freevid.in/x-video-tools/)
 - [Spotify MP3 Downloader](https://www.freevid.in/spotify-downloader/)
 - [Pinterest Video Downloader](https://www.freevid.in/pinterest-video-tools/)
+
 ## Policies & Trust
 - [About FreeVid](https://www.freevid.in/about/)
 - [Privacy Policy](https://www.freevid.in/privacy-policy/)
