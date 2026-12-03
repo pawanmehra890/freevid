@@ -12,6 +12,11 @@ import {
   ExternalLink,
   CheckCircle2,
   Sparkles,
+  Sun,
+  Moon,
+  Smartphone,
+  Monitor,
+  Upload,
 } from "lucide-react";
 
 function extractYouTubeId(input: string): string | null {
@@ -81,6 +86,15 @@ export default function ThumbnailDownloaderClient({
   const [videoId, setVideoId] = useState<string>("dQw4w9WgXcQ");
   const [error, setError] = useState<string | null>(null);
   const [downloadingKey, setDownloadingKey] = useState<string | null>(null);
+  const [previewTitle, setPreviewTitle] = useState(
+    isHi
+      ? "मेरा नया वीडियो थंबनेल और टाइटल कैसा दिख रहा है? (Live Test)"
+      : "How My New Video Thumbnail & Title Looks in YouTube Feed"
+  );
+  const [previewChannel, setPreviewChannel] = useState("FreeVid Creator");
+  const [previewDark, setPreviewDark] = useState(false);
+  const [previewMobile, setPreviewMobile] = useState(false);
+  const [customThumbUrl, setCustomThumbUrl] = useState<string | null>(null);
 
   const handleParse = (val: string) => {
     setUrlInput(val);
@@ -334,6 +348,164 @@ export default function ThumbnailDownloaderClient({
             })}
           </div>
         </div>
+
+        {/* Live YouTube Feed Previewer (A/B Title + Thumbnail Tester) */}
+        <section className="rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-zinc-200 bg-zinc-50/70 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base sm:text-xl font-extrabold text-zinc-900">
+                {isHi
+                  ? "लाइव YouTube फीड प्रीव्यूअर (A/B टेस्टर)"
+                  : "Live YouTube Feed Previewer (A/B Tester)"}
+              </h2>
+              <p className="text-xs text-zinc-600">
+                {isHi
+                  ? "चेक करें कि आपका थंबनेल और टाइटल YouTube मोबाइल, डेस्कटॉप और डार्क मोड में कैसा दिखेगा।"
+                  : "Test how your thumbnail and title look in YouTube Mobile, Desktop, and Dark Mode before publishing."}
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setPreviewMobile(false)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border ${
+                  !previewMobile
+                    ? "bg-indigo-600 text-white border-indigo-600"
+                    : "bg-white text-zinc-700 border-zinc-200"
+                }`}
+              >
+                <Monitor className="w-3.5 h-3.5" />
+                <span>Desktop</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewMobile(true)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border ${
+                  previewMobile
+                    ? "bg-indigo-600 text-white border-indigo-600"
+                    : "bg-white text-zinc-700 border-zinc-200"
+                }`}
+              >
+                <Smartphone className="w-3.5 h-3.5" />
+                <span>Mobile</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewDark(!previewDark)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100"
+                aria-label="Toggle dark mode preview"
+              >
+                {previewDark ? <Sun className="w-3.5 h-3.5 text-amber-500" /> : <Moon className="w-3.5 h-3.5 text-indigo-600" />}
+                <span>{previewDark ? "Light" : "Dark"}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+            <div className="space-y-3 bg-white p-4 rounded-2xl border border-zinc-200">
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-700 mb-1">
+                  <label htmlFor="yt-preview-title">
+                    {isHi ? "वीडियो टाइटल" : "Video Title"}
+                  </label>
+                  <span className={previewTitle.length > 60 ? "text-amber-600" : "text-indigo-600"}>
+                    {previewTitle.length}/100 {previewTitle.length > 60 ? (isHi ? "(मोबाइल पर कट सकता है)" : "(may truncate on mobile)") : ""}
+                  </span>
+                </div>
+                <input
+                  id="yt-preview-title"
+                  type="text"
+                  maxLength={100}
+                  value={previewTitle}
+                  onChange={(e) => setPreviewTitle(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-zinc-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="yt-preview-channel" className="block text-xs font-bold text-zinc-700 mb-1">
+                  {isHi ? "चैनल का नाम" : "Channel Name"}
+                </label>
+                <input
+                  id="yt-preview-channel"
+                  type="text"
+                  value={previewChannel}
+                  onChange={(e) => setPreviewChannel(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-zinc-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{isHi ? "कस्टम थंबनेल अपलोड करें" : "Upload Custom Thumbnail"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        const objUrl = URL.createObjectURL(file);
+                        setCustomThumbUrl(objUrl);
+                      }
+                    }}
+                  />
+                </label>
+                {customThumbUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setCustomThumbUrl(null)}
+                    className="px-3 py-2 rounded-xl border border-zinc-200 text-xs font-bold text-zinc-600 hover:bg-zinc-100"
+                  >
+                    {isHi ? "YouTube थंबनेल इस्तेमाल करें" : "Use YouTube Thumbnail"}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="flex justify-center">
+              <div
+                className={`rounded-2xl p-3.5 border transition-colors ${
+                  previewMobile ? "w-full max-w-[320px]" : "w-full max-w-[380px]"
+                } ${
+                  previewDark
+                    ? "bg-[#0f0f0f] border-zinc-800 text-white"
+                    : "bg-white border-zinc-200 text-zinc-900"
+                }`}
+              >
+                <div className="aspect-video rounded-xl overflow-hidden bg-zinc-200 relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={customThumbUrl || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+                    alt="YouTube feed thumbnail preview"
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/85 text-white text-[10px] font-bold">
+                    10:24
+                  </span>
+                </div>
+                <div className="mt-3 flex items-start gap-2.5">
+                  <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                    {(previewChannel.trim()[0] || "F").toUpperCase()}
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <p
+                      className={`font-bold leading-snug line-clamp-2 ${
+                        previewMobile ? "text-xs" : "text-sm"
+                      } ${previewDark ? "text-white" : "text-zinc-900"}`}
+                    >
+                      {previewTitle || "Untitled Video"}
+                    </p>
+                    <p className={`text-[11px] ${previewDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                      {previewChannel || "Channel"} • 124K views • 2 hours ago
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <FaqAccordion faqs={faqs} locale={locale} />
       </main>

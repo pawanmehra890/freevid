@@ -32,11 +32,17 @@ import {
   Facebook,
   Twitter,
   ClipboardPaste,
-  X
+  X,
+  Bookmark,
+  History,
+  Trash2,
+  Copy,
+  Check
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { parseAndValidateUrl, ParsedPlatformUrl, isSocialVideoPlatform } from "@/lib/platform-adapters/safeUrl";
-import { saveDownloadItem, formatBytes } from "@/lib/storage/downloadsStore";
+import { saveDownloadItem, getDownloadsHistory, deleteDownloadItem, formatBytes } from "@/lib/storage/downloadsStore";
+import { DownloadItem } from "@/types";
 import { triggerBrowserFileDownload } from "@/lib/media/sampleGenerator";
 import { fetchMediaDownload } from "@/lib/media/directDownload";
 
@@ -62,6 +68,13 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
     uploader?: string;
     duration?: number;
   } | null>(null);
+  const [recentDownloads, setRecentDownloads] = useState<DownloadItem[]>([]);
+  const [bookmarkletCopied, setBookmarkletCopied] = useState(false);
+
+  const loadRealHistory = () => {
+    const all = getDownloadsHistory();
+    setRecentDownloads(all.filter((item) => Boolean(item.sourceUrl)).slice(0, 6));
+  };
 
   useEffect(() => {
     const paramUrl = new URLSearchParams(window.location.search).get("url");
@@ -70,6 +83,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
       setUrlInput(cleaned);
       setParsedUrlResult(parseAndValidateUrl(cleaned));
     }
+    loadRealHistory();
   }, []);
 
   const showToast = (msg: string) => {
@@ -236,6 +250,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
         platform: parsed.platform !== "unknown" ? parsed.platform : "general",
         thumbnail: ytVideoInfo?.thumbnail || parsed.thumbnailUrl,
       });
+      loadRealHistory();
 
       confetti({
         particleCount: 60,
@@ -813,6 +828,108 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
             </div>
           </div>
         </div>
+
+        {/* Recent Downloads History (Real User History) */}
+        {recentDownloads.length > 0 && (
+          <section className="rounded-2xl border border-indigo-200/80 bg-indigo-50/30 p-4 sm:p-5 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm sm:text-base font-extrabold text-zinc-900 flex items-center gap-2">
+                <History className="w-4 h-4 text-indigo-600" />
+                <span>{isHi ? "हाल के डाउनलोड्स" : "Recent Downloads"}</span>
+              </h2>
+              <button
+                type="button"
+                onClick={() => {
+                  recentDownloads.forEach((item) => deleteDownloadItem(item.id));
+                  setRecentDownloads([]);
+                }}
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-500 hover:text-rose-600"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>{isHi ? "साफ़ करें" : "Clear"}</span>
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {recentDownloads.map((item) => (
+                <div
+                  key={item.id}
+                  className="p-3 rounded-xl bg-white border border-zinc-200 flex items-center justify-between gap-2.5"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-zinc-900 truncate">{item.name}</p>
+                    <p className="text-[10px] text-zinc-500">
+                      {item.format} • {formatBytes(item.processedSize || item.originalSize)}
+                    </p>
+                  </div>
+                  {item.sourceUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUrlInput(item.sourceUrl || "");
+                        handleUrlSubmit(item.sourceUrl || "");
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold shrink-0"
+                    >
+                      {isHi ? "दोबारा लोड" : "Reload"}
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 1-Tap Browser Bookmarklet ("Drag & Save") */}
+        <section className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="text-sm font-extrabold text-zinc-900 flex items-center gap-1.5">
+              <Bookmark className="w-4 h-4 text-indigo-600" />
+              <span>
+                {isHi ? "1-टैप ब्राउज़र बुकमार्कलेट (Drag & Save)" : "1-Tap Browser Bookmarklet (Drag & Save)"}
+              </span>
+            </h2>
+            <p className="text-xs text-zinc-600">
+              {isHi
+                ? "इस बटन को अपने ब्राउज़र के Bookmarks Bar में ड्रैग करें — किसी भी YouTube, Instagram या TikTok पेज पर 1 क्लिक में FreeVid खुलेगा।"
+                : "Drag this button to your browser Bookmarks Bar to download any YouTube, Instagram, or TikTok page in 1 click."}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href={"javascript:void(window.open('https://www.freevid.in/?url='+encodeURIComponent(location.href),'_blank'))"}
+              onClick={(e) => {
+                e.preventDefault();
+                showToast(
+                  isHi
+                    ? "इस बटन को अपने Bookmarks Bar में Drag करें!"
+                    : "Drag this button to your Bookmarks Bar!"
+                );
+              }}
+              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-500 text-white text-xs font-extrabold shadow-sm cursor-grab active:cursor-grabbing"
+            >
+              Save with FreeVid
+            </a>
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(
+                    "javascript:void(window.open('https://www.freevid.in/?url='+encodeURIComponent(location.href),'_blank'))"
+                  );
+                  setBookmarkletCopied(true);
+                  setTimeout(() => setBookmarkletCopied(false), 1800);
+                } catch {
+                  // Ignore
+                }
+              }}
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-100 text-xs font-bold text-zinc-700"
+            >
+              {bookmarkletCopied ? <Check className="w-3.5 h-3.5 text-indigo-600" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{bookmarkletCopied ? "Copied!" : isHi ? "कोड कॉपी" : "Copy"}</span>
+            </button>
+          </div>
+        </section>
 
         {/* Popular Downloaders (SEO Internal Links) */}
         <section className="space-y-3">

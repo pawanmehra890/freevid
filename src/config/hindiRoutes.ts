@@ -9,6 +9,7 @@ export const HINDI_TOOL_SLUGS = [
   "facebook-video-tools",
   "youtube-thumbnail-downloader",
   "youtube-tag-extractor",
+  "youtube-transcript",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -264,6 +265,32 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       description:
         "किसी भी YouTube वीडियो या Shorts के SEO Tags, Title, Description और #Hashtags 1 क्लिक में फ्री निकालें और कॉपी करें।",
       canonicalPath: "/hi/youtube-tag-extractor/",
+    },
+  },
+
+  "youtube-transcript": {
+    slug: "youtube-transcript",
+    platform: "youtube",
+    name: "YouTube ट्रांसक्रिप्ट डाउनलोडर हिंदी",
+    badge: "Video to Text & SRT",
+    h1: "YouTube ट्रांसक्रिप्ट, स्क्रिप्ट और सबटाइटल डाउनलोडर",
+    intro: "किसी भी YouTube वीडियो का पूरा Transcript 1 क्लिक में निकालें और .TXT या .SRT में डाउनलोड करें।",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed"],
+    outputFormats: ["Full Script Text", ".TXT File", ".SRT Subtitles"],
+    instructions: [
+      "YouTube वीडियो का लिंक कॉपी करें।",
+      "ऊपर पेस्ट करें और Transcript निकालें दबाएं।",
+      "1 क्लिक में कॉपी या .TXT / .SRT डाउनलोड करें।",
+    ],
+    faqs: [],
+    relatedTools: ["youtube-tag-extractor", "youtube-thumbnail-downloader"],
+    metadata: {
+      title: "YouTube ट्रांसक्रिप्ट डाउनलोडर - Video to Text & SRT फ्री | FreeVid हिंदी",
+      description:
+        "किसी भी YouTube वीडियो का पूरा Transcript और Subtitles 1 क्लिक में निकालें — कॉपी करें या .TXT और .SRT में डाउनलोड करें।",
+      canonicalPath: "/hi/youtube-transcript/",
     },
   },
 };

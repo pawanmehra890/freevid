@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/hi/`, lastModified, changeFrequency: "daily", priority: 0.9 },
     { url: `${baseUrl}/youtube-thumbnail-downloader/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/youtube-tag-extractor/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/youtube-transcript/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/about/`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/contact/`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/privacy-policy/`, lastModified, changeFrequency: "monthly", priority: 0.5 },
