@@ -83,22 +83,71 @@ export async function GET(req: NextRequest) {
     }
 
     const html = await watchRes.text();
+    const apiKeyMatch = html.match(/"INNERTUBE_API_KEY":"([^"]+)"/);
     const playerMatch = html.match(
       /var\s+ytInitialPlayerResponse\s*=\s*(\{[\s\S]*?\});\s*(?:var\s|<\/script>)/
     );
 
-    if (!playerMatch?.[1]) {
-      return NextResponse.json(
-        { error: "Could not parse YouTube captions metadata." },
-        { status: 502 }
-      );
-    }
-
-    const playerData = JSON.parse(playerMatch[1]);
-    const title: string = playerData?.videoDetails?.title || "YouTube Video";
-    const channel: string = playerData?.videoDetails?.author || "";
-    const tracks: CaptionTrack[] =
+    let playerData = playerMatch?.[1] ? JSON.parse(playerMatch[1]) : null;
+    let title: string = playerData?.videoDetails?.title || "YouTube Video";
+    let channel: string = playerData?.videoDetails?.author || "";
+    let tracks: CaptionTrack[] =
       playerData?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
+
+    // Mobile Innertube player endpoints return PO-token-free captionTrack URLs
+    if (apiKeyMatch?.[1]) {
+      for (const client of [
+        {
+          clientName: "ANDROID",
+          clientVersion: "20.10.38",
+          ua: "com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip",
+        },
+        {
+          clientName: "IOS",
+          clientVersion: "20.10.4",
+          ua: "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)",
+        },
+      ]) {
+        try {
+          const innerRes = await fetch(
+            `https://www.youtube.com/youtubei/v1/player?key=${apiKeyMatch[1]}&prettyPrint=false`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "User-Agent": client.ua,
+              },
+              body: JSON.stringify({
+                context: {
+                  client: {
+                    clientName: client.clientName,
+                    clientVersion: client.clientVersion,
+                    hl: "en",
+                    gl: "US",
+                  },
+                },
+                videoId,
+              }),
+              signal: AbortSignal.timeout(8000),
+            }
+          );
+          if (innerRes.ok) {
+            const innerJson = await innerRes.json();
+            const innerTracks: CaptionTrack[] =
+              innerJson?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
+            if (innerTracks.length > 0) {
+              playerData = innerJson;
+              tracks = innerTracks;
+              title = innerJson?.videoDetails?.title || title;
+              channel = innerJson?.videoDetails?.author || channel;
+              break;
+            }
+          }
+        } catch {
+          // Try next Innertube client
+        }
+      }
+    }
 
     if (!Array.isArray(tracks) || tracks.length === 0) {
       return NextResponse.json(
