@@ -205,6 +205,74 @@ app.post("/download", authMiddleware, async (req, res) => {
   }
 });
 
+app.get("/api/transcript", async (req, res) => {
+  const rawUrl = String(req.query.url || "").trim();
+  const lang = String(req.query.lang || "en").trim().toLowerCase() || "en";
+  if (!rawUrl) return res.status(400).json({ error: "Missing url" });
+
+  try {
+    const { stdout } = await execFileAsync(
+      "yt-dlp",
+      ["--dump-single-json", "--skip-download", "--no-warnings", rawUrl],
+      { timeout: 15000 }
+    );
+    const info = JSON.parse(stdout);
+    const subs = info.subtitles || {};
+    const autoSubs = info.automatic_captions || {};
+    const allLangs = Array.from(new Set([...Object.keys(subs), ...Object.keys(autoSubs)]));
+    const chosenLang =
+      allLangs.find((l) => l.toLowerCase() === lang) ||
+      allLangs.find((l) => l.toLowerCase() === "en") ||
+      allLangs.find((l) => l.toLowerCase().startsWith("en")) ||
+      allLangs[0];
+
+    if (!chosenLang) {
+      return res.status(404).json({ error: "No captions available for this video." });
+    }
+
+    const trackList = subs[chosenLang] || autoSubs[chosenLang] || [];
+    const json3Track = trackList.find((t) => t.ext === "json3") || trackList[0];
+    if (!json3Track?.url) {
+      return res.status(404).json({ error: "Caption track URL unavailable." });
+    }
+
+    const capRes = await fetch(json3Track.url);
+    const capText = await capRes.text();
+    const segments = [];
+    if (capText.trim().startsWith("{")) {
+      const parsed = JSON.parse(capText);
+      for (const ev of parsed.events || []) {
+        if (!Array.isArray(ev.segs)) continue;
+        const text = ev.segs.map((s) => s.utf8 || "").join("").replace(/\s+/g, " ").trim();
+        if (text) {
+          segments.push({
+            startMs: Number(ev.tStartMs || 0),
+            durationMs: Number(ev.dDurationMs || 2500),
+            text,
+          });
+        }
+      }
+    }
+
+    if (segments.length === 0) {
+      return res.status(404).json({ error: "Transcript is empty." });
+    }
+
+    return res.json({
+      videoId: info.id || "",
+      title: info.title || "YouTube Video",
+      channel: info.uploader || info.channel || "",
+      thumbnail: info.thumbnail || "",
+      selectedLanguage: chosenLang,
+      languages: allLangs.slice(0, 25).map((code) => ({ code, name: code.toUpperCase() })),
+      segments,
+      plainText: segments.map((s) => s.text).join(" "),
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err.message || "Transcript extraction failed" });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`FreeVid Media Worker listening on port ${PORT}`);
 });

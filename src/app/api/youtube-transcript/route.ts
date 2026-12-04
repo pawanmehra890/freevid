@@ -66,6 +66,29 @@ export async function GET(req: NextRequest) {
   }
 
   try {
+    const workerBase = (
+      process.env.MEDIA_WORKER_URL ||
+      process.env.NEXT_PUBLIC_MEDIA_WORKER_URL ||
+      "https://freevid-production-316e6636.up.railway.app"
+    ).replace(/\/$/, "");
+
+    try {
+      const workerRes = await fetch(
+        `${workerBase}/api/transcript?url=${encodeURIComponent(
+          `https://www.youtube.com/watch?v=${videoId}`
+        )}&lang=${encodeURIComponent(requestedLang || "en")}`,
+        { signal: AbortSignal.timeout(12000) }
+      );
+      if (workerRes.ok) {
+        const workerData = await workerRes.json();
+        if (Array.isArray(workerData?.segments) && workerData.segments.length > 0) {
+          return NextResponse.json(workerData);
+        }
+      }
+    } catch {
+      // Fall back to direct YouTube Innertube extraction
+    }
+
     const watchRes = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
       headers: {
         "User-Agent":

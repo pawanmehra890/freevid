@@ -84,7 +84,7 @@ export default function YouTubeTranscriptClient({
     try {
       const qs = new URLSearchParams({ url: target });
       if (lang) qs.set("lang", lang);
-      const res = await fetch(`/api/youtube-transcript?${qs.toString()}`);
+      const res = await fetch(`/api/youtube-transcript/?${qs.toString()}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data?.error || (isHi ? "ट्रांसक्रिप्ट नहीं मिल सका।" : "Could not load transcript."));
