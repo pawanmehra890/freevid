@@ -211,11 +211,12 @@ app.get("/api/transcript", async (req, res) => {
   if (!rawUrl) return res.status(400).json({ error: "Missing url" });
 
   try {
-    const { stdout } = await execFileAsync(
-      "yt-dlp",
-      ["--dump-single-json", "--skip-download", "--no-warnings", rawUrl],
-      { timeout: 15000 }
-    );
+    const args = ["--dump-single-json", "--skip-download", "--no-warnings"];
+    const cookiesPath = getCookiesFilePath();
+    if (cookiesPath) args.push("--cookies", cookiesPath);
+    args.push(rawUrl);
+
+    const { stdout } = await execFileAsync("yt-dlp", args, { timeout: 15000 });
     const info = JSON.parse(stdout);
     const subs = info.subtitles || {};
     const autoSubs = info.automatic_captions || {};
