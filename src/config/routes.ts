@@ -100,23 +100,27 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     platform: "youtube",
     name: "YouTube Shorts Downloader",
     badge: "Shorts 1080p HD",
-    h1: "YouTube Shorts Downloader – Save Shorts in HD MP4",
-    intro: "Download YouTube Shorts videos in 1080p Full HD MP4 without watermark and with full audio on iPhone, Android, and desktop.",
+    h1: "Download YouTube Shorts Online Free – 1080p HD Video Downloader",
+    intro: "Fast, free YouTube Shorts video downloader online. Save any Shorts video in 1080p Full HD MP4 with full audio and no watermark on iPhone, Android, and desktop.",
     toolType: "platform-info",
     capability: "official_embed_only",
     inputModes: ["official_embed", "local_file"],
-    outputFormats: ["1080p HD Shorts MP4", "720p MP4", "MP3 Audio"],
+    outputFormats: ["1080p HD Shorts MP4", "720p MP4", "320kbps MP3 Audio"],
     instructions: [
-      "Open YouTube Shorts, tap Share → Copy Link.",
-      "Paste the Shorts URL above and tap Download to save the HD MP4 video."
+      "Open YouTube Shorts, tap Share, and select Copy Link.",
+      "Paste the Shorts URL above and choose 1080p HD MP4 or Audio Only.",
+      "Tap Download and Save to Device to store the Shorts video straight to your phone gallery."
     ],
     faqs: [
-      { question: "How to download YouTube Shorts on iPhone or Android?", answer: "Copy the YouTube Shorts link, paste it into FreeVid, tap Download, and hit Save to Device to store it in your Photos or Gallery." }
+      { question: "How do I download YouTube Shorts online free?", answer: "Copy the YouTube Shorts link, paste it into FreeVid above, and click Download. Your 1080p HD MP4 Shorts video saves directly to your device with zero signup." },
+      { question: "How to download YouTube Shorts on iPhone or Android?", answer: "Copy the YouTube Shorts link, paste it into FreeVid, tap Download, and hit Save to Device to store it in your Photos or Gallery." },
+      { question: "Are Shorts video downloads saved without watermark?", answer: "Yes, FreeVid saves clean 1080p and 720p MP4 YouTube Shorts videos with original AAC audio and no added watermark." },
+      { question: "Can I download YouTube Shorts audio as MP3?", answer: "Yes, paste any Shorts URL and select Audio Only to extract 320kbps MP3 audio." }
     ],
     relatedTools: ["youtube-downloader", "instagram-reels-downloader", "tiktok-without-watermark"],
     metadata: {
-      title: "YouTube Shorts Downloader - Save Shorts 1080p HD Free | FreeVid",
-      description: "Download YouTube Shorts videos in 1080p HD MP4 with audio and no watermark. Free online Shorts downloader for iOS, Android, and PC.",
+      title: "Download YouTube Shorts Online Free (1080p HD Video) | FreeVid",
+      description: "Free YouTube Shorts video downloader online. Save Shorts in 1080p Full HD MP4 with audio and no watermark—instant Shorts download on iPhone, Android, and PC.",
       canonicalPath: "/youtube-shorts-downloader/"
     }
   },
