@@ -343,6 +343,76 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-to-download-spotify-songs-to-mp3-320kbps",
+    title: "How to Download Spotify Songs & Audio to 320kbps MP3 Online (2026 Guide)",
+    description:
+      "Learn how to save public Spotify track audio and high-resolution album cover art in crisp 320kbps MP3 directly in your mobile or desktop browser.",
+    publishedAt: "2026-12-07",
+    readTime: "3 min read",
+    category: "Spotify Guide",
+    lang: "en",
+    toolHref: "/spotify-downloader/",
+    toolLabel: "Open Spotify MP3 Downloader",
+    keywords: [
+      "spotify song downloader 320kbps",
+      "spotify to mp3 online free",
+      "download spotify audio iphone android",
+      "FreeVid",
+    ],
+    sections: [
+      {
+        heading: "Save Clean 320kbps MP3 Audio Without Installing Software",
+        body: "Many browser-based converters compress music down to 128kbps or force you through multiple popup tabs. FreeVid lets you paste any public Spotify track link and save crisp audio along with album cover metadata directly on iOS, Android, and desktop.",
+      },
+      {
+        heading: "How to Download Spotify Tracks in 3 Steps",
+        body: "1) Open Spotify, tap the Share button on any track, and choose Copy Link. 2) Open FreeVid's Spotify Downloader and tap the 1-tap Paste button. 3) Click Download and save the MP3 file straight to your device.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need Spotify Premium to use FreeVid's Spotify Downloader?",
+        answer:
+          "No! FreeVid works in your browser without any Spotify account or software installation.",
+      },
+    ],
+  },
+  {
+    slug: "youtube-transcript-and-subtitles-download-guide",
+    title: "How to Get YouTube Video Transcripts & SRT Subtitles in 1 Click",
+    description:
+      "Extract full timestamped YouTube transcripts, search inside video scripts, and download clean .TXT or .SRT subtitle files for study and content creation.",
+    publishedAt: "2026-12-07",
+    readTime: "3 min read",
+    category: "Creator & Study",
+    lang: "en",
+    toolHref: "/youtube-transcript/",
+    toolLabel: "Open YouTube Transcript Downloader",
+    keywords: [
+      "youtube transcript generator",
+      "download youtube subtitles srt",
+      "youtube video to text free",
+      "FreeVid",
+    ],
+    sections: [
+      {
+        heading: "Why Creators & Students Use Transcripts Instead of Rewatching",
+        body: "Whether you are summarizing a 45-minute lecture, repurposing a podcast into blog notes, or translating video captions, having the full timestamped transcript saves hours. FreeVid extracts available YouTube caption tracks with toggleable timestamps and instant keyword search.",
+      },
+      {
+        heading: "Export as Plain Text, Copy, or Download .SRT",
+        body: "Paste any YouTube video or Shorts URL into FreeVid's YouTube Transcript Downloader, switch caption languages if multiple tracks exist, and click Copy Text, .TXT, or .SRT to export immediately.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I download YouTube subtitles in .SRT format?",
+        answer:
+          "Yes, click the .SRT button on FreeVid's Transcript Downloader to save standard time-coded subtitle files ready for Premiere Pro, CapCut, or DaVinci Resolve.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
