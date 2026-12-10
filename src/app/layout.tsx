@@ -62,12 +62,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="google-adsense-account" content="ca-pub-4772456800814466" />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4772456800814466"
-          crossOrigin="anonymous"
-        />
+        {/* Monetag site verification */}
+        <meta name="monetag" content="c05a5a5410056796b89bea3e03b2a4ac" />
         {gtmId && (
           <Script id="gtm-script" strategy="afterInteractive">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
