@@ -10,6 +10,10 @@ export const HINDI_TOOL_SLUGS = [
   "youtube-thumbnail-downloader",
   "youtube-tag-extractor",
   "youtube-transcript",
+  "instagram-reels-audio-downloader",
+  "instagram-downloader",
+  "pinterest-video-tools",
+  "spotify-downloader",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -291,6 +295,136 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       description:
         "किसी भी YouTube वीडियो का पूरा Transcript और Subtitles 1 क्लिक में निकालें — कॉपी करें या .TXT और .SRT में डाउनलोड करें।",
       canonicalPath: "/hi/youtube-transcript/",
+    },
+  },
+
+  "instagram-reels-audio-downloader": {
+    slug: "instagram-reels-audio-downloader",
+    platform: "instagram",
+    name: "Instagram Reels ऑडियो MP3 डाउनलोडर हिंदी",
+    badge: "Reels Audio MP3",
+    h1: "Reel का गाना MP3 में कैसे निकालें (Reels Audio Download Hindi)",
+    intro:
+      "किसी भी Instagram Reel का ट्रेंडिंग गाना या बैकग्राउंड ऑडियो 1 क्लिक में MP3 फॉर्मेट में फ्री डाउनलोड करें।",
+    toolType: "audio",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["MP3 ऑडियो", "M4A ऑडियो"],
+    instructions: [
+      "Instagram Reel के Share बटन से Copy Link दबाएं।",
+      "ऊपर बॉक्स में लिंक पेस्ट करें और Audio Only (MP3) चुनें।",
+      "Download दबाएं और Reel का गाना सीधे फोन में सेव करें।",
+    ],
+    faqs: [
+      {
+        question: "Reel का गाना रिंगटोन या एडिटिंग के लिए MP3 में कैसे निकालें?",
+        answer:
+          "Reel का लिंक FreeVid में पेस्ट करके Audio Only चुनें — कुछ सेकंड में साफ MP3 फाइल मिल जाएगी।",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "spotify-downloader", "youtube-to-mp3"],
+    metadata: {
+      title: "Reel का गाना कैसे निकालें (Instagram Reels Audio MP3 Download) | FreeVid हिंदी",
+      description:
+        "Instagram Reels का ट्रेंडिंग गाना और साउंड MP3 फॉर्मेट में बिना किसी ऐप के फ्री डाउनलोड करें।",
+      canonicalPath: "/hi/instagram-reels-audio-downloader/",
+    },
+  },
+
+  "instagram-downloader": {
+    slug: "instagram-downloader",
+    platform: "instagram",
+    name: "Instagram वीडियो और Reels डाउनलोडर हिंदी",
+    badge: "IG Video & Reels",
+    h1: "Insta Reel Kaise Download Kare – Instagram Video Downloader हिंदी",
+    intro:
+      "Instagram Reels, IGTV और वीडियो पोस्ट को ओरिजिनल 1080p HD क्वालिटी और साउंड के साथ सीधे गैलरी में सेव करें।",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p HD MP4", "Reels MP3 ऑडियो"],
+    instructions: [
+      "Instagram पर वीडियो या Reel का लिंक कॉपी करें।",
+      "ऊपर पेस्ट बटन दबाकर लिंक डालें और Download क्लिक करें।",
+      "Save to Device से सीधे iPhone Photos या Android Gallery में सेव करें।",
+    ],
+    faqs: [
+      {
+        question: "Insta Reel बिना लॉगिन के कैसे डाउनलोड करें?",
+        answer:
+          "FreeVid पर कोई Instagram लॉगिन या पासवर्ड नहीं लगता। बस पब्लिक Reel का लिंक पेस्ट करें और सेव करें।",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-reels-audio-downloader", "facebook-video-tools"],
+    metadata: {
+      title: "Insta Reel Kaise Download Kare (Instagram Video Downloader HD) | FreeVid हिंदी",
+      description:
+        "Instagram Reels और वीडियो को फुल साउंड और HD क्वालिटी में सीधे मोबाइल गैलरी में फ्री डाउनलोड करें।",
+      canonicalPath: "/hi/instagram-downloader/",
+    },
+  },
+
+  "pinterest-video-tools": {
+    slug: "pinterest-video-tools",
+    platform: "pinterest",
+    name: "Pinterest वीडियो डाउनलोडर हिंदी",
+    badge: "Pinterest HD MP4",
+    h1: "Pinterest वीडियो और Idea Pins HD में डाउनलोड कैसे करें",
+    intro:
+      "Pinterest के पब्लिक वीडियो पिन, DIY ट्यूटोरियल और Idea Pins को साफ HD MP4 में सीधे फोन में सेव करें।",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p / 720p HD MP4", "MP3 ऑडियो"],
+    instructions: [
+      "Pinterest ऐप से पिन का लिंक (pin.it या pinterest.com) कॉपी करें।",
+      "FreeVid बॉक्स में पेस्ट करके Download दबाएं।",
+      "Save to Device पर क्लिक करें।",
+    ],
+    faqs: [
+      {
+        question: "क्या Pinterest के छोटे pin.it लिंक भी चलते हैं?",
+        answer: "हाँ, pinterest.com और pin.it दोनों लिंक सपोर्टेड हैं।",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "facebook-video-tools", "x-video-tools"],
+    metadata: {
+      title: "Pinterest Video Download HD (Pinterest वीडियो डाउनलोडर हिंदी) | FreeVid",
+      description:
+        "Pinterest वीडियो और Idea Pins को फुल HD MP4 में बिना ऐप के सीधे मोबाइल गैलरी में फ्री डाउनलोड करें।",
+      canonicalPath: "/hi/pinterest-video-tools/",
+    },
+  },
+
+  "spotify-downloader": {
+    slug: "spotify-downloader",
+    platform: "spotify",
+    name: "Spotify गाना MP3 डाउनलोडर हिंदी",
+    badge: "320kbps MP3",
+    h1: "Spotify गाने 320kbps MP3 में डाउनलोड कैसे करें",
+    intro:
+      "Spotify ट्रैक लिंक से कवर आर्ट और 320kbps MP3 ऑडियो सीधे अपने फोन या कंप्यूटर में फ्री डाउनलोड करें।",
+    toolType: "audio",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["320kbps MP3", "Cover Art"],
+    instructions: [
+      "Spotify पर गाने का Share → Copy Link दबाएं।",
+      "FreeVid में लिंक पेस्ट करें और Download पर क्लिक करें।",
+      "MP3 ऑडियो सीधे अपने डिवाइस में सेव करें।",
+    ],
+    faqs: [
+      {
+        question: "क्या Spotify गाने डाउनलोड करने के लिए Premium चाहिए?",
+        answer: "नहीं, यह ब्राउज़र में बिना किसी अकाउंट या Premium के काम करता है।",
+      },
+    ],
+    relatedTools: ["youtube-to-mp3", "instagram-reels-audio-downloader", "youtube-downloader"],
+    metadata: {
+      title: "Spotify गाना MP3 डाउनलोडर (320kbps फ्री) | FreeVid हिंदी",
+      description:
+        "Spotify के पब्लिक गाने 320kbps MP3 ऑडियो में सीधे अपने मोबाइल और कंप्यूटर पर फ्री डाउनलोड करें।",
+      canonicalPath: "/hi/spotify-downloader/",
     },
   },
 };

@@ -9,6 +9,9 @@ export default function CookieConsent() {
 
   useEffect(() => {
     try {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
       const saved = localStorage.getItem(CONSENT_KEY);
       if (!saved) setVisible(true);
     } catch {

@@ -7,6 +7,10 @@ export const metadata: Metadata = {
     languages: {
       en: "/",
       hi: "/hi/",
+      ta: "/ta/",
+      te: "/te/",
+      bn: "/bn/",
+      mr: "/mr/",
       "x-default": "/",
     },
   },

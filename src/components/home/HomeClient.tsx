@@ -46,8 +46,45 @@ import { DownloadItem } from "@/types";
 import { triggerBrowserFileDownload } from "@/lib/media/sampleGenerator";
 import { fetchMediaDownload } from "@/lib/media/directDownload";
 
-export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
+type SupportedLocale = "en" | "hi" | "ta" | "te" | "bn" | "mr";
+
+const REGIONAL_HERO: Record<
+  Exclude<SupportedLocale, "en" | "hi">,
+  { badge: string; titleLead: string; titleAccent: string; subtitle: string; downloadBtn: string }
+> = {
+  ta: {
+    badge: "வேகமான மற்றும் இலவச HD டவுன்லோடர்",
+    titleLead: "YouTube, Reels & வீடியோக்கள்",
+    titleAccent: "இலவசமாக பதிவிறக்கவும்",
+    subtitle: "Instagram Reels, YouTube Shorts, Facebook, Pinterest மற்றும் Spotify பாடல்களை 1080p HD MP4 & MP3 ஆக சேமிக்கவும்.",
+    downloadBtn: "பதிவிறக்கு",
+  },
+  te: {
+    badge: "వేగవంతమైన మరియు ఉచిత HD డౌన్‌లోడర్",
+    titleLead: "YouTube, Reels & వీడియోలు",
+    titleAccent: "ఉచితంగా డౌన్‌లోడ్ చేయండి",
+    subtitle: "Instagram Reels, YouTube Shorts, Facebook, Pinterest మరియు Spotify ఆడియోను 1080p HD MP4 & MP3లో సేవ్ చేయండి.",
+    downloadBtn: "డౌన్‌లోడ్",
+  },
+  bn: {
+    badge: "দ্রুত ও ফ্রি HD ভিডিও ডাউনলোডার",
+    titleLead: "YouTube, Reels ও ভিডিও",
+    titleAccent: "ফ্রিতে ডাউনলোড করুন",
+    subtitle: "Instagram Reels, YouTube Shorts, Facebook, Pinterest ও Spotify অডিও 1080p HD MP4 ও MP3 ফরম্যাটে সেভ করুন।",
+    downloadBtn: "ডাউনলোড",
+  },
+  mr: {
+    badge: "जलद आणि मोफत HD डाउनलोडर",
+    titleLead: "YouTube, Reels आणि व्हिडिओ",
+    titleAccent: "मोफत डाउनलोड करा",
+    subtitle: "Instagram Reels, YouTube Shorts, Facebook, Pinterest आणि Spotify ऑडिओ 1080p HD MP4 व MP3 मध्ये सेव्ह करा.",
+    downloadBtn: "डाउनलोड करा",
+  },
+};
+
+export default function HomePage({ locale = "en" }: { locale?: SupportedLocale }) {
   const isHi = locale === "hi";
+  const regional = locale !== "en" && locale !== "hi" ? REGIONAL_HERO[locale] : null;
   const [urlInput, setUrlInput] = useState("");
   const [parsedUrlResult, setParsedUrlResult] = useState<ParsedPlatformUrl | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -462,11 +499,18 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
         <div className="text-center pt-6 sm:pt-10 space-y-2.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-indigo-50 to-violet-50 text-indigo-700 border border-indigo-200">
             <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-            <span>{isHi ? "तेज़ और फ्री HD डाउनलोडर" : "Fast & Free HD Downloader"}</span>
+            <span>{regional ? regional.badge : isHi ? "तेज़ और फ्री HD डाउनलोडर" : "Fast & Free HD Downloader"}</span>
           </span>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-900 leading-tight">
-            {isHi ? (
+            {regional ? (
+              <>
+                {regional.titleLead}{" "}
+                <span className="bg-gradient-to-r from-indigo-600 via-violet-500 to-purple-500 bg-clip-text text-transparent">
+                  {regional.titleAccent}
+                </span>
+              </>
+            ) : isHi ? (
               <>
                 YouTube, Reels और Videos{" "}
                 <span className="bg-gradient-to-r from-indigo-600 via-violet-500 to-purple-500 bg-clip-text text-transparent">
@@ -484,10 +528,25 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
           </h1>
 
           <p className="max-w-xl mx-auto text-xs sm:text-sm text-zinc-600 leading-relaxed">
-            {isHi
-              ? "YouTube Shorts, Instagram Reels, Facebook Reels, TikTok, Twitter और Spotify से 1080p HD MP4 वीडियो और 320kbps MP3 ऑडियो बिना किसी ऐप के फ्री डाउनलोड करें।"
-              : "Download HD videos, Shorts, Reels, and MP3 audio from YouTube, Spotify, Instagram, TikTok, Facebook, Pinterest, and Twitter."}
+            {regional
+              ? regional.subtitle
+              : isHi
+                ? "YouTube Shorts, Instagram Reels, Facebook Reels, TikTok, Twitter, Threads, Dailymotion और Spotify से 1080p HD MP4 और 320kbps MP3 फ्री डाउनलोड करें।"
+                : "Download HD videos, Shorts, Reels, and MP3 audio from YouTube, Instagram, TikTok, Facebook, Pinterest, Threads, Dailymotion, Spotify, and X."}
           </p>
+
+          {/* Prominent Above-the-Fold Viral URL Trick Callout */}
+          <div className="pt-1">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50/80 border border-indigo-200 text-[11px] text-zinc-700">
+              <Zap className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+              <span>
+                <strong className="text-indigo-700">{isHi ? "URL हैक:" : "URL Shortcut:"}</strong>{" "}
+                {isHi ? "किसी भी लिंक के आगे " : "Add "}
+                <code className="font-bold text-indigo-700">freevid.in/</code>
+                {isHi ? " लिखें और तुरंत डाउनलोड करें!" : " before any video link to download instantly!"}
+              </span>
+            </span>
+          </div>
         </div>
 
         {/* ======================================================== */}
@@ -742,7 +801,7 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
               <div className="h-px bg-indigo-900/50 w-8 sm:w-16" />
             </div>
 
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-4 max-w-xl mx-auto">
+            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5 sm:gap-3 max-w-2xl mx-auto">
               <a
                 href="/spotify-downloader/"
                 className="flex flex-col items-center gap-1.5 group focus:outline-none"
@@ -807,6 +866,26 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
                   </svg>
                 </div>
                 <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">Pinterest</span>
+              </a>
+
+              <a
+                href="/threads-video-downloader/"
+                className="flex flex-col items-center gap-1.5 group focus:outline-none"
+              >
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-zinc-950 text-white flex items-center justify-center shadow-md border border-zinc-800 group-hover:scale-110 transition-transform">
+                  <span className="font-extrabold text-sm">@</span>
+                </div>
+                <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">Threads</span>
+              </a>
+
+              <a
+                href="/dailymotion-video-tools/"
+                className="flex flex-col items-center gap-1.5 group focus:outline-none"
+              >
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#0066DC] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                  <span className="font-extrabold text-sm">dm</span>
+                </div>
+                <span className="text-[10px] sm:text-xs font-semibold text-zinc-700">Dailymotion</span>
               </a>
             </div>
 
@@ -1137,8 +1216,8 @@ export default function HomePage({ locale = "en" }: { locale?: "en" | "hi" }) {
         </section>
 
         {/* How It Works & FAQs */}
-        <HowItWorks locale={locale} />
-        <FaqAccordion faqs={homepageFaqs} locale={locale} />
+        <HowItWorks locale={isHi ? "hi" : "en"} />
+        <FaqAccordion faqs={homepageFaqs} locale={isHi ? "hi" : "en"} />
 
       </main>
 

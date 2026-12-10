@@ -79,14 +79,20 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
           <p>© {new Date().getFullYear()} FreeVid. All rights reserved.</p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <a href="/" className="hover:text-indigo-700 font-semibold transition-colors">English</a>
             <span>•</span>
-            <a href="/hi/" className="hover:text-indigo-700 font-semibold transition-colors">हिंदी (Hindi)</a>
+            <a href="/hi/" className="hover:text-indigo-700 font-semibold transition-colors">हिंदी</a>
+            <span>•</span>
+            <a href="/ta/" className="hover:text-indigo-700 font-semibold transition-colors">தமிழ்</a>
+            <span>•</span>
+            <a href="/te/" className="hover:text-indigo-700 font-semibold transition-colors">తెలుగు</a>
+            <span>•</span>
+            <a href="/bn/" className="hover:text-indigo-700 font-semibold transition-colors">বাংলা</a>
+            <span>•</span>
+            <a href="/mr/" className="hover:text-indigo-700 font-semibold transition-colors">मराठी</a>
             <span>•</span>
             <a href="/blog/" className="hover:text-indigo-700 font-semibold transition-colors">Blog</a>
-            <span>•</span>
-            <span>HD Video &amp; Audio Downloader</span>
           </div>
         </div>
       </div>

@@ -50,6 +50,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified, changeFrequency: "daily", priority: 1.0 },
     { url: `${baseUrl}/hi/`, lastModified, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/ta/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/te/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/bn/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/mr/`, lastModified, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/youtube-thumbnail-downloader/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/youtube-tag-extractor/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/youtube-transcript/`, lastModified, changeFrequency: "weekly", priority: 0.9 },

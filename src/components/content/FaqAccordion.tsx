@@ -48,11 +48,9 @@ export default function FaqAccordion({ faqs, locale = "en" }: FaqAccordionProps)
                 />
               </button>
 
-              {isOpen && (
-                <div className="px-5 pb-5 text-sm text-zinc-700 leading-relaxed border-t border-zinc-200 pt-3 animate-in fade-in duration-150">
-                  {faq.answer}
-                </div>
-              )}
+              <div className="px-5 pb-5 text-sm text-zinc-700 leading-relaxed border-t border-zinc-200 pt-3">
+                {faq.answer}
+              </div>
             </div>
           );
         })}

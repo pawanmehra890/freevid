@@ -22,5 +22,14 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/png",
       },
     ],
+    share_target: {
+      action: "/share/",
+      method: "get",
+      params: {
+        title: "title",
+        text: "text",
+        url: "url",
+      } as unknown as NonNullable<MetadataRoute.Manifest["share_target"]>["params"],
+    },
   };
 }
