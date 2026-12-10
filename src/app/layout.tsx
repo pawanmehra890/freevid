@@ -64,6 +64,10 @@ export default function RootLayout({
       <head>
         {/* Monetag site verification */}
         <meta name="monetag" content="c05a5a5410056796b89bea3e03b2a4ac" />
+        {/* Monetag In-Page Push (zone 12467018) — loads after the page so it never slows the downloader */}
+        <Script id="monetag-inpage-push" strategy="afterInteractive">
+          {`(function(s){s.dataset.zone='12467018',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
+        </Script>
         {gtmId && (
           <Script id="gtm-script" strategy="afterInteractive">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

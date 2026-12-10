@@ -169,6 +169,19 @@ export default function HindiToolPage({ params }: PageProps) {
 
         <ToolShell config={config} />
 
+        {config.guide && config.guide.length > 0 && (
+          <section className="rounded-2xl sm:rounded-3xl border border-zinc-200 bg-white p-5 sm:p-8 shadow-sm space-y-3">
+            <h2 className="text-lg sm:text-2xl font-extrabold text-zinc-900">
+              {config.name} – पूरी जानकारी
+            </h2>
+            {config.guide.map((para) => (
+              <p key={para} className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
+                {para}
+              </p>
+            ))}
+          </section>
+        )}
+
         <RelatedTools currentSlug={config.slug} relatedSlugs={config.relatedTools} />
 
         <FaqAccordion faqs={config.faqs} locale="hi" />
