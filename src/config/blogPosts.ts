@@ -413,6 +413,76 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-to-download-twitter-x-videos-and-gifs-hd",
+    title: "How to Download Twitter (X) Videos & GIFs in HD MP4 (iPhone, Android & PC)",
+    description:
+      "Save public X (Twitter) videos and animated GIFs in crisp 1080p HD MP4 directly to your phone gallery or computer—no app or login needed.",
+    publishedAt: "2026-12-10",
+    readTime: "3 min read",
+    category: "Twitter / X Guide",
+    lang: "en",
+    toolHref: "/x-video-tools/",
+    toolLabel: "Open Twitter / X Video Downloader",
+    keywords: [
+      "twitter video downloader",
+      "download x video online hd",
+      "save twitter gif as mp4",
+      "FreeVid",
+    ],
+    sections: [
+      {
+        heading: "Why X / Twitter Does Not Have a Built-In Save Button",
+        body: "X (formerly Twitter) lets you bookmark posts inside the app, but there is no native button to save videos or GIFs to your camera roll. FreeVid extracts the highest-bitrate MP4 stream directly from any public post link.",
+      },
+      {
+        heading: "3 Steps to Save X Videos & GIFs on Any Device",
+        body: "1) Tap Share → Copy Link on any public X / Twitter post. 2) Open FreeVid's Twitter Video Downloader and tap Paste. 3) Click Download and tap Save to Device to store the HD MP4 straight into Photos, Gallery, or Downloads.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I download Twitter GIFs as MP4 videos?",
+        answer:
+          "Yes! X stores animated GIFs as looping MP4 streams, and FreeVid lets you save them cleanly in one tap.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-download-pinterest-videos-and-idea-pins-hd",
+    title: "How to Download Pinterest Videos & Idea Pins in Full HD MP4 Free",
+    description:
+      "Save DIY tutorials, recipes, fashion reels, and Pinterest Idea Pins as clean HD MP4 videos straight to your phone or desktop in one click.",
+    publishedAt: "2026-12-10",
+    readTime: "3 min read",
+    category: "Pinterest Guide",
+    lang: "en",
+    toolHref: "/pinterest-video-tools/",
+    toolLabel: "Open Pinterest Video Downloader",
+    keywords: [
+      "pinterest video downloader",
+      "download pinterest idea pins",
+      "save pinterest video to gallery",
+      "FreeVid",
+    ],
+    sections: [
+      {
+        heading: "Save Pinterest Video Pins for Offline Inspiration",
+        body: "Whether you are saving cooking recipes, workout routines, or design reels from Pinterest, FreeVid grabs the original HD MP4 without forcing you to install third-party apps or browser extensions.",
+      },
+      {
+        heading: "How to Download Pinterest Videos on Mobile & Desktop",
+        body: "Copy the Pin link (or pin.it short URL), paste it into FreeVid's Pinterest Video Downloader, and tap Download. Once the inline preview loads, tap Save to Device to keep it in your gallery.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does FreeVid support pin.it short links?",
+        answer:
+          "Yes, both full pinterest.com/pin/ URLs and shortened pin.it links work smoothly.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
