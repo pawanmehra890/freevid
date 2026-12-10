@@ -7,20 +7,16 @@ export const NAVIGATION_MENUS: NavigationMenu[] = [
     items: [
       { label: "YouTube Downloader", href: "/youtube-downloader/", badge: "HD" },
       { label: "YouTube Shorts Downloader", href: "/youtube-shorts-downloader/", badge: "Shorts" },
-      { label: "YouTube Video Downloader", href: "/youtube-video-downloader/" },
-      { label: "YouTube to MP4", href: "/youtube-to-mp4/" },
       { label: "YouTube to MP3", href: "/youtube-to-mp3/", badge: "Audio" },
-      { label: "YouTube Audio Downloader", href: "/youtube-audio-downloader/" },
     ],
   },
   {
     title: "Instagram",
     platformId: "instagram",
     items: [
-      { label: "Instagram Downloader", href: "/instagram-downloader/" },
+      { label: "Instagram Video Downloader", href: "/instagram-downloader/" },
       { label: "Instagram Reels Downloader", href: "/instagram-reels-downloader/", badge: "Popular" },
-      { label: "Instagram Video Downloader", href: "/instagram-video-downloader/" },
-      { label: "Instagram Story Downloader", href: "/instagram-story-downloader/" },
+      { label: "Reels Audio to MP3", href: "/instagram-reels-audio-downloader/", badge: "Audio" },
     ],
   },
   {
@@ -29,7 +25,6 @@ export const NAVIGATION_MENUS: NavigationMenu[] = [
     items: [
       { label: "TikTok Downloader", href: "/tiktok-downloader/", badge: "Trending" },
       { label: "TikTok to MP3", href: "/tiktok-to-mp3/", badge: "Audio" },
-      { label: "TikTok Story Downloader", href: "/tiktok-story-downloader/" },
     ],
   },
   {
@@ -37,7 +32,6 @@ export const NAVIGATION_MENUS: NavigationMenu[] = [
     platformId: "pinterest",
     items: [
       { label: "Pinterest Video Downloader", href: "/pinterest-video-tools/", badge: "HD" },
-      { label: "Pinterest GIF Downloader", href: "/pinterest-gif-tools/" },
     ],
   },
 ];

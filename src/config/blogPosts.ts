@@ -317,7 +317,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "3 min read",
     category: "TikTok Guide",
     lang: "en",
-    toolHref: "/tiktok-without-watermark/",
+    toolHref: "/tiktok-downloader/",
     toolLabel: "Open TikTok No-Watermark Downloader",
     keywords: [
       "tiktok video downloader without watermark",
@@ -766,8 +766,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "2 min read",
     category: "Instagram Guide",
     lang: "en",
-    toolHref: "/instagram-carousel-downloader/",
-    toolLabel: "Open Instagram Carousel Downloader",
+    toolHref: "/instagram-downloader/",
+    toolLabel: "Open Instagram Video Downloader",
     keywords: [
       "instagram carousel downloader",
       "save instagram carousel video",

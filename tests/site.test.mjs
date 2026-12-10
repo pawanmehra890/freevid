@@ -56,11 +56,27 @@ test("required public SEO, ads, and branding files exist and are non-empty", () 
 test("routes.ts canonicalPaths have trailing slashes and exclude removed editing slugs", () => {
   const routesSrc = fs.readFileSync(path.join(ROOT, "src/config/routes.ts"), "utf8");
   const canonicals = [...routesSrc.matchAll(/canonicalPath:\s*"([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(canonicals.length >= 40, `Expected >= 40 tool routes, found ${canonicals.length}`);
+  assert.ok(canonicals.length >= 12, `Expected >= 12 tool routes, found ${canonicals.length}`);
   for (const c of canonicals) {
     assert.ok(c.startsWith("/") && c.endsWith("/"), `Invalid canonicalPath without trailing slash: ${c}`);
   }
   for (const removed of ["video-trimmer", "video-compressor", "video-converter"]) {
     assert.ok(!routesSrc.includes(`"${removed}":`), `Removed slug still in routes.ts: ${removed}`);
+  }
+});
+
+test("merged tool slugs 301-redirect to a page that exists, and routes.ts TOOL_REDIRECTS matches next.config.mjs", async () => {
+  const routesSrc = fs.readFileSync(path.join(ROOT, "src/config/routes.ts"), "utf8");
+  const liveSlugs = new Set([...routesSrc.matchAll(/canonicalPath:\s*"\/([^"/]+)\/"/g)].map((m) => m[1]));
+  const mapSrc = routesSrc.slice(routesSrc.indexOf("TOOL_REDIRECTS"));
+  const pairs = [...mapSrc.matchAll(/"([a-z0-9-]+)":\s*"([a-z0-9-]+)"/g)].map((m) => [m[1], m[2]]);
+  assert.ok(pairs.length > 0, "TOOL_REDIRECTS is empty");
+
+  const redirects = await nextConfig.redirects();
+  for (const [from, to] of pairs) {
+    assert.ok(!liveSlugs.has(from), `Redirected slug still has a page: ${from}`);
+    assert.ok(liveSlugs.has(to), `Redirect target has no page: ${from} -> ${to}`);
+    const match = redirects.find((r) => r.source === `/${from}/` && r.destination === `/${to}/` && r.permanent === true);
+    assert.ok(match, `next.config.mjs is missing the redirect /${from}/ -> /${to}/`);
   }
 });

@@ -1044,7 +1044,7 @@ export default function HomePage({ locale = "en" }: { locale?: SupportedLocale }
                 { label: "Instagram Reels", href: "/instagram-reels-downloader/" },
                 { label: "Reels Audio MP3", href: "/instagram-reels-audio-downloader/" },
                 { label: "TikTok Downloader", href: "/tiktok-downloader/" },
-                { label: "TikTok No Watermark", href: "/tiktok-without-watermark/" },
+                { label: "TikTok No Watermark", href: "/tiktok-downloader/" },
                 { label: "Spotify MP3 320kbps", href: "/spotify-downloader/" },
                 { label: "Facebook Video HD", href: "/facebook-video-tools/" },
                 { label: "Pinterest Video", href: "/pinterest-video-tools/" },
@@ -1181,10 +1181,10 @@ export default function HomePage({ locale = "en" }: { locale?: SupportedLocale }
             {(isHi
               ? [
                   { label: "Instagram Reels डाउनलोड", href: "/instagram-reels-downloader/" },
-                  { label: "YouTube वीडियो 1080p HD", href: "/youtube-1080p-downloader/" },
+                  { label: "YouTube वीडियो 1080p HD", href: "/youtube-downloader/" },
                   { label: "YouTube Shorts डाउनलोड", href: "/youtube-shorts-downloader/" },
                   { label: "YouTube से MP3 320kbps", href: "/youtube-to-mp3/" },
-                  { label: "TikTok बिना वॉटरमार्क", href: "/tiktok-without-watermark/" },
+                  { label: "TikTok बिना वॉटरमार्क", href: "/tiktok-downloader/" },
                   { label: "Facebook Reels गैलरी सेव", href: "/facebook-video-tools/" },
                   { label: "Spotify गाने MP3 डाउनलोड", href: "/spotify-downloader/" },
                   { label: "Reels ऑडियो MP3", href: "/instagram-reels-audio-downloader/" },
@@ -1193,10 +1193,10 @@ export default function HomePage({ locale = "en" }: { locale?: SupportedLocale }
                 ]
               : [
                   { label: "Instagram Reels Downloader", href: "/instagram-reels-downloader/" },
-                  { label: "YouTube 1080p Downloader", href: "/youtube-1080p-downloader/" },
+                  { label: "YouTube 1080p Downloader", href: "/youtube-downloader/" },
                   { label: "YouTube Shorts HD", href: "/youtube-shorts-downloader/" },
                   { label: "YouTube to MP3 320kbps", href: "/youtube-to-mp3/" },
-                  { label: "TikTok No Watermark", href: "/tiktok-without-watermark/" },
+                  { label: "TikTok No Watermark", href: "/tiktok-downloader/" },
                   { label: "Facebook Reels to Gallery", href: "/facebook-video-tools/" },
                   { label: "Spotify MP3 Downloader", href: "/spotify-downloader/" },
                   { label: "Reels Audio MP3", href: "/instagram-reels-audio-downloader/" },

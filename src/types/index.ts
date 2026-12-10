@@ -47,6 +47,8 @@ export interface ToolPageConfig {
   inputModes: InputMode[];
   outputFormats: string[];
   instructions: string[];
+  /** Page-specific explanation paragraphs shown in the guide section. */
+  guide?: string[];
   faqs: FAQItem[];
   relatedTools: string[];
   metadata: {

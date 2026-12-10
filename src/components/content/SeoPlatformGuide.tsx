@@ -69,7 +69,7 @@ const PLATFORM_DETAILS: Record<
   },
   spotify: {
     label: "Spotify",
-    contentTypes: ["MP3 Audio Tracks", "Podcasts & Clips", "Cover Artwork", "Mobile & Desktop Audio"],
+    contentTypes: ["Single Track Links", "MP3 Audio", "Cover Artwork"],
     copyTip: "Open the track on Spotify, tap the three dots (⋯) → Share → Copy Song Link.",
     searchKeywords: [
       "download spotify songs",
@@ -125,17 +125,25 @@ const PLATFORM_DETAILS: Record<
 
 export default function SeoPlatformGuide({ config }: SeoPlatformGuideProps) {
   const info = PLATFORM_DETAILS[config.platform] || PLATFORM_DETAILS.general;
+  const isAudioPage = config.toolType === "audio";
 
   return (
     <section className="rounded-2xl sm:rounded-3xl border border-zinc-200 bg-white p-5 sm:p-8 shadow-sm space-y-8">
-      {/* 1. Editorial Overview */}
+      {/* 1. Editorial Overview — page-specific text from routes.ts */}
       <div className="space-y-3">
         <h2 className="text-lg sm:text-2xl font-extrabold text-zinc-900">
-          {config.name} — Fast, Free &amp; No Watermark
+          About the {config.name}
         </h2>
-        <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-          FreeVid&apos;s {config.name} lets you save public {info.label} videos, Reels, Shorts, and audio tracks directly from your browser without installing any app, browser extension, or creating an account. Every download is processed cleanly in MP4 (H.264 + AAC audio) or MP3/M4A format so it plays smoothly with sound on iPhone, Android, Mac, and Windows.
-        </p>
+        {(config.guide && config.guide.length > 0
+          ? config.guide
+          : [
+              `FreeVid's ${config.name} saves public ${info.label} media straight from your browser, with no app, extension or account. Files are saved as MP4 (H.264 + AAC audio) or MP3/M4A so they play with sound on iPhone, Android, Mac and Windows.`,
+            ]
+        ).map((para) => (
+          <p key={para} className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+            {para}
+          </p>
+        ))}
         <div className="flex flex-wrap gap-2 pt-1">
           {info.contentTypes.map((type) => (
             <span
@@ -198,31 +206,39 @@ export default function SeoPlatformGuide({ config }: SeoPlatformGuideProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-200 text-zinc-700">
+              {!isAudioPage && (
               <tr>
-                <td className="py-3 px-4 font-semibold text-zinc-900">1080p Full HD</td>
-                <td className="py-3 px-4">MP4 (H.264 + AAC)</td>
-                <td className="py-3 px-4">Crisp desktop &amp; mobile playback with audio</td>
-              </tr>
+                  <td className="py-3 px-4 font-semibold text-zinc-900">1080p Full HD</td>
+                  <td className="py-3 px-4">MP4 (H.264 + AAC)</td>
+                  <td className="py-3 px-4">Crisp desktop &amp; mobile playback with audio</td>
+                </tr>
+              )}
+              {!isAudioPage && (
               <tr>
-                <td className="py-3 px-4 font-semibold text-zinc-900">720p HD</td>
-                <td className="py-3 px-4">MP4 (H.264 + AAC)</td>
-                <td className="py-3 px-4">Fast downloads &amp; WhatsApp/social sharing</td>
-              </tr>
+                  <td className="py-3 px-4 font-semibold text-zinc-900">720p HD</td>
+                  <td className="py-3 px-4">MP4 (H.264 + AAC)</td>
+                  <td className="py-3 px-4">Fast downloads &amp; WhatsApp/social sharing</td>
+                </tr>
+              )}
+              {!isAudioPage && (
               <tr>
-                <td className="py-3 px-4 font-semibold text-zinc-900">480p SD</td>
-                <td className="py-3 px-4">MP4 (H.264 + AAC)</td>
-                <td className="py-3 px-4">Low data usage &amp; quick previews</td>
-              </tr>
+                  <td className="py-3 px-4 font-semibold text-zinc-900">480p SD</td>
+                  <td className="py-3 px-4">MP4 (H.264 + AAC)</td>
+                  <td className="py-3 px-4">Low data usage &amp; quick previews</td>
+                </tr>
+              )}
               <tr>
                 <td className="py-3 px-4 font-semibold text-zinc-900">Audio Only</td>
                 <td className="py-3 px-4">MP3 / M4A (up to 320kbps)</td>
                 <td className="py-3 px-4">Music, podcasts, Reels audio &amp; ringtones</td>
               </tr>
+              {!isAudioPage && (
               <tr>
-                <td className="py-3 px-4 font-semibold text-zinc-900">HD Cover Thumbnail</td>
-                <td className="py-3 px-4">JPG / PNG</td>
-                <td className="py-3 px-4">Full-resolution video cover artwork</td>
-              </tr>
+                  <td className="py-3 px-4 font-semibold text-zinc-900">HD Cover Thumbnail</td>
+                  <td className="py-3 px-4">JPG / PNG</td>
+                  <td className="py-3 px-4">Full-resolution video cover artwork</td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -241,22 +257,6 @@ export default function SeoPlatformGuide({ config }: SeoPlatformGuideProps) {
             <p className="text-[11px] text-zinc-600 leading-relaxed">{item.desc}</p>
           </div>
         ))}
-      </div>
-
-      <div className="space-y-2 border-t border-zinc-200 pt-4">
-        <p className="text-[11px] font-bold text-zinc-700 uppercase tracking-wider">
-          Related {info.label} Searches
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          {info.searchKeywords.map((kw) => (
-            <span
-              key={kw}
-              className="px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-medium"
-            >
-              {kw}
-            </span>
-          ))}
-        </div>
       </div>
 
       <p className="text-[11px] text-zinc-500 border-t border-zinc-200 pt-4 leading-relaxed">
