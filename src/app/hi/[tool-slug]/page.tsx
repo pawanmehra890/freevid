@@ -10,6 +10,13 @@ import YouTubeTranscriptClient from "@/components/tools/YouTubeTranscriptClient"
 import FaqAccordion from "@/components/content/FaqAccordion";
 import RelatedTools from "@/components/content/RelatedTools";
 import { HINDI_TOOL_ROUTES, HINDI_TOOL_SLUGS } from "@/config/hindiRoutes";
+import { TOOL_ROUTES } from "@/config/routes";
+
+const STANDALONE_EN_SLUGS = new Set([
+  "youtube-thumbnail-downloader",
+  "youtube-tag-extractor",
+  "youtube-transcript",
+]);
 
 interface PageProps {
   params: {
@@ -43,11 +50,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ],
     alternates: {
       canonical: `/hi/${slug}/`,
-      languages: {
-        en: `/${slug}/`,
-        hi: `/hi/${slug}/`,
-        "x-default": `/${slug}/`,
-      },
+      ...(TOOL_ROUTES[slug] || STANDALONE_EN_SLUGS.has(slug)
+        ? {
+            languages: {
+              en: `/${slug}/`,
+              hi: `/hi/${slug}/`,
+              "x-default": `/${slug}/`,
+            },
+          }
+        : {}),
     },
     openGraph: {
       title: config.metadata.title,

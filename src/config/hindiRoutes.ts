@@ -14,6 +14,15 @@ export const HINDI_TOOL_SLUGS = [
   "instagram-downloader",
   "pinterest-video-tools",
   "spotify-downloader",
+  "instagram-reel-kaise-download-kare",
+  "dusre-ki-reel-kaise-download-kare",
+  "reel-ka-gaana-kaise-nikale",
+  "instagram-reel-audio-mp3-download",
+  "reel-gallery-me-save-kare",
+  "reel-download-without-watermark",
+  "reel-download-karne-wala-app",
+  "instagram-story-download-kaise-kare",
+  "reel-download-nahi-ho-raha",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -425,6 +434,311 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       description:
         "Spotify के पब्लिक गाने 320kbps MP3 ऑडियो में सीधे अपने मोबाइल और कंप्यूटर पर फ्री डाउनलोड करें।",
       canonicalPath: "/hi/spotify-downloader/",
+    },
+  },
+
+  "instagram-reel-kaise-download-kare": {
+    slug: "instagram-reel-kaise-download-kare",
+    platform: "instagram",
+    name: "Instagram Reel Kaise Download Kare",
+    badge: "1 Click HD Reels",
+    h1: "Instagram Reel Kaise Download Kare? 1 Click Mein HD Video Save Karein",
+    intro:
+      "Bina kisi app ya login ke Instagram Reel ko 1080p HD quality aur full audio ke saath 1 click mein phone gallery mein save karein.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p HD MP4", "Reels MP3 Audio"],
+    instructions: [
+      "Instagram app mein Reel kholein aur Share → Copy Link dabayein.",
+      "Upar FreeVid box mein Paste dabayein aur Download par click karein.",
+      "Save to Device dabate hi Reel seedha aapki phone gallery mein save ho jayegi.",
+    ],
+    faqs: [
+      {
+        question: "Instagram Reel kaise download kare bina app ke?",
+        answer:
+          "Bas Reel ka link copy karke FreeVid par paste karein aur Download dabayein — bina kisi app ya Instagram login ke HD video save ho jata hai.",
+      },
+      {
+        question: "Kya downloaded Instagram Reel mein audio aayega?",
+        answer:
+          "Haan, FreeVid video ko full AAC audio ke saath save karta hai taaki iPhone aur Android dono par sound play ho.",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-reels-audio-downloader", "facebook-video-tools"],
+    metadata: {
+      title: "Instagram Reel Kaise Download Kare? 1 Click Mein HD Video Save Karein | FreeVid",
+      description:
+        "Instagram Reel kaise download kare? Bina app aur bina login ke 1 click mein 1080p HD Reels full audio ke saath phone gallery mein save karein.",
+      canonicalPath: "/hi/instagram-reel-kaise-download-kare/",
+    },
+  },
+
+  "dusre-ki-reel-kaise-download-kare": {
+    slug: "dusre-ki-reel-kaise-download-kare",
+    platform: "instagram",
+    name: "Dusre Ki Reel Kaise Download Kare",
+    badge: "Bina App Easy Tarika",
+    h1: "Dusre Ki Reel Kaise Download Kare – Bina App Ka Aasan Tarika",
+    intro:
+      "Kisi bhi public Instagram creator ki Reel ko bina unhe pata chale aur bina kisi app ke HD MP4 mein download karein.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p HD MP4", "Audio MP3"],
+    instructions: [
+      "Jis creator ki Reel save karni hai uske Share button se Copy Link karein.",
+      "Link ko upar FreeVid box mein paste karke Download par click karein.",
+      "Video preview aane par Save to Device dabakar gallery mein save karein.",
+    ],
+    faqs: [
+      {
+        question: "Kya dusre ki Reel download karne par unhe notification jata hai?",
+        answer:
+          "Nahi, public Instagram Reel download karne par creator ko koi notification nahi jata aur aapko login bhi nahi karna padta.",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-downloader", "tiktok-without-watermark"],
+    metadata: {
+      title: "Dusre Ki Reel Kaise Download Kare – Bina App Ka Aasan Tarika | FreeVid",
+      description:
+        "Dusre ki Instagram Reel bina kisi app aur bina login ke HD quality aur audio ke saath phone gallery mein kaise download karein.",
+      canonicalPath: "/hi/dusre-ki-reel-kaise-download-kare/",
+    },
+  },
+
+  "reel-ka-gaana-kaise-nikale": {
+    slug: "reel-ka-gaana-kaise-nikale",
+    platform: "instagram",
+    name: "Reel Ka Gaana Kaise Nikale",
+    badge: "Reels Audio MP3",
+    h1: "Reel Ka Gaana Kaise Nikale? Reels Audio MP3 Mein Download Karein",
+    intro:
+      "Kisi bhi trending Instagram Reel ka background song ya dialogue 1 click mein saaf MP3 format mein download karein.",
+    toolType: "audio",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["MP3 Audio", "M4A Audio"],
+    instructions: [
+      "Instagram Reel ka link copy karein.",
+      "FreeVid par link paste karein aur Audio Only (MP3) select karein.",
+      "Download dabayein — Reel ka gaana ringtone ya editing ke liye save ho jayega.",
+    ],
+    faqs: [
+      {
+        question: "Reel ka gaana ringtone ke liye MP3 mein kaise nikale?",
+        answer:
+          "Reel URL paste karke Audio Only option chunein; FreeVid turant clean audio file download karne deta hai.",
+      },
+    ],
+    relatedTools: ["instagram-reels-audio-downloader", "spotify-downloader", "youtube-to-mp3"],
+    metadata: {
+      title: "Reel Ka Gaana Kaise Nikale? Reels Audio MP3 Mein Download Karein | FreeVid",
+      description:
+        "Instagram Reel ka gaana MP3 mein kaise nikale? Bina app ke trending Reels audio aur song 1 click mein free download karein.",
+      canonicalPath: "/hi/reel-ka-gaana-kaise-nikale/",
+    },
+  },
+
+  "instagram-reel-audio-mp3-download": {
+    slug: "instagram-reel-audio-mp3-download",
+    platform: "instagram",
+    name: "Instagram Reel Audio MP3 Download",
+    badge: "320kbps Reels MP3",
+    h1: "Instagram Reel Audio MP3 Download – 320kbps Free Online",
+    intro:
+      "Instagram Reels ke trending songs, dialogues aur audio tracks ko high-quality 320kbps MP3 mein free online download karein.",
+    toolType: "audio",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["320kbps MP3", "M4A Audio"],
+    instructions: [
+      "Reel ke Share → Copy Link se URL copy karein.",
+      "Upar paste karke Audio Only (MP3) par click karein.",
+      "Audio file ko phone ya PC mein save karein.",
+    ],
+    faqs: [
+      {
+        question: "Kya iPhone aur Android dono par Reels MP3 download hota hai?",
+        answer: "Haan, Safari aur Chrome dono browsers mein smoothly save hota hai.",
+      },
+    ],
+    relatedTools: ["instagram-reels-audio-downloader", "youtube-to-mp3", "spotify-downloader"],
+    metadata: {
+      title: "Instagram Reel Audio MP3 Download – 320kbps Free Online | FreeVid",
+      description:
+        "Instagram Reel audio MP3 download karein 320kbps quality mein bilkul free—no app install, works on iPhone, Android, and PC.",
+      canonicalPath: "/hi/instagram-reel-audio-mp3-download/",
+    },
+  },
+
+  "reel-gallery-me-save-kare": {
+    slug: "reel-gallery-me-save-kare",
+    platform: "instagram",
+    name: "Reel Ko Gallery Mein Kaise Save Kare",
+    badge: "Android & iPhone",
+    h1: "Reel Ko Gallery Mein Kaise Save Kare (Android & iPhone)",
+    intro:
+      "Instagram Reel ko seedha Android Gallery ya iPhone Photos app mein full HD aur sound ke saath save karne ka sabse fast tarika.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p HD MP4", "AAC Audio"],
+    instructions: [
+      "Instagram Reel ka link copy karein.",
+      "FreeVid par Paste dabayein aur Download karein.",
+      "Video preview ke niche Save to Device button dabakar Gallery/Photos mein save karein.",
+    ],
+    faqs: [
+      {
+        question: "iPhone par Reel Photos app mein save kyon nahi hoti kuch sites se?",
+        answer:
+          "Kuch sites broken blob tab kholti hain. FreeVid inline preview aur native Save to Device button deta hai jo seedha Photos/Files mein save karta hai.",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "facebook-video-tools", "youtube-shorts-downloader"],
+    metadata: {
+      title: "Reel Ko Gallery Mein Kaise Save Kare (Android & iPhone) | FreeVid",
+      description:
+        "Instagram Reel ko Android Gallery aur iPhone Photos mein full audio ke saath kaise save karein—100% free online tool.",
+      canonicalPath: "/hi/reel-gallery-me-save-kare/",
+    },
+  },
+
+  "reel-download-without-watermark": {
+    slug: "reel-download-without-watermark",
+    platform: "instagram",
+    name: "Reel Download Without Watermark",
+    badge: "No Watermark HD",
+    h1: "Reel Download Without Watermark – Bina Logo Ke HD Mein Save Karein",
+    intro:
+      "Instagram Reels ko bina kisi username logo ya watermark ke clean 1080p HD MP4 format mein free download karein.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["Clean HD MP4", "Audio MP3"],
+    instructions: [
+      "Instagram Reel ka URL copy karein.",
+      "Upar FreeVid box mein paste karke Download click karein.",
+      "Clean, watermark-free HD MP4 video apne device mein save karein.",
+    ],
+    faqs: [
+      {
+        question: "Kya FreeVid video par apna koi watermark lagata hai?",
+        answer: "Nahi, FreeVid bilkul clean original quality video deta hai bina kisi watermark ke.",
+      },
+    ],
+    relatedTools: ["tiktok-without-watermark", "instagram-reels-downloader", "youtube-shorts-downloader"],
+    metadata: {
+      title: "Reel Download Without Watermark – Bina Logo Ke HD Mein Save Karein | FreeVid",
+      description:
+        "Instagram Reel download without watermark in 1080p HD MP4 with sound—bina kisi logo ke free online save karein.",
+      canonicalPath: "/hi/reel-download-without-watermark/",
+    },
+  },
+
+  "reel-download-karne-wala-app": {
+    slug: "reel-download-karne-wala-app",
+    platform: "instagram",
+    name: "Insta Reel Download Karne Wala App",
+    badge: "No App Needed",
+    h1: "Insta Reel Download Karne Wala App? Bina App Ke Online Download Karein",
+    intro:
+      "Fake apps install karke phone storage aur privacy kharab mat karein—FreeVid ke saath bina kisi app ke seedha browser se Reels HD mein download karein.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p HD MP4", "PWA App Shortcut"],
+    instructions: [
+      "Chrome ya Safari mein FreeVid kholein (Add to Home Screen se app jaisa use kar sakte hain).",
+      "Reel link paste karein aur Download dabayein.",
+      "Save to Device se video gallery mein save karein.",
+    ],
+    faqs: [
+      {
+        question: "Kya FreeVid ko phone mein app ki tarah install kar sakte hain?",
+        answer:
+          "Haan! Chrome mein Add to Home Screen / Install App dabane par FreeVid PWA ki tarah install ho jata hai aur Instagram Share menu mein bhi dikhta hai.",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-downloader", "facebook-video-tools"],
+    metadata: {
+      title: "Insta Reel Download Karne Wala App? Bina App Ke Online Download Karein | FreeVid",
+      description:
+        "Insta reel download karne wala app dhundh rahe hain? Bina kisi app ko install kiye 100% safe online HD Reels download karein.",
+      canonicalPath: "/hi/reel-download-karne-wala-app/",
+    },
+  },
+
+  "instagram-story-download-kaise-kare": {
+    slug: "instagram-story-download-kaise-kare",
+    platform: "instagram",
+    name: "Instagram Story Download Kaise Kare",
+    badge: "Bina Login Free",
+    h1: "Instagram Story Kaise Download Kare – Bina Login Ke, Free",
+    intro:
+      "Public Instagram Stories aur Reels highlights ko bina login ya third-party app ke apne mobile browser mein fast save karein.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["HD MP4", "Audio MP3"],
+    instructions: [
+      "Public Instagram Story ya Reel ka Share → Copy Link dabayein.",
+      "FreeVid par link paste karein aur Download par click karein.",
+      "Preview aane par Save to Device dabayein.",
+    ],
+    faqs: [
+      {
+        question: "Kya private account ki Instagram Story download ho sakti hai?",
+        answer:
+          "Nahi, FreeVid sirf publicly accessible content support karta hai aur kabhi aapka Instagram login nahi maangta.",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-downloader", "facebook-video-tools"],
+    metadata: {
+      title: "Instagram Story Kaise Download Kare – Bina Login Ke, Free | FreeVid",
+      description:
+        "Instagram story download kaise kare? Bina Instagram login aur bina app ke public stories aur reels free download karein.",
+      canonicalPath: "/hi/instagram-story-download-kaise-kare/",
+    },
+  },
+
+  "reel-download-nahi-ho-raha": {
+    slug: "reel-download-nahi-ho-raha",
+    platform: "instagram",
+    name: "Instagram Reel Download Nahi Ho Raha",
+    badge: "5 Easy Fixes",
+    h1: "Instagram Reel Download Nahi Ho Raha? 5 Aasan Solution",
+    intro:
+      "Agar aapki Instagram Reel download nahi ho rahi ya bina sound ke save ho rahi hai, toh yeh 5 aasan steps follow karke turant fix karein.",
+    toolType: "platform-info",
+    capability: "official_embed_only",
+    inputModes: ["official_embed", "local_file"],
+    outputFormats: ["1080p HD MP4", "AAC Audio Fix"],
+    instructions: [
+      "Check karein ki Instagram account Public ho (Private Reels bina login download nahi hoti).",
+      "Link mein se '?igsh=...' ke baad ka extra text hata kar clean Reel URL paste karein ya freevid.in/ prefix trick try karein.",
+      "Download complete hone ke baad iPhone/Android par Save to Device button dabana na bhoolein.",
+    ],
+    faqs: [
+      {
+        question: "Instagram Reel download nahi ho raha toh kya karein?",
+        answer:
+          "1) Account public hona chahiye, 2) Instagram app se fresh Copy Link karein, 3) Ad-blocker/VPN off karke retry karein, 4) FreeVid par Save to Device button use karein.",
+      },
+      {
+        question: "Downloaded Reel mein aawaz kyon nahi aa rahi thi purani sites par?",
+        answer:
+          "Purani sites audio stream merge nahi karti. FreeVid HD video aur AAC audio merge karke deta hai.",
+      },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-reels-audio-downloader", "facebook-video-tools"],
+    metadata: {
+      title: "Instagram Reel Download Nahi Ho Raha? 5 Aasan Solution | FreeVid",
+      description:
+        "Instagram reel download nahi ho raha ya sound missing hai? Janiye 5 aasan solutions aur FreeVid se 1 click mein HD Reel save karein.",
+      canonicalPath: "/hi/reel-download-nahi-ho-raha/",
     },
   },
 };
