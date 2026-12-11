@@ -23,6 +23,8 @@ export const HINDI_TOOL_SLUGS = [
   "reel-download-karne-wala-app",
   "instagram-story-download-kaise-kare",
   "reel-download-nahi-ho-raha",
+  "facebook-video-kaise-download-kare",
+  "pinterest-video-kaise-download-kare",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -739,6 +741,80 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       description:
         "Instagram reel download nahi ho raha ya sound missing hai? Janiye 5 aasan solutions aur FreeVid se 1 click mein HD Reel save karein.",
       canonicalPath: "/hi/reel-download-nahi-ho-raha/",
+    },
+  },
+
+  "facebook-video-kaise-download-kare": {
+    slug: "facebook-video-kaise-download-kare",
+    platform: "facebook",
+    name: "Facebook Video Kaise Download Kare",
+    badge: "HD MP4 + MP3",
+    h1: "Facebook Video Kaise Download Kare? HD Mein Free Online",
+    intro: "Facebook ka koi bhi public video, Reel ya Watch video bina app ke HD MP4 mein save karein. Bas link copy karein, upar paste karein aur Download dabayein.",
+    toolType: "platform-info",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["HD MP4", "SD MP4", "MP3 Audio"],
+    instructions: [
+      "Facebook app mein video ke neeche Share dabayein aur Copy link chunein.",
+      "Link ko upar wale box mein paste karein aur Download dabayein.",
+      "HD ya SD quality chunein (sirf gaana chahiye toh Audio Only) aur Save to Device dabayein.",
+    ],
+    guide: [
+      "Facebook khud videos download karne ka button nahi deta. 'Save video' option sirf Facebook ke andar video ko bookmark karta hai, phone mein file nahi aati. FreeVid public video ka link padh ke wahi video MP4 file ki tarah aapke phone ya computer mein save kar deta hai, sound ke saath. Isliye internet na hone par bhi aap video dekh sakte hain ya WhatsApp pe bhej sakte hain.",
+      "Facebook alag-alag tarah ke link deta hai: facebook.com/watch, facebook.com/reel, fb.watch/... aur app se copy karne par aane wale naye facebook.com/share/v/... ya /share/r/... links. FreeVid ye sab link leta hai. Agar koi link kaam na kare, toh use browser mein kholiye, upar address bar se poora link copy kijiye aur wahi paste kijiye.",
+      "Android mein download hua video Downloads folder mein jaata hai aur aam taur par Gallery mein bhi dikh jaata hai. iPhone par Safari file ko Files app → Downloads mein rakhta hai; wahan video kholiye, Share dabaiye aur Save Video chuniye, tab woh Photos mein aa jayega. Computer par file seedha Downloads folder mein aati hai.",
+      "Kya download nahi hoga: private profile ke video, sirf friends ke liye share kiye gaye posts, private groups ke video, Messenger ke video aur jo live stream abhi chal rahi hai. Facebook ye cheezein login ke bina kisi ko nahi dikhata, isliye koi bhi online tool unhe nahi utha sakta. Agar video kisi aur ka hai, toh use apne use ke liye rakhiye aur bina permission dobara upload mat kijiye.",
+    ],
+    faqs: [
+      { question: "Facebook video HD mein kaise download karein?", answer: "Link paste karne ke baad HD option chuniye. Agar uploader ne video HD mein daala hai toh 720p ya 1080p milega, warna sirf SD milega." },
+      { question: "Facebook Reel bhi isi tarah download hoti hai?", answer: "Haan. Reel pe Share → Copy link karke wahi link yahan paste kijiye. Reel bhi sound ke saath MP4 mein save hoti hai." },
+      { question: "Download hua video gallery mein kyun nahi dikh raha?", answer: "iPhone par video pehle Files → Downloads mein jaata hai; wahan se Share → Save Video kijiye. Android par Downloads folder dekhiye ya Gallery app ko ek baar band karke kholiye." },
+      { question: "Private group ka video kaise download karein?", answer: "Ye possible nahi hai. Private group, friends-only posts aur Messenger ke video login ke bina nahi khulte, isliye FreeVid unhe download nahi kar sakta." },
+      { question: "Kya Facebook video se sirf gaana MP3 mein nikal sakte hain?", answer: "Haan. Link paste karke Audio Only chuniye, video ki awaaz MP3 file mein save ho jayegi." },
+    ],
+    relatedTools: ["facebook-video-tools", "instagram-reels-downloader", "video-tools"],
+    metadata: {
+      title: "Facebook Video Kaise Download Kare? HD Mein Free | FreeVid",
+      description: "Facebook video, Reel aur Watch video bina app ke HD MP4 ya MP3 mein free download karein. fb.watch aur share links bhi chalte hain.",
+      canonicalPath: "/hi/facebook-video-kaise-download-kare/",
+    },
+  },
+
+  "pinterest-video-kaise-download-kare": {
+    slug: "pinterest-video-kaise-download-kare",
+    platform: "pinterest",
+    name: "Pinterest Video Kaise Download Kare",
+    badge: "HD Video Pins",
+    h1: "Pinterest Video Kaise Download Kare? HD Mein 1 Click",
+    intro: "Pinterest ke video Pin aur Idea Pin video bina app ke HD MP4 mein save karein. Pin ka link copy karein, upar paste karein aur Download dabayein.",
+    toolType: "platform-info",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["HD MP4", "MP3 Audio"],
+    instructions: [
+      "Pinterest app mein video Pin kholiye, Share (ya ⋯) dabaiye aur Copy link chuniye.",
+      "Link (pinterest.com/pin/... ya pin.it/...) upar wale box mein paste karke Download dabaiye.",
+      "Video ka preview dekhiye aur Save to Device dabaiye.",
+    ],
+    guide: [
+      "Pinterest par photo save karne ka option toh hota hai, lekin video Pin ko phone mein download karne ka koi button nahi milta. FreeVid public Pin ka link padhta hai aur Pinterest jo sabse achhi quality rakhta hai, wahi video MP4 file mein save kar deta hai. Zyada tar Pinterest videos 720p mein hote hain, isliye kabhi-kabhi 1080p option nahi dikhega; ye Pinterest ki taraf se hai, tool ki galti nahi.",
+      "App se copy karne par aksar chhota link milta hai jo pin.it/ se shuru hota hai. Ise seedha paste kar sakte hain, FreeVid khud use asli Pin tak le jaata hai. in.pinterest.com, pinterest.com ya kisi bhi desh ka Pinterest link chalega. Agar link kaam na kare, toh Pin ko browser mein kholiye aur address bar ka poora link copy kijiye.",
+      "Android mein video Downloads folder mein save hota hai aur Gallery mein dikh jaata hai. iPhone par Safari video ko Files → Downloads mein rakhta hai; wahan video kholiye, Share dabaiye aur Save Video chuniye taaki woh Photos mein aa jaaye. Laptop par file Downloads folder mein milegi.",
+      "Ye page sirf video ke liye hai. Photo wale Pin ke liye Pinterest app mein hi image par long-press karke Save image kar sakte hain. Bahut se Pins asal mein kisi aur creator ke video hote hain jo Pinterest par dobara share kiye gaye hain; video apne use ke liye rakhiye aur kahin post karna ho toh original creator ka naam dijiye ya permission lijiye.",
+    ],
+    faqs: [
+      { question: "Pinterest video download karne ke liye app chahiye?", answer: "Nahi. FreeVid browser mein chalta hai, Chrome ya Safari kaafi hai. Koi app install ya login nahi karna padta." },
+      { question: "pin.it wala chhota link chalega?", answer: "Haan, pin.it link seedha paste kijiye. FreeVid khud use poore Pin link mein badal leta hai." },
+      { question: "Idea Pin ka video download hota hai?", answer: "Haan, agar Idea Pin mein video hai toh uska link paste karke video save ho jaata hai. Sirf photos wale Idea Pin video ki tarah download nahi honge." },
+      { question: "Video ki quality kam kyun hai?", answer: "FreeVid wahi quality deta hai jo Pinterest ke paas hai. Bahut se Pins 720p ya usse kam mein upload hote hain." },
+      { question: "Kya Pinterest video ka sirf gaana MP3 mein mil sakta hai?", answer: "Haan. Link paste karke Audio Only chuniye, video ki awaaz MP3 mein save ho jayegi." },
+    ],
+    relatedTools: ["pinterest-video-tools", "instagram-reels-downloader", "video-tools"],
+    metadata: {
+      title: "Pinterest Video Kaise Download Kare? HD Mein Free | FreeVid",
+      description: "Pinterest video Pin aur Idea Pin bina app ke HD MP4 mein free download karein. pin.it links bhi chalte hain, iPhone aur Android dono par.",
+      canonicalPath: "/hi/pinterest-video-kaise-download-kare/",
     },
   },
 };
