@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Main kaunse metro station pe hoon?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: light-dark(#ffffff, #04140d);
+            --ink: light-dark(#0b0b0b, #f2f2f2);
+            --muted: light-dark(#555, #a8b5ae);
+            --main: #00a86b;
+            --pink: #ffd6e0;
+            --card: light-dark(#f3f6f4, #0c2419)
+        }
+
+        * {
+            box-sizing: border-box;
+            min-width: 0
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.55 "Schibsted Grotesk", system-ui, sans-serif
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+
+        header {
+            background: var(--main);
+            color: #fff;
+            padding: 20px 16px
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(26px, 6vw, 40px);
+            line-height: 1.05;
+            font-weight: 800
+        }
+
+        header p {
+            margin: 6px 0 0;
+            opacity: .9
+        }
+
+        main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 16px
+        }
+
+        button,
+        select {
+            font: inherit;
+            font-size: 16px;
+            min-height: 48px;
+            border-radius: 12px;
+            border: 0;
+            padding: 0 18px;
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        select:focus-visible {
+            outline: 3px solid var(--main);
+            outline-offset: 2px
+        }
+
+        .big {
+            width: 100%;
+            background: #0b0b0b;
+            color: #fff;
+            font-weight: 800;
+            font-size: 19px;
+            min-height: 60px
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 16px
+        }
+
+        .label {
+            font-size: 14px;
+            color: var(--muted)
+        }
+
+        .now {
+            font-size: clamp(28px, 7vw, 44px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 4px 0
+        }
+
+        .meta {
+            color: var(--muted)
+        }
+
+        ul {
+            list-style: none;
+            margin: 8px 0 0;
+            padding: 0
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-top: 1px solid light-dark(#dde4e0, #1d3a2d)
+        }
+
+        .alarm {
+            background: var(--pink);
+            color: #0b0b0b
+        }
+
+        .alarm .label {
+            color: #444
+        }
+
+        .alarm select {
+            width: 100%;
+            background: #fff;
+            color: #0b0b0b;
+            border: 1px solid #c9a3ad;
+            margin: 8px 0
+        }
+
+        .alarm button {
+            background: #0b0b0b;
+            color: #fff;
+            width: 100%
+        }
+
+        .ring {
+            background: #e0115f;
+            color: #fff;
+            text-align: center;
+            font-weight: 800;
+            font-size: 22px
+        }
+
+        .ring button {
+            background: #fff;
+            color: #e0115f;
+            margin-top: 10px
+        }
+
+        .hide {
+            display: none
+        }
+
+        .err {
+            color: #e0115f;
+            font-weight: 600
+        }
+
+        footer {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 16px;
+            font-size: 13px;
+            color: var(--muted)
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Main kaunse metro station pe hoon?</h1>
+        <p>Ek tap mein apna current station, next station aur alarm.</p>
+    </header>
+    <main>
+        <button class="big" id="find">📍 Mera station batao</button>
+        <p id="status" class="meta"></p>
+
+        <section class="card hide" id="result">
+            <div class="label">Aap is station pe / iske paas ho</div>
+            <div class="now" id="stName">—</div>
+            <div class="meta" id="stDist"></div>
+            <div class="label" style="margin-top:14px">Aas-paas ke stations</div>
+            <ul id="near"></ul>
+        </section>
+
+        <section class="card ring hide" id="ring">
+            <div id="ringText">Aapka station aa gaya!</div>
+            <button id="stopRing">Theek hai, alarm band karo</button>
+        </section>
+
+        <section class="card alarm hide" id="alarmBox">
+            <div class="label">Sone ka plan hai? Destination chuno, station aane pe alarm bajega</div>
+            <select id="dest"></select>
+            <button id="alarmBtn">⏰ Alarm lagao</button>
+            <p id="alarmStatus" class="label"></p>
+        </section>
+    </main>
+    <footer>Station data: © OpenStreetMap contributors. Underground GPS kamzor ho sakta hai, isliye result "approx"
+        maana jaaye.</footer>
+
+    <script>
+        {
+            const $ = id => document.getElementById(id);
+            let stations = [], watchId = null, target = null, audioCtx = null, beepTimer = null;
+
+            const dist = (a, b, c, d) => {
+                const R = 6371000, r = x => x * Math.PI / 180, dl = r(c - a), dn = r(d - b);
+                const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h));
+            };
+            const fmt = m => m < 1000 ? Math.round(m) + " m" : (m / 1000).toFixed(1) + " km";
+            const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+            function getPos() { return new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 })); }
+
+            async function loadStations(lat, lng) {
+                const q = `[out:json][timeout:25];(
+    nwr["railway"="station"]["station"~"subway|light_rail|monorail"](around:25000,${lat},${lng});
+    nwr["railway"="station"]["subway"="yes"](around:25000,${lat},${lng});
+  );out center tags;`;
+                const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+                if (!res.ok) throw new Error("Station data nahi mila");
+                const j = await res.json(), seen = new Set();
+                return j.elements.map(e => ({ name: e.tags["name:en"] || e.tags.name, lat: e.lat ?? e.center?.lat, lng: e.lon ?? e.center?.lon }))
+                    .filter(s => s.name && s.lat && !seen.has(s.name) && seen.add(s.name));
+            }
+
+            $("find").onclick = async () => {
+                if (!navigator.geolocation) { $("status").textContent = "Is browser mein location support nahi hai."; return; }
+                $("status").textContent = "Location dhundh rahe hain…";
+                try {
+                    const p = await getPos(), { latitude: la, longitude: ln, accuracy: acc } = p.coords;
+                    if (!stations.length) { $("status").textContent = "Aas-paas ke metro stations laa rahe hain…"; stations = await loadStations(la, ln); }
+                    if (!stations.length) { $("status").innerHTML = '<span class="err">25 km mein koi metro station nahi mila.</span>'; return; }
+                    const sorted = stations.map(s => ({ ...s, d: dist(la, ln, s.lat, s.lng) })).sort((a, b) => a.d - b.d);
+                    const n = sorted[0];
+                    $("stName").textContent = n.name;
+                    $("stDist").textContent = (n.d < 300 ? "Aap station pe ho" : "Station se " + fmt(n.d) + " door") + " · GPS accuracy ±" + Math.round(acc) + " m";
+                    $("near").innerHTML = sorted.slice(1, 4).map(s => `<li><span>${esc(s.name)}</span><span class="meta">${fmt(s.d)}</span></li>`).join("");
+                    $("result").classList.remove("hide"); $("alarmBox").classList.remove("hide");
+                    $("dest").innerHTML = [...stations].sort((a, b) => a.name.localeCompare(b.name)).map((s, i) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("");
+                    $("status").textContent = "Updated: " + new Date().toLocaleTimeString();
+                } catch (e) {
+                    $("status").innerHTML = '<span class="err">' + (e.code === 1 ? "Location ki permission do (browser settings mein)." : esc(e.message || "Location nahi mili, dobara try karo.")) + '</span>';
+                }
+            };
+
+            function beep() {
+                try {
+                    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination);
+                    g.gain.value = .3; o.start(); o.stop(audioCtx.currentTime + .4);
+                } catch (e) { }
+                if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+            }
+
+            $("alarmBtn").onclick = () => {
+                target = stations.find(s => s.name === $("dest").value); if (!target) return;
+                try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) { }
+                if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+                $("alarmStatus").textContent = "Alarm laga: " + target.name + ". Screen on rakho / tab band mat karo.";
+                watchId = navigator.geolocation.watchPosition(p => {
+                    const d = dist(p.coords.latitude, p.coords.longitude, target.lat, target.lng);
+                    $("alarmStatus").textContent = target.name + " abhi " + fmt(d) + " door hai";
+                    if (d < 600 && !beepTimer) { $("ringText").textContent = target.name + " aa raha hai! Utarne ki taiyaari karo"; $("ring").classList.remove("hide"); beep(); beepTimer = setInterval(beep, 1500); }
+                }, () => { $("alarmStatus").textContent = "GPS signal kamzor hai, koshish jaari hai…"; }, { enableHighAccuracy: true, maximumAge: 5000 });
+            };
+
+            $("stopRing").onclick = () => {
+                clearInterval(beepTimer); beepTimer = null; $("ring").classList.add("hide");
+                if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; } $("alarmStatus").textContent = "Alarm band.";
+            };
+        }
+    </script>
+</body>
+
+</html>
