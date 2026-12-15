@@ -7,6 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "Download HD 1080p MP4 videos and 320kbps MP3 audio free from YouTube, Shorts, Instagram Reels, TikTok, Facebook, Twitter, and Spotify.",
     start_url: "/",
+    scope: "/",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#4f46e5",
@@ -20,6 +21,18 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/apple-icon",
         sizes: "180x180",
         type: "image/png",
+      },
+      {
+        src: "/app-icon-512/",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/app-icon-512/",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
       },
     ],
     share_target: {

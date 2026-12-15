@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import CookieConsent from "@/components/layout/CookieConsent";
+import InstallAppBanner from "@/components/layout/InstallAppBanner";
 
 export const viewport: Viewport = {
   themeColor: "#4f46e5",
@@ -105,6 +106,7 @@ export default function RootLayout({
         )}
         {children}
         <CookieConsent />
+        <InstallAppBanner />
       </body>
     </html>
   );

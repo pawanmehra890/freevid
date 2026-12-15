@@ -14,9 +14,8 @@ export const NAVIGATION_MENUS: NavigationMenu[] = [
     title: "Instagram",
     platformId: "instagram",
     items: [
-      { label: "Instagram Video Downloader", href: "/instagram-downloader/" },
+      { label: "Instagram Downloader", href: "/instagram-downloader/" },
       { label: "Instagram Reels Downloader", href: "/instagram-reels-downloader/", badge: "Popular" },
-      { label: "Reels Audio to MP3", href: "/instagram-reels-audio-downloader/", badge: "Audio" },
     ],
   },
   {
@@ -42,6 +41,7 @@ export const DIRECT_PLATFORM_LINKS = [
   { label: "Twitter", href: "/x-video-tools/" },
   { label: "Threads", href: "/threads-video-tools/" },
   { label: "Dailymotion", href: "/dailymotion-video-tools/" },
+  { label: "Ringtone Maker", href: "/ringtone-maker/" },
 ];
 
 export const FOOTER_LINKS = {
@@ -52,6 +52,7 @@ export const FOOTER_LINKS = {
     { label: "Instagram Reels Downloader", href: "/instagram-reels-downloader/" },
     { label: "TikTok Downloader", href: "/tiktok-downloader/" },
     { label: "Pinterest Downloader", href: "/pinterest-video-tools/" },
+    { label: "Ringtone Maker", href: "/ringtone-maker/" },
   ],
   platforms: [
     { label: "Spotify MP3 Downloader", href: "/spotify-downloader/" },

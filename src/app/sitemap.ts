@@ -21,7 +21,7 @@ const HIGH_PRIORITY_SLUGS = new Set([
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.freevid.in";
-  const lastModified = "2026-12-10T00:00:00.000Z";
+  const lastModified = "2026-12-15T00:00:00.000Z";
 
   const toolEntries: MetadataRoute.Sitemap = Object.keys(TOOL_ROUTES).map((slug) => ({
     url: `${baseUrl}/${slug}/`,
@@ -57,6 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/youtube-thumbnail-downloader/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/youtube-tag-extractor/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/youtube-transcript/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/ringtone-maker/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/about/`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/contact/`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/privacy-policy/`, lastModified, changeFrequency: "monthly", priority: 0.5 },

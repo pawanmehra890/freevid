@@ -18,6 +18,39 @@ const STANDALONE_EN_SLUGS = new Set([
   "youtube-transcript",
 ]);
 
+const RINGTONE_CTA_SLUGS = new Set([
+  "gaane-se-ringtone-kaise-banaye",
+  "reel-ka-gaana-kaise-nikale",
+  "instagram-reels-audio-downloader",
+  "instagram-reel-audio-mp3-download",
+  "video-se-mp3-kaise-banaye",
+  "youtube-to-mp3",
+]);
+
+const SHORTCUT_TIPS: Record<string, string> = {
+  instagram: "Reel ke link mein instagram.com ki jagah freevid.in likh dijiye — jaise freevid.in/reel/ABC123 — aur download page seedha khul jayega.",
+  youtube: "YouTube link mein youtube.com ki jagah freevid.in likh dijiye — jaise freevid.in/watch?v=abc ya freevid.in/shorts/abc — download page seedha khulega.",
+};
+const DEFAULT_SHORTCUT_TIP =
+  "Kisi bhi video link ke aage freevid.in/ likh dijiye — jaise freevid.in/https://… — aur download page seedha khul jayega.";
+
+function getRelatedHindiGuides(slug: string, platform: string) {
+  const all = HINDI_TOOL_SLUGS.filter((s) => s !== slug && HINDI_TOOL_ROUTES[s]);
+  const start = HINDI_TOOL_SLUGS.indexOf(slug as (typeof HINDI_TOOL_SLUGS)[number]);
+  const rotate = (list: string[]) => {
+    const after = list.filter((s) => HINDI_TOOL_SLUGS.indexOf(s as (typeof HINDI_TOOL_SLUGS)[number]) > start);
+    const before = list.filter((s) => HINDI_TOOL_SLUGS.indexOf(s as (typeof HINDI_TOOL_SLUGS)[number]) < start);
+    return [...after, ...before];
+  };
+  const samePlatform = rotate(all.filter((s) => HINDI_TOOL_ROUTES[s].platform === platform));
+  const general = rotate(all.filter((s) => HINDI_TOOL_ROUTES[s].platform === "general" && !samePlatform.includes(s)));
+  const rest = rotate(all.filter((s) => !samePlatform.includes(s) && !general.includes(s)));
+  return [...samePlatform.slice(0, 4), ...general.slice(0, 2), ...rest].slice(0, 6).map((s) => ({
+    slug: s,
+    name: HINDI_TOOL_ROUTES[s].name,
+  }));
+}
+
 interface PageProps {
   params: {
     "tool-slug": string;
@@ -87,6 +120,8 @@ export default function HindiToolPage({ params }: PageProps) {
   if (!config) {
     notFound();
   }
+
+  const relatedHindiGuides = getRelatedHindiGuides(slug, config.platform);
 
   const softwareSchema = {
     "@context": "https://schema.org",
@@ -169,6 +204,28 @@ export default function HindiToolPage({ params }: PageProps) {
 
         <ToolShell config={config} />
 
+        {slug !== "freevid-link-trick" && (
+          <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5 text-xs sm:text-sm text-amber-900">
+            <strong>⚡ Shortcut:</strong> {SHORTCUT_TIPS[config.platform] ?? DEFAULT_SHORTCUT_TIP}{" "}
+            <a href="/hi/freevid-link-trick/" className="font-semibold underline">
+              Poora tarika dekhein
+            </a>
+          </aside>
+        )}
+
+        {RINGTONE_CTA_SLUGS.has(slug) && (
+          <a
+            href="/ringtone-maker/"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 sm:p-5 hover:bg-indigo-100"
+          >
+            <span className="text-xs sm:text-sm text-indigo-900">
+              <strong>🎵 Naya: Ringtone Maker</strong> — gaane ka pasand ka 30 second ka hissa kaatkar phone par hi
+              ringtone banaiye.
+            </span>
+            <span className="shrink-0 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white">Kholiye →</span>
+          </a>
+        )}
+
         {config.guide && config.guide.length > 0 && (
           <section className="rounded-2xl sm:rounded-3xl border border-zinc-200 bg-white p-5 sm:p-8 shadow-sm space-y-3">
             <h2 className="text-lg sm:text-2xl font-extrabold text-zinc-900">
@@ -183,6 +240,24 @@ export default function HindiToolPage({ params }: PageProps) {
         )}
 
         <RelatedTools currentSlug={config.slug} relatedSlugs={config.relatedTools} />
+
+        {relatedHindiGuides.length > 0 && (
+          <section className="rounded-2xl sm:rounded-3xl border border-zinc-200 bg-white p-5 sm:p-8 shadow-sm space-y-3">
+            <h2 className="text-lg sm:text-2xl font-extrabold text-zinc-900">और हिंदी गाइड</h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {relatedHindiGuides.map((g) => (
+                <li key={g.slug}>
+                  <a
+                    href={`/hi/${g.slug}/`}
+                    className="text-xs sm:text-sm text-indigo-700 hover:text-indigo-900 hover:underline"
+                  >
+                    {g.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <FaqAccordion faqs={config.faqs} locale="hi" />
       </main>

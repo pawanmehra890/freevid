@@ -35,6 +35,7 @@ export const HINDI_TOOL_SLUGS = [
   "video-se-mp3-kaise-banaye",
   "iphone-me-reel-download-kare",
   "gaane-se-ringtone-kaise-banaye",
+  "freevid-link-trick",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -1342,6 +1343,43 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       title: "Gaane Se Ringtone Kaise Banaye – Android & iPhone | FreeVid",
       description: "Reel ya YouTube ke gaane se ringtone banaiye: pehle MP3 save karein, phir Android Settings ya iPhone GarageBand se 30 second ki ringtone lagaiye.",
       canonicalPath: "/hi/gaane-se-ringtone-kaise-banaye/",
+    },
+  },
+
+  "freevid-link-trick": {
+    slug: "freevid-link-trick",
+    platform: "general",
+    name: "FreeVid Link Trick",
+    badge: "Naya Shortcut",
+    h1: "Link Mein freevid.in Likho, Video Download – Sabse Tez Shortcut",
+    intro: "Copy-paste ki bhi zaroorat nahi. Instagram ya YouTube ke link mein bas ek shabd badliye aur FreeVid ka download page seedha khul jaata hai. Android par FreeVid ko Share menu mein bhi jod sakte hain.",
+    toolType: "platform-info",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["HD MP4", "MP3 Audio"],
+    instructions: [
+      "Browser mein video ka link kholiye (jaise instagram.com/reel/ABC123).",
+      "Address bar mein instagram.com ki jagah freevid.in likhiye — link ban jayega freevid.in/reel/ABC123.",
+      "Enter dabaiye — FreeVid khulega aur link pehle se bhara hoga. Bas quality chun kar Download dabaiye.",
+    ],
+    guide: [
+      "Instagram Reel ke liye: link mein 'instagram.com' ko 'freevid.in' se badal dijiye. instagram.com/reel/ABC123 ban jaata hai freevid.in/reel/ABC123. Ye /reels/ aur /p/ (video post) wale links ke saath bhi chalta hai. Link ke aakhir ka ?igsh=… hissa rehne dijiye ya hata dijiye, dono chalega.",
+      "YouTube ke liye: youtube.com/watch?v=abc ko freevid.in/watch?v=abc likhiye, aur Shorts ke liye youtube.com/shorts/abc ko freevid.in/shorts/abc. youtu.be wale chhote link mein bhi aage freevid.in/ laga sakte hain: freevid.in/youtu.be/abc.",
+      "Kisi bhi aur site ke liye (Facebook, Pinterest, X, TikTok): poore link ke aage freevid.in/ likh dijiye, jaise freevid.in/https://www.facebook.com/reel/123. FreeVid link ko pehchaan kar download page par bhar deta hai. Ye tarika computer par sabse tez hai, kyunki address bar mein seedha likh sakte hain.",
+      "Android par isse bhi aasan tarika: Chrome mein freevid.in kholiye aur 'Install app' ya menu (⋮) → 'Add to Home screen' dabaiye. Iske baad Instagram, YouTube ya Facebook mein kisi video par Share dabane par list mein FreeVid dikhega — use chuniye aur download page link ke saath khul jayega. iPhone par Share menu mein website nahi aa sakti, wahan link trick ya copy-paste hi chalega.",
+    ],
+    faqs: [
+      { question: "Kya ye trick private Reel ke saath chalegi?", answer: "Nahi. Link trick sirf link ko FreeVid tak pahunchata hai; download sirf public video ka hota hai." },
+      { question: "Share menu mein FreeVid kyun nahi dikh raha?", answer: "Pehle Chrome mein freevid.in ko app ki tarah install kijiye (Install app / Add to Home screen). Ye sirf Android par hota hai." },
+      { question: "freevid.in/reel/ likhne par error aaya?", answer: "Check kijiye ki link mein Reel ka code (ABC123 jaisa) poora hai aur beech mein space nahi hai." },
+      { question: "Kya ye trick Facebook aur Pinterest ke liye bhi hai?", answer: "Haan, poore link ke aage freevid.in/ likhiye, jaise freevid.in/https://pin.it/abc." },
+      { question: "Kya iske liye koi app ya extension chahiye?", answer: "Nahi. Ye sirf link badalne ka tarika hai, koi install nahi chahiye." },
+    ],
+    relatedTools: ["instagram-reels-downloader", "youtube-downloader", "facebook-video-tools"],
+    metadata: {
+      title: "Link Mein freevid.in Likho, Video Download – Naya Shortcut",
+      description: "instagram.com ki jagah freevid.in likhiye aur Reel ya YouTube video seedha download kijiye. Android par Share → FreeVid se bhi. Bina app, free.",
+      canonicalPath: "/hi/freevid-link-trick/",
     },
   },
 };
