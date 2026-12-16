@@ -33,7 +33,7 @@ export default function CookieConsent() {
   return (
     <div className="fixed bottom-4 left-4 right-4 z-50 max-w-2xl mx-auto rounded-2xl bg-white/95 backdrop-blur-xl border border-zinc-200 p-4 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
       <p className="text-[11px] sm:text-xs text-zinc-700 leading-relaxed">
-        FreeVid uses cookies and third-party advertising partners (such as Google AdSense) to improve your experience. See our{" "}
+        FreeVid uses cookies and third-party advertising partners (such as Monetag) to improve your experience. See our{" "}
         <a href="/privacy-policy/" className="text-indigo-700 underline hover:text-indigo-600">
           Privacy Policy
         </a>

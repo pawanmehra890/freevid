@@ -6,7 +6,7 @@ import { ShieldCheck } from "lucide-react";
 export const metadata = {
   title: "Privacy Policy | FreeVid",
   description:
-    "FreeVid Privacy Policy including Google AdSense, DoubleClick DART cookies, analytics, GDPR, and CCPA user privacy disclosures.",
+    "FreeVid Privacy Policy including advertising cookies (Monetag), analytics, GDPR, and CCPA user privacy disclosures.",
   alternates: {
     canonical: "/privacy-policy/",
   },
@@ -55,30 +55,17 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-zinc-900">4. Google AdSense &amp; DoubleClick DART Cookie</h2>
+            <h2 className="text-base sm:text-lg font-bold text-zinc-900">4. Advertising (Monetag)</h2>
             <p>
-              Google is a third-party vendor on our site. It uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to FreeVid and other sites on the internet.
+              FreeVid shows ads through Monetag, a third-party advertising network. Monetag and its partners may use
+              cookies or similar technologies to show ads on FreeVid, limit how often you see the same ad, and measure
+              ad performance. Their use of this data is covered by Monetag&apos;s own privacy policy, available on the
+              Monetag website.
             </p>
             <p>
-              Visitors may decline the use of DART cookies by visiting the Google Ad and Content Network Privacy Policy at{" "}
-              <a
-                href="https://policies.google.com/technologies/ads"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-indigo-600 underline hover:text-indigo-700"
-              >
-                https://policies.google.com/technologies/ads
-              </a>
-              . You can also manage or opt out of personalized advertising at{" "}
-              <a
-                href="https://adssettings.google.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-indigo-600 underline hover:text-indigo-700"
-              >
-                https://adssettings.google.com
-              </a>
-              .
+              You can block or delete cookies at any time in your browser settings, and choose &quot;Essential Only&quot;
+              in our cookie banner. Blocking cookies may change which ads you see but does not stop the tools from
+              working.
             </p>
           </section>
 
