@@ -167,7 +167,7 @@ export default function ReelNotesClient() {
   }
 
   const isEmpty = notes && notes.sections.length === 0 && notes.intro.length === 0;
-  const checkable = (heading: string) => notes?.kind === "recipe" ? /ingredient|सामग्री/i.test(heading) : true;
+  const checkable = (heading: string) => !(notes?.kind === "recipe" && /method|step|विधि/i.test(heading));
 
   return (
     <div className="space-y-6">

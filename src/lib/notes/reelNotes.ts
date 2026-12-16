@@ -44,7 +44,7 @@ const BULLET_RE =
 const EMOJI_ONLY_RE = /^[\p{Extended_Pictographic}\p{Emoji_Component}\s️]+$/u;
 // Calls to action that are not part of the content.
 const PROMO_RE =
-  /^(follow\b|like (and|&|this|karo|for)\b|share (with|this|it|karo|kar)\b|save (this|it|karo|kar|for later)\b|comment (below|karo|kar)\b|subscribe\b|tag (a|your|someone|karo)\b|turn on\b|dm\b|link in bio\b|credits?\b|cr:|via @|watch till\b|try karo\b)|\b(follow (me|us|for)|for more (recipes|videos|content|tips)|link in bio|turn on (post )?notifications)\b/i;
+  /^(follow\b|like (and|&|this|karo|for)\b|share (with|this|it|karo|kar)\b|save (this|it|karo|kar|for later)\b|comment (below|karo|kar)\b|subscribe\b|tag (a|your|someone|karo)\b|turn on\b|dm\b|link in bio\b|credits?\b|cr:|via @|watch till\b|try karo\b)|\b(follow (me|us|for)|for more (recipes|videos|content|tips)|link in (?:our |my )?bio|turn on (post )?notifications)\b/i;
 // Headings written mid-paragraph ("… Ingredients: a, b, c"): break them onto their own line.
 const INLINE_HEADING_RE =
   /\s+(?=(?:ingredients?|method|steps?|instructions?|directions?|सामग्री|विधि)\s*[:：])/giu;
@@ -63,9 +63,13 @@ function countHits(text: string, words: string[]) {
   return hits;
 }
 
+const LEADING_EMOJI_RE = /^[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200d\ufe0f\s]+/u;
+
 function cleanItem(line: string) {
   return line
+    .replace(LEADING_EMOJI_RE, "")
     .replace(BULLET_RE, "")
+    .replace(LEADING_EMOJI_RE, "")
     .replace(HASHTAG_RE, "")
     .replace(/\s{2,}/g, " ")
     .replace(/^[\s:–-]+|[\s:–-]+$/g, "")
@@ -117,7 +121,11 @@ export function buildReelNotes(input: { caption: string; title?: string; uploade
     .filter((l) => l && !EMOJI_ONLY_RE.test(l))
     .filter((l) => l.replace(HASHTAG_RE, "").replace(MENTION_RE, "$1").trim().length > 0)
     .filter((l) => !/^[.\-_•·*~=]{2,}$/.test(l))
-    .filter((l) => !(PROMO_RE.test(cleanItem(l)) && cleanItem(l).length <= 100));
+    .filter((l) => !(PROMO_RE.test(cleanItem(l)) && cleanItem(l).length <= 100))
+    // credit lines like "🎥: Name @handle" / "📸 @handle"
+    .filter((l) => !/^\s*[🎥📸📹🎬]/u.test(l))
+    // SEO keyword dumps: "[chilli paneer recipe, paneer starter, …]"
+    .filter((l) => !(/^\[[^\]]*\]$/.test(l) && l.split(",").length >= 3));
 
   const recipeHits = countHits(raw, RECIPE_WORDS);
   const workoutHits = countHits(raw, WORKOUT_WORDS);
@@ -134,6 +142,12 @@ export function buildReelNotes(input: { caption: string; title?: string; uploade
       sections.push(current);
       if (!sawHeadingKind || sawHeadingKind === "list") sawHeadingKind = h.rule.kind;
       if (h.rest) current.items.push(...splitInline(h.rest));
+      continue;
+    }
+    const sub = line.replace(LEADING_EMOJI_RE, "").replace(BULLET_RE, "").trim();
+    if (/^[^:：]{2,40}[:：]$/.test(sub) && !/\d/.test(sub)) {
+      current = { heading: sub.replace(/[:：]$/, "").trim(), items: [] };
+      sections.push(current);
       continue;
     }
     if (isBulletLine(line)) {
@@ -175,6 +189,11 @@ export function buildReelNotes(input: { caption: string; title?: string; uploade
   const titleFromCaption =
     firstLine && firstLine.length <= 80 ? firstLine : firstSentence && firstSentence.length <= 80 ? firstSentence : "";
   if (titleFromCaption && intro[0] === titleFromCaption) intro.shift();
+  else if (titleFromCaption && intro[0]?.startsWith(titleFromCaption)) {
+    const rest = intro[0].slice(titleFromCaption.length).replace(LEADING_EMOJI_RE, "").trim();
+    if (rest) intro[0] = rest;
+    else intro.shift();
+  }
 
   // A caption with no list at all: turn its sentences into points so there is still something to save.
   if (nonEmpty.length === 0 && intro.length > 0) {
