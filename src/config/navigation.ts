@@ -42,6 +42,7 @@ export const DIRECT_PLATFORM_LINKS = [
   { label: "Threads", href: "/threads-video-tools/" },
   { label: "Dailymotion", href: "/dailymotion-video-tools/" },
   { label: "Ringtone Maker", href: "/ringtone-maker/" },
+  { label: "Reel Notes", href: "/reel-notes/" },
 ];
 
 export const FOOTER_LINKS = {
@@ -53,6 +54,7 @@ export const FOOTER_LINKS = {
     { label: "TikTok Downloader", href: "/tiktok-downloader/" },
     { label: "Pinterest Downloader", href: "/pinterest-video-tools/" },
     { label: "Ringtone Maker", href: "/ringtone-maker/" },
+    { label: "Reel Notes (Recipe, Tips)", href: "/reel-notes/" },
   ],
   platforms: [
     { label: "Spotify MP3 Downloader", href: "/spotify-downloader/" },

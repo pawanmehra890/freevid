@@ -112,6 +112,8 @@ app.get("/info", authMiddleware, async (req, res) => {
         duration: info.duration,
         thumbnail: info.thumbnail,
         uploader: info.uploader,
+        // Full caption, used by /reel-notes (Reel → Notes).
+        description: typeof info.description === "string" ? info.description.slice(0, 5000) : "",
       },
     });
   } catch (err) {

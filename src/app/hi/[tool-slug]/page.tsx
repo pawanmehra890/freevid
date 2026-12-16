@@ -213,6 +213,19 @@ export default function HindiToolPage({ params }: PageProps) {
           </aside>
         )}
 
+        {config.platform === "instagram" && (
+          <a
+            href="/reel-notes/"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5 hover:bg-emerald-100"
+          >
+            <span className="text-xs sm:text-sm text-emerald-900">
+              <strong>📝 Naya: Reel Notes</strong> — recipe, workout ya tips wali Reel ka link daaliye aur saaf list
+              paaiye. Caption copy bhi.
+            </span>
+            <span className="shrink-0 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white">Kholiye →</span>
+          </a>
+        )}
+
         {RINGTONE_CTA_SLUGS.has(slug) && (
           <a
             href="/ringtone-maker/"

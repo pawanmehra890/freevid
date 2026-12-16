@@ -1,0 +1,231 @@
+// Turn a Reel / Short / video caption into structured notes, with no AI and no network.
+// Works on English, Hinglish and Devanagari captions.
+
+export type NoteKind = "recipe" | "workout" | "list" | "notes";
+
+export interface NoteSection {
+  heading: string;
+  items: string[];
+}
+
+export interface ReelNotes {
+  kind: NoteKind;
+  title: string;
+  intro: string[];
+  sections: NoteSection[];
+  hashtags: string[];
+  mentions: string[];
+  links: string[];
+}
+
+const RECIPE_WORDS = [
+  "ingredient", "ingredients", "recipe", "method", "cup", "cups", "tbsp", "tsp", "tablespoon", "teaspoon",
+  "gram", "grams", "gm", "kg", "ml", "salt", "sugar", "oil", "butter", "flour", "masala", "namak", "cheeni",
+  "tel", "ghee", "atta", "maida", "dahi", "paneer", "haldi", "mirch", "pyaz", "pyaaz", "tamatar", "bake",
+  "boil", "fry", "cook", "सामग्री", "विधि", "नमक", "तेल", "चीनी", "घी", "आटा", "मसाला", "कप", "चम्मच",
+];
+const WORKOUT_WORDS = [
+  "workout", "exercise", "exercises", "reps", "rep", "sets", "set", "squat", "squats", "pushup", "pushups",
+  "push-up", "push-ups", "plank", "lunges", "lunge", "crunch", "crunches", "burpee", "burpees", "cardio",
+  "abs", "glutes", "biceps", "triceps", "warm up", "warmup", "stretch", "seconds", "sec", "rest",
+  "व्यायाम", "कसरत",
+];
+
+const HEADING_RULES: { kind: NoteKind; heading: string; pattern: RegExp }[] = [
+  { kind: "recipe", heading: "Ingredients / सामग्री", pattern: /^(ingredients?|ingredient list|you(?:'| wi)ll need|samagri|सामग्री)(?![\p{L}\p{M}])/iu },
+  { kind: "recipe", heading: "Method / विधि", pattern: /^(method|steps?|instructions?|directions?|how to make|recipe steps|vidhi|banane ki vidhi|विधि|बनाने की विधि)(?![\p{L}\p{M}])/iu },
+  { kind: "workout", heading: "Workout", pattern: /^(workout|exercises?|routine|circuit)(?![\p{L}\p{M}])/iu },
+  { kind: "list", heading: "Tips", pattern: /^(tips?|key points|takeaways?)(?![\p{L}\p{M}])/iu },
+];
+
+// Leading bullets, numbering and emoji used as bullets.
+const BULLET_RE =
+  /^\s*(?:[-*•▪▫◦‣⁃●○■□►▶➤➜→✓✔✅☑️🔸🔹🔺🔻⭐️⭐👉📍📌🥄🍴🔥💪➡️]+|\(?\d{1,2}[.)\]:-]|\d{1,2}\s*[-–]|[a-zA-Z][.)](?=\s))\s*/u;
+const EMOJI_ONLY_RE = /^[\p{Extended_Pictographic}\p{Emoji_Component}\s️]+$/u;
+// Calls to action that are not part of the content.
+const PROMO_RE =
+  /^(follow\b|like (and|&|this|karo|for)\b|share (with|this|it|karo|kar)\b|save (this|it|karo|kar|for later)\b|comment (below|karo|kar)\b|subscribe\b|tag (a|your|someone|karo)\b|turn on\b|dm\b|link in bio\b|credits?\b|cr:|via @|watch till\b|try karo\b)|\b(follow (me|us|for)|for more (recipes|videos|content|tips)|link in bio|turn on (post )?notifications)\b/i;
+// Headings written mid-paragraph ("… Ingredients: a, b, c"): break them onto their own line.
+const INLINE_HEADING_RE =
+  /\s+(?=(?:ingredients?|method|steps?|instructions?|directions?|सामग्री|विधि)\s*[:：])/giu;
+
+const HASHTAG_RE = /#[\p{L}\p{N}_]+/gu;
+const MENTION_RE = /(^|\s)@([a-zA-Z0-9._]{2,30})/g;
+const URL_RE = /\bhttps?:\/\/[^\s)]+/gi;
+
+function countHits(text: string, words: string[]) {
+  const lower = text.toLowerCase();
+  let hits = 0;
+  for (const w of words) {
+    const re = new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}])`, "u");
+    if (re.test(lower)) hits++;
+  }
+  return hits;
+}
+
+function cleanItem(line: string) {
+  return line
+    .replace(BULLET_RE, "")
+    .replace(HASHTAG_RE, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s:–-]+|[\s:–-]+$/g, "")
+    .trim();
+}
+
+function isBulletLine(line: string) {
+  return BULLET_RE.test(line) && cleanItem(line).length > 0;
+}
+
+function headingFor(line: string) {
+  const cleaned = cleanItem(line);
+  const stripped = cleaned.replace(/[:：]\s*$/, "").trim();
+  // A long line only counts as a heading when it starts "Heading: …".
+  if (stripped.length > 40 && !/^[^:：]{2,30}[:：]/.test(cleaned)) return null;
+  for (const rule of HEADING_RULES) {
+    if (rule.pattern.test(stripped)) return { rule, rest: stripped.replace(rule.pattern, "").replace(/^[\s:：-]+/, "") };
+  }
+  return null;
+}
+
+// Split a dense one-paragraph caption into items: "1. foo 2. bar" or "foo, bar, baz" after a heading.
+function splitInline(text: string): string[] {
+  const numbered = text.split(/\s(?=\d{1,2}[.)]\s)/).map(cleanItem).filter(Boolean);
+  if (numbered.length >= 3) return numbered;
+  const commas = text.split(/\s*[,،]\s*/).map(cleanItem).filter(Boolean);
+  if (commas.length >= 3) {
+    // "…, 1 tbsp oil. Microwave 90 seconds." → keep the trailing sentence as its own item.
+    const last = commas[commas.length - 1];
+    const tail = last.split(/(?<=[.!?।])\s+/).map(cleanItem).filter(Boolean);
+    const items = [...commas.slice(0, -1), ...tail].map((c) => c.replace(/[.।]$/, ""));
+    if (items.slice(0, -1).every((c) => c.length <= 40)) return items;
+  }
+  return [cleanItem(text)].filter(Boolean);
+}
+
+export function buildReelNotes(input: { caption: string; title?: string; uploader?: string }): ReelNotes {
+  const raw = (input.caption || "").replace(/\r\n?/g, "\n");
+
+  const hashtags = Array.from(new Set((raw.match(HASHTAG_RE) || []).map((h) => h.toLowerCase()))).slice(0, 20);
+  const mentions = Array.from(new Set(Array.from(raw.matchAll(MENTION_RE)).map((m) => "@" + m[2]))).slice(0, 10);
+  const links = Array.from(new Set(raw.match(URL_RE) || [])).slice(0, 10);
+
+  const lines = raw
+    .replace(URL_RE, "")
+    .replace(INLINE_HEADING_RE, "\n")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !EMOJI_ONLY_RE.test(l))
+    .filter((l) => l.replace(HASHTAG_RE, "").replace(MENTION_RE, "$1").trim().length > 0)
+    .filter((l) => !/^[.\-_•·*~=]{2,}$/.test(l))
+    .filter((l) => !(PROMO_RE.test(cleanItem(l)) && cleanItem(l).length <= 100));
+
+  const recipeHits = countHits(raw, RECIPE_WORDS);
+  const workoutHits = countHits(raw, WORKOUT_WORDS);
+
+  const sections: NoteSection[] = [];
+  const intro: string[] = [];
+  let current: NoteSection | null = null;
+  let sawHeadingKind: NoteKind | null = null;
+
+  for (const line of lines) {
+    const h = headingFor(line);
+    if (h) {
+      current = { heading: h.rule.heading, items: [] };
+      sections.push(current);
+      if (!sawHeadingKind || sawHeadingKind === "list") sawHeadingKind = h.rule.kind;
+      if (h.rest) current.items.push(...splitInline(h.rest));
+      continue;
+    }
+    if (isBulletLine(line)) {
+      if (!current) {
+        current = { heading: "", items: [] };
+        sections.push(current);
+      }
+      current.items.push(cleanItem(line));
+      continue;
+    }
+    const text = cleanItem(line);
+    if (!text) continue;
+    if (current && current.heading && current.items.length === 0) {
+      current.items.push(...splitInline(text));
+    } else if (current && current.heading && text.length <= 120) {
+      current.items.push(text);
+    } else {
+      current = null;
+      intro.push(text);
+    }
+  }
+
+  const nonEmpty = sections.filter((s) => s.items.length > 0);
+
+  let kind: NoteKind = "notes";
+  if (sawHeadingKind === "recipe" || recipeHits >= 3) kind = "recipe";
+  else if (sawHeadingKind === "workout" || workoutHits >= 3) kind = "workout";
+  else if (nonEmpty.some((s) => s.items.length >= 3)) kind = "list";
+
+  // Give untitled lists a heading that fits the kind.
+  for (const s of nonEmpty) {
+    if (!s.heading) {
+      s.heading = kind === "recipe" ? "Steps" : kind === "workout" ? "Workout" : "Points";
+    }
+  }
+
+  const firstLine = intro[0] || "";
+  const firstSentence = firstLine.split(/(?<=[.!?।])\s+/)[0] || "";
+  const titleFromCaption =
+    firstLine && firstLine.length <= 80 ? firstLine : firstSentence && firstSentence.length <= 80 ? firstSentence : "";
+  if (titleFromCaption && intro[0] === titleFromCaption) intro.shift();
+
+  // A caption with no list at all: turn its sentences into points so there is still something to save.
+  if (nonEmpty.length === 0 && intro.length > 0) {
+    const sentences = intro
+      .join(" ")
+      .split(/(?<=[.!?।])\s+/)
+      .map((s) => s.trim())
+      .filter((s) => s.length > 3 && !PROMO_RE.test(s) && s !== titleFromCaption);
+    if (sentences.length >= 3) {
+      nonEmpty.push({ heading: "Points", items: sentences.slice(0, 15) });
+      intro.length = 0;
+    }
+  }
+
+  const title =
+    (input.title && !/^video by /i.test(input.title) ? input.title : "") ||
+    titleFromCaption ||
+    (firstLine ? firstLine.slice(0, 77) + "…" : "") ||
+    (input.uploader ? `${input.uploader} ki Reel` : "Reel Notes");
+
+  return {
+    kind,
+    title: title.trim(),
+    intro: intro.slice(0, 6),
+    sections: nonEmpty.map((s) => ({ heading: s.heading, items: s.items.slice(0, 40) })),
+    hashtags,
+    mentions,
+    links,
+  };
+}
+
+const KIND_LABEL: Record<NoteKind, string> = {
+  recipe: "🍳 Recipe",
+  workout: "💪 Workout",
+  list: "📋 List",
+  notes: "📝 Notes",
+};
+
+export function kindLabel(kind: NoteKind) {
+  return KIND_LABEL[kind];
+}
+
+// Plain text for copy / WhatsApp share.
+export function notesToText(notes: ReelNotes, sourceUrl?: string) {
+  const out: string[] = [`${kindLabel(notes.kind)}: ${notes.title}`];
+  if (notes.intro.length) out.push("", ...notes.intro);
+  for (const s of notes.sections) {
+    out.push("", `*${s.heading}*`);
+    s.items.forEach((item, i) => out.push(notes.kind === "recipe" && /method|step/i.test(s.heading) ? `${i + 1}. ${item}` : `• ${item}`));
+  }
+  if (sourceUrl) out.push("", `Reel: ${sourceUrl}`);
+  out.push("", "Notes banaye: freevid.in/reel-notes");
+  return out.join("\n");
+}

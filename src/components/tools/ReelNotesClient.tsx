@@ -1,0 +1,329 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { buildReelNotes, kindLabel, notesToText, type ReelNotes } from "@/lib/notes/reelNotes";
+
+const STORAGE_KEY = "freevid_reel_notes_v1";
+const MAX_SAVED = 100;
+
+interface SavedNote {
+  id: string;
+  url: string;
+  savedAt: number;
+  notes: ReelNotes;
+  caption: string;
+}
+
+interface ApiResult {
+  success?: boolean;
+  url?: string;
+  caption?: string;
+  title?: string;
+  uploader?: string;
+  thumbnail?: string;
+  error?: string;
+}
+
+function loadSaved(): SavedNote[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const list = raw ? (JSON.parse(raw) as SavedNote[]) : [];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function storeSaved(list: SavedNote[]) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, MAX_SAVED)));
+  } catch {
+    // storage full or blocked — the note still shows on screen
+  }
+}
+
+function extractUrl(text: string) {
+  const m = text.match(/https?:\/\/[^\s]+/i);
+  return (m ? m[0] : text).trim();
+}
+
+export default function ReelNotesClient() {
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notes, setNotes] = useState<ReelNotes | null>(null);
+  const [caption, setCaption] = useState("");
+  const [sourceUrl, setSourceUrl] = useState("");
+  const [thumbnail, setThumbnail] = useState<string | undefined>(undefined);
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [toast, setToast] = useState<string | null>(null);
+  const [saved, setSaved] = useState<SavedNote[]>([]);
+
+  useEffect(() => {
+    setSaved(loadSaved());
+    // Allow freevid.in/reel-notes/?url=… (shared links, link trick)
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = params.get("url") || params.get("text") || "";
+    if (fromQuery) {
+      const u = extractUrl(fromQuery);
+      setInput(u);
+      void makeNotes(u);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 2200);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  async function makeNotes(rawUrl?: string) {
+    const url = extractUrl(rawUrl ?? input);
+    if (!url) {
+      setError("Pehle Reel ya video ka link paste kijiye.");
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    setNotes(null);
+    setChecked({});
+    try {
+      const resp = await fetch(`/api/reel-notes/?url=${encodeURIComponent(url)}`);
+      const data = (await resp.json().catch(() => ({}))) as ApiResult;
+      if (!resp.ok || !data.caption) {
+        setError(data.error || "Notes nahi ban paaye. Link check karke dobara try kijiye.");
+        return;
+      }
+      setCaption(data.caption);
+      setSourceUrl(data.url || url);
+      setThumbnail(data.thumbnail);
+      setNotes(buildReelNotes({ caption: data.caption, title: data.title, uploader: data.uploader }));
+    } catch {
+      setError("Internet ya server mein dikkat hai. Thodi der baad try kijiye.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function copy(text: string, label: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setToast(`${label} copy ho gaya ✅`);
+    } catch {
+      setToast("Copy nahi ho paaya — text ko lamba dabakar copy kijiye");
+    }
+  }
+
+  function shareWhatsApp() {
+    if (!notes) return;
+    const text = notesToText(notes, sourceUrl);
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  }
+
+  function saveNote() {
+    if (!notes) return;
+    const list = loadSaved().filter((n) => n.url !== sourceUrl);
+    const entry: SavedNote = {
+      id: `${Date.now()}`,
+      url: sourceUrl,
+      savedAt: Date.now(),
+      notes,
+      caption,
+    };
+    const next = [entry, ...list];
+    storeSaved(next);
+    setSaved(next.slice(0, MAX_SAVED));
+    setToast("Meri Notes mein save ho gaya ⭐");
+  }
+
+  function downloadTxt() {
+    if (!notes) return;
+    const blob = new Blob([notesToText(notes, sourceUrl)], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${notes.title.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 50) || "reel-notes"}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function openSaved(n: SavedNote) {
+    setNotes(n.notes);
+    setCaption(n.caption);
+    setSourceUrl(n.url);
+    setThumbnail(undefined);
+    setChecked({});
+    setError(null);
+    setInput(n.url);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function deleteSaved(id: string) {
+    const next = loadSaved().filter((n) => n.id !== id);
+    storeSaved(next);
+    setSaved(next);
+  }
+
+  const isEmpty = notes && notes.sections.length === 0 && notes.intro.length === 0;
+  const checkable = (heading: string) => notes?.kind === "recipe" ? /ingredient|सामग्री/i.test(heading) : true;
+
+  return (
+    <div className="space-y-6">
+      <section className="rounded-2xl sm:rounded-3xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm space-y-3">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void makeNotes();
+          }}
+          className="flex flex-col gap-2 sm:flex-row"
+        >
+          <input
+            type="url"
+            inputMode="url"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Reel / Short / video ka link paste kijiye"
+            className="flex-1 rounded-xl border border-zinc-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none"
+            aria-label="Video link"
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-60"
+          >
+            {loading ? "Notes ban rahe hain…" : "📝 Notes banaiye"}
+          </button>
+        </form>
+        <p className="text-xs text-zinc-500">
+          Instagram Reel, YouTube Short/video, Facebook, Threads, Pinterest — public video ka link. Login ki zaroorat nahi.
+        </p>
+        {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      </section>
+
+      {notes && (
+        <section className="rounded-2xl sm:rounded-3xl border border-indigo-200 bg-white p-4 sm:p-6 shadow-sm space-y-4">
+          <div className="flex items-start gap-3">
+            {thumbnail && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={thumbnail} alt="" className="h-20 w-14 shrink-0 rounded-lg object-cover" referrerPolicy="no-referrer" />
+            )}
+            <div className="space-y-1">
+              <span className="inline-block rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
+                {kindLabel(notes.kind)}
+              </span>
+              <h2 className="text-lg sm:text-xl font-extrabold text-zinc-900">{notes.title}</h2>
+            </div>
+          </div>
+
+          {isEmpty ? (
+            <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+              Is Reel ke caption mein sirf hashtags hain, likhi hui jaankari nahi. Awaaz se notes banane wala feature jald
+              aa raha hai.
+            </p>
+          ) : (
+            <>
+              {notes.intro.length > 0 && (
+                <div className="space-y-1 text-sm text-zinc-700">
+                  {notes.intro.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              )}
+              {notes.sections.map((s, si) => (
+                <div key={si} className="space-y-2">
+                  <h3 className="text-sm font-bold uppercase tracking-wide text-zinc-900">{s.heading}</h3>
+                  <ul className="space-y-1.5">
+                    {s.items.map((item, ii) => {
+                      const key = `${si}-${ii}`;
+                      const numbered = notes.kind === "recipe" && /method|step|विधि/i.test(s.heading);
+                      return (
+                        <li key={key} className="flex items-start gap-2 text-sm text-zinc-800">
+                          {checkable(s.heading) && !numbered ? (
+                            <input
+                              type="checkbox"
+                              checked={!!checked[key]}
+                              onChange={(e) => setChecked((c) => ({ ...c, [key]: e.target.checked }))}
+                              className="mt-1 accent-indigo-600"
+                              aria-label={item}
+                            />
+                          ) : (
+                            <span className="mt-0.5 min-w-[1.25rem] text-xs font-bold text-indigo-600">
+                              {numbered ? `${ii + 1}.` : "•"}
+                            </span>
+                          )}
+                          <span className={checked[key] ? "text-zinc-400 line-through" : ""}>{item}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </>
+          )}
+
+          {(notes.hashtags.length > 0 || notes.mentions.length > 0) && (
+            <p className="text-xs text-zinc-500 break-words">
+              {[...notes.mentions, ...notes.hashtags].join(" ")}
+            </p>
+          )}
+
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <button type="button" onClick={saveNote} className="rounded-xl bg-indigo-600 px-3 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-indigo-700">
+              ⭐ Save
+            </button>
+            <button type="button" onClick={shareWhatsApp} className="rounded-xl bg-green-600 px-3 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-green-700">
+              WhatsApp
+            </button>
+            <button type="button" onClick={() => copy(notesToText(notes, sourceUrl), "Notes")} className="rounded-xl border border-zinc-300 px-3 py-2.5 text-xs sm:text-sm font-semibold text-zinc-800 hover:bg-zinc-50">
+              📋 Copy notes
+            </button>
+            <button type="button" onClick={downloadTxt} className="rounded-xl border border-zinc-300 px-3 py-2.5 text-xs sm:text-sm font-semibold text-zinc-800 hover:bg-zinc-50">
+              ⬇ .txt
+            </button>
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <button type="button" onClick={() => copy(caption, "Poora caption")} className="font-semibold text-indigo-700 hover:underline">
+              Poora caption copy karein
+            </button>
+            <a href={`/?url=${encodeURIComponent(sourceUrl)}`} className="font-semibold text-indigo-700 hover:underline">
+              Video bhi download karein →
+            </a>
+          </div>
+        </section>
+      )}
+
+      {saved.length > 0 && (
+        <section className="rounded-2xl sm:rounded-3xl border border-zinc-200 bg-white p-4 sm:p-6 shadow-sm space-y-3">
+          <h2 className="text-base sm:text-lg font-extrabold text-zinc-900">⭐ Meri Notes ({saved.length})</h2>
+          <p className="text-xs text-zinc-500">Ye notes sirf isi phone/browser mein save hain.</p>
+          <ul className="divide-y divide-zinc-100">
+            {saved.map((n) => (
+              <li key={n.id} className="flex items-center justify-between gap-3 py-2">
+                <button type="button" onClick={() => openSaved(n)} className="flex-1 text-left">
+                  <span className="block text-xs font-bold text-indigo-700">{kindLabel(n.notes.kind)}</span>
+                  <span className="block text-sm text-zinc-800 line-clamp-1">{n.notes.title}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteSaved(n.id)}
+                  className="text-xs text-zinc-400 hover:text-red-600"
+                  aria-label="Note hataiye"
+                >
+                  Hataiye
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {toast && (
+        <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-zinc-900 px-4 py-2 text-sm text-white shadow-lg">
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}

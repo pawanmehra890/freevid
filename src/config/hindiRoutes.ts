@@ -36,6 +36,8 @@ export const HINDI_TOOL_SLUGS = [
   "iphone-me-reel-download-kare",
   "gaane-se-ringtone-kaise-banaye",
   "freevid-link-trick",
+  "threads-video-download",
+  "safe-video-downloader-website",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -1380,6 +1382,79 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       title: "Link Mein freevid.in Likho, Video Download – Naya Shortcut",
       description: "instagram.com ki jagah freevid.in likhiye aur Reel ya YouTube video seedha download kijiye. Android par Share → FreeVid se bhi. Bina app, free.",
       canonicalPath: "/hi/freevid-link-trick/",
+    },
+  },
+
+  "threads-video-download": {
+    slug: "threads-video-download",
+    platform: "threads",
+    name: "Threads Video Download",
+    badge: "HD MP4, Bina App",
+    h1: "Threads Video Kaise Download Kare – Bina App Ke, Awaaz Ke Saath",
+    intro: "Threads par video save karne ka koi button nahi hai. Post ka link copy kijiye, yahan paste kijiye aur video awaaz ke saath MP4 mein phone mein save kijiye. iPhone aur Android dono par chalta hai.",
+    toolType: "platform-info",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["HD MP4", "MP3 Audio"],
+    instructions: [
+      "Threads app mein video wali post par Share (paper-plane) icon dabaiye aur Copy link chuniye.",
+      "Link (threads.net/... ya threads.com/...) upar paste karke Download dabaiye.",
+      "Video save kijiye. iPhone par Files → Downloads se Share → Save Video karke Photos mein laaiye.",
+    ],
+    guide: [
+      "Threads, Instagram ki company Meta ka app hai, lekin isme Instagram jaisa 'Save' bhi sirf app ke andar bookmark karta hai — video phone mein nahi aata. FreeVid public Threads post padhkar video ko awaaz ke saath MP4 file bana deta hai, jise gallery, WhatsApp ya kisi bhi app mein share kar sakte hain.",
+      "Threads ke link do tarah ke hote hain: threads.net/@username/post/… aur naya threads.com/@username/post/…. Dono chalte hain. Link copy karne ke liye post ke neeche Share icon dabaiye; agar 'Copy link' na dikhe toh '…' (teen dot) menu mein dekhiye. Computer par browser ke address bar se poora link copy kar sakte hain.",
+      "Agar ek post mein kai video ya photo hain (carousel), toh FreeVid pehla video save karta hai. Sirf photo wali post download nahi hoti. Private profile ki post bhi nahi hoti, kyunki Threads use login ke bina dikhata hi nahi — jo site Threads ya Instagram password maange, usse bachiye.",
+      "Download hua video Android mein gallery ya Downloads folder mein milta hai; iPhone par Safari use Files app ke Downloads mein rakhta hai, wahan se Share → Save Video dabaiye. Sirf awaaz chahiye toh Audio Only chun kar MP3 save kijiye. Kisi aur ka video repost karte samay creator ka naam zaroor dijiye.",
+    ],
+    faqs: [
+      { question: "Kya Threads video bina app ke download ho sakta hai?", answer: "Haan. Post ka link copy karke browser mein FreeVid par paste kijiye; koi app install nahi karna." },
+      { question: "threads.com aur threads.net link mein farak hai?", answer: "Nahi, dono same post ke link hain aur dono chalte hain." },
+      { question: "Post mein 2-3 video hain, kaunsa download hoga?", answer: "FreeVid post ka pehla video save karta hai." },
+      { question: "Private profile ki Threads video download hogi?", answer: "Nahi, sirf public post ke video download hote hain." },
+      { question: "iPhone mein Threads video Photos mein kaise laayein?", answer: "Files app → Downloads mein video kholiye, Share → Save Video dabaiye." },
+    ],
+    relatedTools: ["threads-video-tools", "instagram-reels-downloader", "x-video-tools"],
+    metadata: {
+      title: "Threads Video Kaise Download Kare – Bina App, HD | FreeVid",
+      description: "Threads post ka link copy karke video awaaz ke saath MP4 mein save karein. threads.net aur threads.com dono link chalte hain. iPhone aur Android par free.",
+      canonicalPath: "/hi/threads-video-download/",
+    },
+  },
+  "safe-video-downloader-website": {
+    slug: "safe-video-downloader-website",
+    platform: "general",
+    name: "Safe Video Downloader Website Kaise Pehchaane",
+    badge: "Virus & Scam Se Bachein",
+    h1: "Safe Video Downloader Website Kaise Pehchaane – 6 Baatein",
+    intro: "Video download karne wali bahut si websites par galat ads, fake 'Download' button aur virus wale app bhare hote hain. Ye 6 baatein dekh kar 1 minute mein pata kar sakte hain ki website safe hai ya nahi.",
+    toolType: "platform-info",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["HD MP4", "MP3 Audio"],
+    instructions: [
+      "Link paste karne se pehle neeche di gayi 6 baatein website par check kijiye.",
+      "Kisi bhi website ko apna Instagram, Facebook ya Google password mat dijiye.",
+      "Download ke baad sirf .mp4 ya .mp3 file kholiye — .apk ya .exe kabhi nahi.",
+    ],
+    guide: [
+      "1) Password kabhi nahi: video download ke liye kisi website ko aapke Instagram, Facebook ya Google account ka password nahi chahiye. Jo site 'login karke private video download karein' likhe, wo aapka account chura sakti hai. 2) File ka type dekhiye: video .mp4 aur gaana .mp3 hota hai. Agar download hui file .apk (Android app), .exe ya .zip hai, toh use mat kholiye — usme virus ho sakta hai.",
+      "3) Fake Download button se bachiye: kai sites par bade-bade hare 'Download' button ads hote hain jo dusri site par le jaate hain. Asli button aam taur par link paste karne ke baad hi aata hai. 4) Notification ki permission mat dijiye: 'Allow notifications to continue' ya 'Click Allow to verify you are not a robot' jaise popup par Allow dabane se phone par din-raat spam aata hai. Video download ke liye iski koi zaroorat nahi.",
+      "5) HTTPS aur saaf pata: address bar mein taala (🔒) aur https hona chahiye, aur website ka naam saaf likha ho. Bahut ajeeb naam ya baar-baar badalne wale domain par shak kijiye. 6) Website kya nahi kar sakti, wo bhi batati hai: imaandaar tool saaf likhta hai ki private account, Instagram Stories ya protected gaane download nahi hote. Jo site 'sab kuch download' ka daawa kare, wo aksar jhooth hoti hai.",
+      "Agar galti se notification Allow ho gaya hai toh Chrome mein us site par taala icon → Permissions → Notifications → Block kijiye, ya Settings → Site settings → Notifications se hataiye. Agar .apk install ho gaya hai toh Settings → Apps mein jaakar use uninstall kijiye. FreeVid in sab baaton ka dhyan rakhta hai: koi login nahi, koi app nahi, aur seedhi MP4 ya MP3 file — lekin ye 6 baatein har website par check karna achhi aadat hai.",
+    ],
+    faqs: [
+      { question: "Kya video download website se virus aa sakta hai?", answer: "Sirf .mp4 ya .mp3 video file se nahi. Khatra tab hai jab site aapse .apk ya .exe file install karwaye ya fake ads par click karwaye." },
+      { question: "Website notification Allow karne ko keh rahi hai, kya karein?", answer: "Block dabaiye. Video download ke liye notification ki koi zaroorat nahi hoti." },
+      { question: "Galti se notification Allow ho gaya, kaise hataun?", answer: "Chrome mein Settings → Site settings → Notifications mein us site ko Block kijiye." },
+      { question: "Kya Instagram password daalna safe hai?", answer: "Nahi. Koi bhi asli downloader password nahi maangta; ye account churane ka tarika ho sakta hai." },
+      { question: "Kaise pata karein ki download hui file asli video hai?", answer: "File ka naam .mp4 (video) ya .mp3 (audio) par khatam hona chahiye aur gallery ya music player mein chalni chahiye." },
+    ],
+    relatedTools: ["instagram-reels-downloader", "youtube-downloader", "facebook-video-tools"],
+    metadata: {
+      title: "Safe Video Downloader Website Kaise Pehchaane – 6 Baatein",
+      description: "Video download site safe hai ya nahi, 1 minute mein pehchaniye: password, .apk file, fake button aur notification scam se kaise bachein. Hindi guide.",
+      canonicalPath: "/hi/safe-video-downloader-website/",
     },
   },
 };
