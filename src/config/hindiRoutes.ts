@@ -393,9 +393,9 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
     ],
     relatedTools: ["youtube-tag-extractor", "youtube-thumbnail-downloader"],
     metadata: {
-      title: "YouTube ट्रांसक्रिप्ट डाउनलोडर - Video to Text & SRT फ्री | FreeVid हिंदी",
+      title: "YouTube Video Ka Script Nikale – Hindi Transcript Free | FreeVid",
       description:
-        "किसी भी YouTube वीडियो का पूरा Transcript और Subtitles 1 क्लिक में निकालें — कॉपी करें या .TXT और .SRT में डाउनलोड करें।",
+        "YouTube video se script ya text nikaalein: Hindi aur English transcript 1 click mein copy karein ya .TXT/.SRT download karein. Free, bina login.",
       canonicalPath: "/hi/youtube-transcript/",
     },
   },

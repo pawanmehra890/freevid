@@ -62,6 +62,8 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
       "Shorts are vertical videos up to 3 minutes long. FreeVid keeps the original 9:16 shape, so the saved file fits a phone screen and can be posted as a Reel or WhatsApp status without cropping.",
       "Shorts links look like youtube.com/shorts/VIDEO_ID. You can paste them as they are; FreeVid also accepts youtu.be links and links copied from the Share sheet.",
       "Most Shorts are 1080×1920. If the creator uploaded a smaller size, you get the best size available. Only public Shorts can be saved, and music in Shorts may be copyrighted — keep downloads for personal use.",
+      "Want a Short as your WhatsApp status? Save it as MP4 here, then post it from your gallery. Most Shorts are under 60 seconds, so they fit in a single status without trimming. To keep just a song or dialogue, choose Audio Only to get an MP3, which you can also turn into a ringtone with the FreeVid Ringtone Maker.",
+      "Shortcut: replace youtube.com with freevid.in in any Shorts link (youtube.com/shorts/abc → freevid.in/shorts/abc) and FreeVid opens with the link already filled in. On Android you can also install FreeVid as an app and use Share → FreeVid from the YouTube app.",
     ],
     faqs: [
       { question: "Does the Short download with sound?", answer: "Yes. The audio track is merged into the MP4, so it plays with sound in your gallery." },
@@ -72,8 +74,8 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     ],
     relatedTools: ["youtube-downloader", "youtube-to-mp3", "instagram-reels-downloader"],
     metadata: {
-      title: "YouTube Shorts Downloader – Save Shorts HD With Sound | FreeVid",
-      description: "Download public YouTube Shorts as vertical HD MP4 with sound, or as MP3. Free, no app, works on iPhone, Android and PC.",
+      title: "YouTube Shorts Download Free HD 1080p – Video & MP3 | FreeVid",
+      description: "Download YouTube Shorts free in HD 1080p with sound, or save the audio as MP3. Perfect for WhatsApp status. No app, no login — iPhone, Android, PC.",
       canonicalPath: "/youtube-shorts-downloader/",
     },
   },
@@ -108,8 +110,8 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     ],
     relatedTools: ["youtube-downloader", "instagram-reels-audio-downloader", "spotify-downloader"],
     metadata: {
-      title: "YouTube to MP3 Converter – Free MP3 Download | FreeVid",
-      description: "Convert public YouTube videos and Shorts to MP3 audio in your browser. Free, no sign-up, works on mobile and desktop.",
+      title: "YouTube to MP3 320kbps Converter – Free & Fast | FreeVid",
+      description: "Convert YouTube videos and Shorts to MP3 (128–320kbps) free. Paste the link and get the audio in seconds. No sign-up, works on mobile and PC.",
       canonicalPath: "/youtube-to-mp3/",
     },
   },
@@ -144,8 +146,8 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
     ],
     relatedTools: ["instagram-reels-downloader", "instagram-reels-audio-downloader", "facebook-video-tools"],
     metadata: {
-      title: "Instagram Video Downloader – Save Reels & Videos MP4 | FreeVid",
-      description: "Download videos from public Instagram posts and Reels as MP4 with sound. No login or app needed. Works on iPhone, Android and PC.",
+      title: "Instagram Video Download MP4 Free – HD With Sound | FreeVid",
+      description: "Instagram to MP4 in one click: download public Reels and video posts in HD with sound. Free, no login or app. Works on iPhone, Android and PC.",
       canonicalPath: "/instagram-downloader/",
     },
   },
