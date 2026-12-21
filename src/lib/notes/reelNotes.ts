@@ -248,3 +248,89 @@ export function notesToText(notes: ReelNotes, sourceUrl?: string) {
   out.push("", "Notes banaye: freevid.in/reel-notes");
   return out.join("\n");
 }
+
+// ---------- Recipe scaling ("Kitne logon ke liye?") ----------
+
+const UNICODE_FRACTIONS: Record<string, number> = { "½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 0.125 };
+
+// A quantity: "1", "1.5", "1/2", "1 1/2", "½", "1½", optionally a range "300-350" / "1–2".
+const QTY_RE =
+  /(\d+\s+\d+\/\d+|\d+[½¼¾⅓⅔⅛]|\d+(?:\.\d+)?\/\d+|\d+(?:\.\d+)?|[½¼¾⅓⅔⅛])(\s*[-–]\s*(\d+(?:\.\d+)?(?:\/\d+)?|[½¼¾⅓⅔⅛]))?/g;
+
+// Numbers that are not amounts: times, temperatures, steps, percentages.
+const NOT_AMOUNT_AFTER_RE = /^\s*(?:sec|secs|second|seconds|min|mins|minute|minutes|hr|hrs|hour|hours|°|degree|degrees|%|st\b|nd\b|rd\b|th\b|सेकंड|मिनट|घंटे)/i;
+
+function parseQty(token: string): number | null {
+  const t = token.trim();
+  if (UNICODE_FRACTIONS[t] !== undefined) return UNICODE_FRACTIONS[t];
+  const mixedUni = t.match(/^(\d+)([½¼¾⅓⅔⅛])$/);
+  if (mixedUni) return Number(mixedUni[1]) + UNICODE_FRACTIONS[mixedUni[2]];
+  const mixed = t.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+  if (mixed) return Number(mixed[1]) + Number(mixed[2]) / Number(mixed[3]);
+  const frac = t.match(/^(\d+(?:\.\d+)?)\/(\d+)$/);
+  if (frac) return Number(frac[2]) ? Number(frac[1]) / Number(frac[2]) : null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
+export function formatQty(value: number): string {
+  if (value >= 10) return String(Math.round(value));
+  const whole = Math.floor(value);
+  const rest = value - whole;
+  const nice: [number, string][] = [
+    [0, ""], [0.125, "⅛"], [0.25, "¼"], [1 / 3, "⅓"], [0.5, "½"], [2 / 3, "⅔"], [0.75, "¾"], [1, ""],
+  ];
+  let best = nice[0];
+  for (const n of nice) if (Math.abs(rest - n[0]) < Math.abs(rest - best[0])) best = n;
+  if (Math.abs(rest - best[0]) <= 0.03) {
+    const w = best[0] === 1 ? whole + 1 : whole;
+    if (!best[1]) return String(w);
+    return w === 0 ? best[1] : `${w}${best[1]}`;
+  }
+  return String(Math.round(value * 10) / 10);
+}
+
+// A measured amount has a unit after it; a bare number counts things (eggs, aloo) and must stay whole.
+const UNIT_AFTER_RE =
+  /^\s*(?:x\b|g\b|gm\b|gms\b|grams?\b|kg\b|kgs\b|mg\b|ml\b|l\b|ltr\b|litres?\b|liters?\b|tsp\b|tbsp\b|tbs\b|teaspoons?\b|tablespoons?\b|cups?\b|oz\b|ounces?\b|lbs?\b|pinch(?:es)?\b|inch(?:es)?\b|cm\b|कप|चम्मच|ग्राम|किलो|लीटर|मिली)/i;
+
+// Multiply every amount in one ingredient line. Lines with no amount ("Salt", "Namak swaad anusaar") stay as they are.
+export function scaleIngredient(text: string, factor: number): string {
+  if (factor === 1) return text;
+  return text.replace(QTY_RE, (match, a: string, rangePart: string | undefined, b: string | undefined, offset: number, whole: string) => {
+    const after = whole.slice(offset + match.length);
+    if (NOT_AMOUNT_AFTER_RE.test(after)) return match;
+    // "1x" / "2x" multipliers written before the unit are amounts too.
+    const qa = parseQty(a);
+    if (qa === null) return match;
+    const counted = !UNIT_AFTER_RE.test(after);
+    const fmt = (q: number) => {
+      const v = q * factor;
+      return counted && q >= 1 ? String(Math.max(1, Math.round(v))) : formatQty(v);
+    };
+    const first = fmt(qa);
+    if (rangePart && b !== undefined) {
+      const qb = parseQty(b);
+      if (qb === null) return match;
+      return `${first}-${fmt(qb)}`;
+    }
+    return first;
+  });
+}
+
+const METHOD_HEADING_RE = /method|step|विधि|instructions?|directions?/i;
+
+// A copy of the notes with ingredient amounts scaled (method steps are left alone).
+export function scaleNotes(notes: ReelNotes, factor: number): ReelNotes {
+  if (factor === 1 || notes.kind !== "recipe") return notes;
+  return {
+    ...notes,
+    sections: notes.sections.map((s) =>
+      METHOD_HEADING_RE.test(s.heading) ? s : { ...s, items: s.items.map((i) => scaleIngredient(i, factor)) }
+    ),
+  };
+}
+
+export function isMethodHeading(heading: string) {
+  return METHOD_HEADING_RE.test(heading);
+}

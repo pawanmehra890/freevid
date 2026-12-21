@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { buildReelNotes, kindLabel, notesToText, type ReelNotes } from "@/lib/notes/reelNotes";
+import { buildReelNotes, kindLabel, notesToText, scaleNotes, isMethodHeading, type ReelNotes } from "@/lib/notes/reelNotes";
 
 const STORAGE_KEY = "freevid_reel_notes_v1";
 const MAX_SAVED = 100;
@@ -58,6 +58,7 @@ export default function ReelNotesClient() {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [toast, setToast] = useState<string | null>(null);
   const [saved, setSaved] = useState<SavedNote[]>([]);
+  const [factor, setFactor] = useState(1);
 
   useEffect(() => {
     setSaved(loadSaved());
@@ -88,6 +89,7 @@ export default function ReelNotesClient() {
     setError(null);
     setNotes(null);
     setChecked({});
+    setFactor(1);
     try {
       const resp = await fetch(`/api/reel-notes/?url=${encodeURIComponent(url)}`);
       const data = (await resp.json().catch(() => ({}))) as ApiResult;
@@ -117,7 +119,7 @@ export default function ReelNotesClient() {
 
   function shareWhatsApp() {
     if (!notes) return;
-    const text = notesToText(notes, sourceUrl);
+    const text = notesToText(scaleNotes(notes, factor), sourceUrl);
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   }
 
@@ -139,7 +141,7 @@ export default function ReelNotesClient() {
 
   function downloadTxt() {
     if (!notes) return;
-    const blob = new Blob([notesToText(notes, sourceUrl)], { type: "text/plain;charset=utf-8" });
+    const blob = new Blob([notesToText(scaleNotes(notes, factor), sourceUrl)], { type: "text/plain;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `${notes.title.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 50) || "reel-notes"}.txt`;
@@ -150,6 +152,7 @@ export default function ReelNotesClient() {
   }
 
   function openSaved(n: SavedNote) {
+    setFactor(1);
     setNotes(n.notes);
     setCaption(n.caption);
     setSourceUrl(n.url);
@@ -166,7 +169,26 @@ export default function ReelNotesClient() {
     setSaved(next);
   }
 
+  const view = notes ? scaleNotes(notes, factor) : null;
   const isEmpty = notes && notes.sections.length === 0 && notes.intro.length === 0;
+
+  function shareShoppingList() {
+    if (!view) return;
+    const lines: string[] = [];
+    view.sections.forEach((s, si) => {
+      if (isMethodHeading(s.heading)) return;
+      const left = s.items.filter((_, ii) => !checked[`${si}-${ii}`]);
+      if (left.length === 0) return;
+      lines.push("", `*${s.heading}*`, ...left.map((i) => `☐ ${i}`));
+    });
+    if (lines.length === 0) {
+      setToast("Saara saaman tick ho chuka hai ✅");
+      return;
+    }
+    const head = `🛒 Shopping list: ${view.title}${factor !== 1 ? ` (${factor}× quantity)` : ""}`;
+    const text = [head, ...lines, "", "List banayi: freevid.in/reel-notes"].join("\n");
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  }
   const checkable = (heading: string) => !(notes?.kind === "recipe" && /method|step|विधि/i.test(heading));
 
   return (
@@ -231,7 +253,34 @@ export default function ReelNotesClient() {
                   ))}
                 </div>
               )}
-              {notes.sections.map((s, si) => (
+              {notes.kind === "recipe" && (
+                <div className="space-y-2 rounded-xl bg-indigo-50/60 p-3">
+                  <p className="text-xs font-bold text-indigo-900">
+                    🍽️ Kitna banana hai? Saaman ki quantity apne aap badal jayegi
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {[0.5, 1, 2, 3, 4].map((f) => (
+                      <button
+                        key={f}
+                        type="button"
+                        onClick={() => setFactor(f)}
+                        className={`rounded-full px-3 py-1.5 text-xs font-bold ${
+                          factor === f ? "bg-indigo-600 text-white" : "bg-white text-indigo-700 border border-indigo-200"
+                        }`}
+                      >
+                        {f === 0.5 ? "½×" : `${f}×`}
+                        {f === 1 ? " (Reel jitna)" : ""}
+                      </button>
+                    ))}
+                  </div>
+                  {factor !== 1 && (
+                    <p className="text-[11px] text-indigo-800">
+                      Namak, mirch aur masale swaad anusaar thoda kam-zyada kar lijiye — ye seedha guna nahi hote.
+                    </p>
+                  )}
+                </div>
+              )}
+              {view!.sections.map((s, si) => (
                 <div key={si} className="space-y-2">
                   <h3 className="text-sm font-bold uppercase tracking-wide text-zinc-900">{s.heading}</h3>
                   <ul className="space-y-1.5">
@@ -276,7 +325,7 @@ export default function ReelNotesClient() {
             <button type="button" onClick={shareWhatsApp} className="rounded-xl bg-green-600 px-3 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-green-700">
               WhatsApp
             </button>
-            <button type="button" onClick={() => copy(notesToText(notes, sourceUrl), "Notes")} className="rounded-xl border border-zinc-300 px-3 py-2.5 text-xs sm:text-sm font-semibold text-zinc-800 hover:bg-zinc-50">
+            <button type="button" onClick={() => copy(notesToText(scaleNotes(notes, factor), sourceUrl), "Notes")} className="rounded-xl border border-zinc-300 px-3 py-2.5 text-xs sm:text-sm font-semibold text-zinc-800 hover:bg-zinc-50">
               📋 Copy notes
             </button>
             <button type="button" onClick={downloadTxt} className="rounded-xl border border-zinc-300 px-3 py-2.5 text-xs sm:text-sm font-semibold text-zinc-800 hover:bg-zinc-50">
@@ -284,6 +333,11 @@ export default function ReelNotesClient() {
             </button>
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            {notes.kind === "recipe" && (
+              <button type="button" onClick={shareShoppingList} className="font-semibold text-green-700 hover:underline">
+                🛒 Bacha saaman WhatsApp karein
+              </button>
+            )}
             <button type="button" onClick={() => copy(caption, "Poora caption")} className="font-semibold text-indigo-700 hover:underline">
               Poora caption copy karein
             </button>

@@ -38,6 +38,8 @@ export const HINDI_TOOL_SLUGS = [
   "freevid-link-trick",
   "threads-video-download",
   "safe-video-downloader-website",
+  "youtube-shorts-mp3",
+  "reel-repost-kaise-kare",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -1455,6 +1457,79 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       title: "Safe Video Downloader Website Kaise Pehchaane – 6 Baatein",
       description: "Video download site safe hai ya nahi, 1 minute mein pehchaniye: password, .apk file, fake button aur notification scam se kaise bachein. Hindi guide.",
       canonicalPath: "/hi/safe-video-downloader-website/",
+    },
+  },
+
+  "youtube-shorts-mp3": {
+    slug: "youtube-shorts-mp3",
+    platform: "youtube",
+    name: "YouTube Shorts To MP3",
+    badge: "Shorts Ka Gaana MP3",
+    h1: "YouTube Shorts Ka Gaana MP3 Mein Kaise Download Kare – Free",
+    intro: "Kisi Short ka gaana, dialogue ya background music pasand aaya? Short ka link paste kijiye, Audio Only chuniye aur awaaz MP3 mein phone mein save kijiye. Bina app, bina login.",
+    toolType: "audio",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["MP3 Audio", "M4A Audio"],
+    instructions: [
+      "YouTube app mein Short par Share → Copy link dabaiye (link youtube.com/shorts/... jaisa hoga).",
+      "Link upar paste kijiye aur format mein Audio Only (MP3) chuniye.",
+      "Download dabaiye — MP3 Android ke Downloads folder mein aur iPhone par Files → Downloads mein milega.",
+    ],
+    guide: [
+      "YouTube Shorts mein aksar trending gaane, dialogue ya motivational audio hota hai jo sirf 15–60 second ka hota hai. FreeVid Short ki awaaz ko seedha MP3 file bana deta hai — video download karke baad mein converter dhoondhne ki zaroorat nahi. Shorts ka link, normal YouTube link aur youtu.be wala chhota link, teeno chalte hain.",
+      "Shortcut bhi hai: Short ke link mein youtube.com ki jagah freevid.in likh dijiye — youtube.com/shorts/abc ban jaata hai freevid.in/shorts/abc — aur FreeVid link ke saath khul jaata hai. Wahan Audio Only chun kar MP3 le sakte hain.",
+      "Short ka MP3 utna hi lamba hota hai jitna Short hai, aur usme gaane ke saath creator ki awaaz ya effects bhi ho sakte hain. Poora gaana chahiye toh Short ke neeche gaane ka naam dekhiye (YouTube aksar 'Original audio' ya gaane ka naam dikhata hai) aur poora gaana YouTube Music ya kisi music app mein sunein.",
+      "MP3 ko ringtone banana ho toh FreeVid ka Ringtone Maker use kijiye: MP3 chuniye, pasand ka 20–30 second ka hissa select kijiye aur ringtone download kijiye. Shorts ke zyadatar gaane copyright wale hote hain — MP3 apne sunne ke liye rakhiye, dobara upload mat kijiye.",
+    ],
+    faqs: [
+      { question: "Kya Short ka sirf gaana download ho sakta hai?", answer: "Haan. Link paste karke Audio Only (MP3) chuniye — sirf awaaz save hogi, video nahi." },
+      { question: "MP3 mein creator ki awaaz bhi aa rahi hai?", answer: "MP3 mein wahi awaaz hoti hai jo Short mein hai. Sirf gaana chahiye toh gaane ka naam dekh kar music app mein poora gaana sunein." },
+      { question: "Shorts MP3 ki quality kaisi hoti hai?", answer: "Utni hi jitni YouTube par hai, aam taur par 128–160kbps. 320kbps chunne se quality badhti nahi, bas kam nahi hoti." },
+      { question: "Short ke gaane se ringtone kaise banayein?", answer: "MP3 download karke FreeVid Ringtone Maker mein kholiye aur 20–30 second ka hissa chun kar ringtone download kijiye." },
+      { question: "Kya YouTube Shorts MP3 download karna free hai?", answer: "Haan, FreeVid bilkul free hai, koi app ya login nahi chahiye." },
+    ],
+    relatedTools: ["youtube-to-mp3", "youtube-shorts-downloader", "youtube-downloader"],
+    metadata: {
+      title: "YouTube Shorts Ka Gaana MP3 Mein Download Kare – Free | FreeVid",
+      description: "YouTube Short ka gaana ya dialogue MP3 mein save karein. Link paste kijiye, Audio Only chuniye. Bina app, free. Ringtone banane ka tarika bhi.",
+      canonicalPath: "/hi/youtube-shorts-mp3/",
+    },
+  },
+  "reel-repost-kaise-kare": {
+    slug: "reel-repost-kaise-kare",
+    platform: "instagram",
+    name: "Reel Repost Kaise Kare",
+    badge: "Credit Ke Saath, Sahi Tarika",
+    h1: "Instagram Reel Repost Kaise Kare – Credit Ke Saath Sahi Tarika",
+    intro: "Kisi ki Reel apne account par share karni hai? Instagram ka apna Repost/Remix option sabse safe hai. Download karke post karna ho toh creator ka credit dena aur copyright ka dhyan rakhna zaroori hai.",
+    toolType: "platform-info",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["HD MP4", "MP3 Audio"],
+    instructions: [
+      "Sabse safe: Reel par Share (paper-plane) dabaiye aur 'Add to story' ya Repost option chuniye — credit apne aap lagta hai.",
+      "Feed par daalna ho toh creator se DM karke permission lijiye.",
+      "Permission mile toh Reel ka link yahan paste karke video download kijiye aur caption mein @creator ka credit dijiye.",
+    ],
+    guide: [
+      "Instagram par kisi ki Reel share karne ke 3 tarike hain. Pehla: Story mein share — Reel par Share icon dabakar 'Add to story', jisme creator ka naam apne aap dikhta hai. Doosra: Repost — Instagram ka Repost option (jahan dikhe) Reel ko aapke profile ke Reposts tab mein dikhata hai, original creator ke naam ke saath. Teesra: Remix — Reel ke '…' menu mein Remix se aap apna reaction ya video saath jod sakte hain. In teeno mein copyright ka koi khatra nahi, kyunki video creator ka hi rehta hai.",
+      "Agar aap Reel download karke apni nayi post banana chahte hain (jaise apne business page par), toh pehle creator se DM karke poochiye. Permission mile toh caption ki pehli line mein credit dijiye, jaise 'Video: @creatorname (permission se share)', aur video par unka naam ya watermark mat hataiye. Bina permission kisi ka video apna bana kar daalne par Instagram copyright report par post hata sakta hai aur baar-baar hone par account par restriction lag sakti hai.",
+      "Credit sirf hashtag ya 'credit to owner' likhne se poora nahi hota — Instagram copyright ke maamle mein permission dekhta hai, credit nahi. Isliye 'No copyright intended' jaisi lines kaam nahi aati. Sabse achha tarika hamesha Instagram ka apna Share, Repost ya Remix hai.",
+      "Permission ke baad video download karne ke liye Reel par Share → Copy link karke FreeVid par paste kijiye; video HD MP4 mein awaaz ke saath save hoga. Reel mein laga gaana Instagram ki music library se ho toh repost karte waqt wahi gaana Instagram ke 'Use audio' se lagaiye, taaki aapki post mute na ho.",
+    ],
+    faqs: [
+      { question: "Kya credit dekar kisi ki bhi Reel repost kar sakte hain?", answer: "Credit dena achha hai, lekin copyright ke liye permission zaroori hai. Bina permission Instagram post hata sakta hai." },
+      { question: "Instagram mein Repost option kahan hai?", answer: "Reel par Share (paper-plane) icon dabane par Repost dikhta hai, jahan ye feature uplabdh hai. Na dikhe toh 'Add to story' use kijiye." },
+      { question: "Repost karne par post mute kyun ho jaati hai?", answer: "Agar Reel ka gaana copyright wala hai toh Instagram use mute kar sakta hai. Gaana Instagram ke 'Use audio' se lagaiye." },
+      { question: "'No copyright intended' likhne se kuch hota hai?", answer: "Nahi. Ye line copyright se nahi bachati; permission ya Instagram ka Share/Remix hi sahi tarika hai." },
+      { question: "Permission ke baad Reel download kaise karein?", answer: "Reel ka link copy karke FreeVid par paste kijiye aur HD MP4 download kijiye." },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-downloader", "instagram-reels-audio-downloader"],
+    metadata: {
+      title: "Instagram Reel Repost Kaise Kare – Credit Ke Saath Sahi Tarika",
+      description: "Kisi ki Reel Story, Repost ya Remix se share kijiye, ya permission lekar credit ke saath post kijiye. Copyright aur mute hone se kaise bachein — Hindi guide.",
+      canonicalPath: "/hi/reel-repost-kaise-kare/",
     },
   },
 };

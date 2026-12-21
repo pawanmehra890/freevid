@@ -6,7 +6,7 @@ import ReelNotesClient from "@/components/tools/ReelNotesClient";
 
 const TITLE = "Reel Ko Notes Banaiye – Recipe, Workout, Tips Save Karein | FreeVid";
 const DESCRIPTION =
-  "Instagram Reel ya YouTube Short ka link daaliye aur uski recipe, workout ya tips saaf list mein paaiye. Caption copy, WhatsApp share aur Meri Notes mein save. Free.";
+  "Reel ka link daaliye aur recipe, workout ya tips saaf list mein paaiye. Recipe 2× ya 4× karein, shopping list WhatsApp par bhejein, caption copy karein. Free.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -27,6 +27,16 @@ const FAQS = [
     question: "Reel Notes kaise kaam karta hai?",
     answer:
       "Aap Reel ka link daalte hain, FreeVid us Reel ka caption padhta hai aur usme se recipe ki saamagri aur steps, workout ki exercise list ya tips ke points alag karke saaf list bana deta hai.",
+  },
+  {
+    question: "Recipe zyada logon ke liye kaise banayein?",
+    answer:
+      "Recipe Reel ke notes mein '½×, 2×, 3×, 4×' button dabaiye. Saaman ki quantity apne aap badal jaati hai — jaise 300g paneer 2× par 600g. Ande ya aloo jaisi ginti wali cheezein poori sankhya mein rehti hain. Namak aur masale swaad anusaar adjust kijiye.",
+  },
+  {
+    question: "Shopping list WhatsApp par kaise bhejein?",
+    answer:
+      "Jo saaman ghar mein hai us par tick lagaiye, phir 'Bacha saaman WhatsApp karein' dabaiye — sirf bacha hua saaman list ban kar WhatsApp par chala jaata hai.",
   },
   {
     question: "Kya Instagram Reel ka caption copy ho sakta hai?",
@@ -89,8 +99,8 @@ export default function ReelNotesPage() {
           </h1>
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-zinc-600">
             Reel save karke bhool jaate hain? Link paste kijiye — recipe ki saamagri aur steps, workout ki list ya tips
-            ke points saaf-saaf mil jayenge. Tick karke shopping list banaiye, WhatsApp par bhejiye ya Meri Notes mein
-            rakhiye.
+            ke points saaf-saaf mil jayenge. Recipe ko 2× ya 4× logon ke liye badaliye, tick karke shopping list
+            banaiye, WhatsApp par bhejiye ya Meri Notes mein rakhiye.
           </p>
         </header>
 
