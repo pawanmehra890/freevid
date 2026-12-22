@@ -304,6 +304,7 @@ function getWhisperModel() {
     process.env.WHISPER_MODEL || "",
     path.join(__dirname, "models", "ggml-large-v3-turbo-q5_0.bin"),
     path.join(__dirname, "models", "ggml-large-v3-turbo.bin"),
+    path.join(__dirname, "models", "ggml-small-q5_1.bin"),
     path.join(__dirname, "models", "ggml-small.bin"),
   ];
   for (const p of candidates) {
@@ -373,7 +374,7 @@ app.get("/audio-notes", authMiddleware, async (req, res) => {
     const outBase = path.join(work, "out");
     await execFileAsync(
       whisper,
-      ["-m", model, "-f", wav, "-l", "auto", "-otxt", "-of", outBase, "-np", "-t", String(Math.max(2, os.cpus().length - 2))],
+      ["-m", model, "-f", wav, "-l", "auto", "-otxt", "-of", outBase, "-np", "-t", String(Number(process.env.WHISPER_THREADS) || Math.max(2, Math.min(8, os.cpus().length - 2)))],
       { timeout: 150000, maxBuffer: 20 * 1024 * 1024 }
     );
     const text = fs.existsSync(outBase + ".txt") ? fs.readFileSync(outBase + ".txt", "utf8") : "";
