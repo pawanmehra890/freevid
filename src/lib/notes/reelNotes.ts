@@ -318,7 +318,7 @@ export function scaleIngredient(text: string, factor: number): string {
   });
 }
 
-const METHOD_HEADING_RE = /method|step|विधि|instructions?|directions?/i;
+const METHOD_HEADING_RE = /method|step|विधि|instructions?|directions?|bola gaya/i;
 
 // A copy of the notes with ingredient amounts scaled (method steps are left alone).
 export function scaleNotes(notes: ReelNotes, factor: number): ReelNotes {
@@ -333,4 +333,45 @@ export function scaleNotes(notes: ReelNotes, factor: number): ReelNotes {
 
 export function isMethodHeading(heading: string) {
   return METHOD_HEADING_RE.test(heading);
+}
+
+// ---------------------------------------------------------------------------
+// Spoken notes: add what was said in the Reel (speech-to-text) as its own section.
+// ---------------------------------------------------------------------------
+export const SPOKEN_HEADING = "🎙️ Reel mein bola gaya";
+
+const RECIPE_WORDS_RE =
+  /(chammach|chamach|katori|cup|tablespoon|teaspoon|tbsp|tsp|namak|haldi|mirch|masala|tel|ghee|pyaz|tamatar|aata|maida|recipe|चम्मच|कटोरी|नमक|हल्दी|मिर्च|मसाला|तेल|घी|प्याज|टमाटर|आटा|मैदा|रेसिपी)/i;
+
+export function spokenLines(transcript: string): string[] {
+  const parts = (transcript || "")
+    .replace(/\r\n?/g, "\n")
+    .split(/\n+|(?<=[।?!.])\s+/)
+    .map((l) => l.replace(/\s+/g, " ").trim())
+    .filter((l) => l.length >= 3 && /[\p{L}\p{N}]/u.test(l) && !/^[\[(].*[\])]$/.test(l));
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const l of parts) {
+    const k = l.toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(l);
+    if (out.length >= 60) break;
+  }
+  return out;
+}
+
+export function mergeSpokenNotes(
+  base: ReelNotes | null,
+  transcript: string,
+  meta: { title?: string } = {}
+): ReelNotes {
+  const lines = spokenLines(transcript);
+  const notes: ReelNotes =
+    base ?? { kind: "notes", title: meta.title || "Reel ke notes", intro: [], sections: [], hashtags: [], mentions: [], links: [] };
+  const sections = notes.sections.filter((s) => s.heading !== SPOKEN_HEADING);
+  if (lines.length) sections.push({ heading: SPOKEN_HEADING, items: lines });
+  const wasEmpty = notes.sections.length === 0 && notes.intro.length === 0;
+  const kind: NoteKind = wasEmpty && notes.kind === "notes" && RECIPE_WORDS_RE.test(transcript) ? "recipe" : notes.kind;
+  return { ...notes, kind, sections };
 }

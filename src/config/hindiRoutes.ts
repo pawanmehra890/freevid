@@ -13,7 +13,6 @@ export const HINDI_TOOL_SLUGS = [
   "instagram-reels-audio-downloader",
   "instagram-downloader",
   "pinterest-video-tools",
-  "spotify-downloader",
   "instagram-reel-kaise-download-kare",
   "dusre-ki-reel-kaise-download-kare",
   "reel-ka-gaana-kaise-nikale",
@@ -40,6 +39,8 @@ export const HINDI_TOOL_SLUGS = [
   "safe-video-downloader-website",
   "youtube-shorts-mp3",
   "reel-repost-kaise-kare",
+  "instagram-saved-reels-kaise-dekhe",
+  "reel-se-recipe-kaise-save-kare",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -163,7 +164,7 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       { question: "320kbps से क्वालिटी बढ़ जाती है?", answer: "नहीं, बस कन्वर्ट करते समय नुकसान नहीं होता। ओरिजिनल YouTube ऑडियो से बेहतर आवाज़ नहीं बन सकती।" },
       { question: "MP3 फ़ोन में कहाँ मिलेगा?", answer: "Android में Downloads फ़ोल्डर में, iPhone पर Files → Downloads में।" },
     ],
-    relatedTools: ["youtube-downloader", "spotify-downloader", "instagram-reels-audio-downloader"],
+    relatedTools: ["youtube-downloader", "youtube-to-mp3", "instagram-reels-audio-downloader"],
     metadata: {
       title: "YouTube से MP3 डाउनलोड (320kbps ऑडियो कन्वर्टर) | FreeVid हिंदी",
       description:
@@ -432,7 +433,7 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       { question: "MP3 ख़ाली क्यों आया?", answer: "Instagram ने उस Reel का म्यूज़िक आपके देश में म्यूट किया होगा।" },
       { question: "रिंगटोन कैसे बनाएँ?", answer: "MP3 को 20–30 सेकंड का करके Android की रिंगटोन सेटिंग में लगाएँ; iPhone पर GarageBand चाहिए।" },
     ],
-    relatedTools: ["instagram-reels-downloader", "spotify-downloader", "youtube-to-mp3"],
+    relatedTools: ["instagram-reels-downloader", "instagram-reels-audio-downloader", "youtube-to-mp3"],
     metadata: {
       title: "Reel का गाना कैसे निकालें (Instagram Reels Audio MP3 Download) | FreeVid हिंदी",
       description:
@@ -522,45 +523,6 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
     },
   },
 
-  "spotify-downloader": {
-    slug: "spotify-downloader",
-    platform: "spotify",
-    name: "Spotify गाना MP3 डाउनलोडर हिंदी",
-    badge: "320kbps MP3",
-    h1: "Spotify गाने 320kbps MP3 में डाउनलोड कैसे करें",
-    intro:
-      "Spotify ट्रैक लिंक से कवर आर्ट और 320kbps MP3 ऑडियो सीधे अपने फोन या कंप्यूटर में फ्री डाउनलोड करें।",
-    toolType: "audio",
-    capability: "authorized_source_only",
-    inputModes: ["authorized_direct_url"],
-    outputFormats: ["320kbps MP3", "Cover Art"],
-    instructions: [
-      "Spotify पर गाने का Share → Copy Link दबाएं।",
-      "FreeVid में लिंक पेस्ट करें और Download पर क्लिक करें।",
-      "MP3 ऑडियो सीधे अपने डिवाइस में सेव करें।",
-    ],
-    guide: [
-      "Spotify के गाने सुरक्षित (protected) होते हैं और सीधे डाउनलोड नहीं होते। FreeVid आपके Spotify लिंक से गाने का नाम और सिंगर पढ़ता है और वही गाना किसी पब्लिक सोर्स से ढूँढकर MP3 बनाता है। इसलिए कभी-कभी म्यूज़िक वीडियो या लाइव जैसा थोड़ा अलग वर्ज़न मिल सकता है।",
-      "एक बार में एक ट्रैक का लिंक पेस्ट करें (open.spotify.com/track/... या spotify.link/...)। प्लेलिस्ट, एल्बम और पॉडकास्ट लिंक अभी सपोर्ट नहीं हैं।",
-      "अगर Spotify Premium है, तो Spotify ऐप का ऑफ़लाइन डाउनलोड सबसे साफ़ और सही वर्ज़न देता है। MP3 अपने सुनने के लिए रखें; कॉपीराइट वाले गाने बिना इजाज़त शेयर करना कई देशों में मना है।",
-    ],
-    faqs: [
-      {
-        question: "क्या Spotify गाने डाउनलोड करने के लिए Premium चाहिए?",
-        answer: "नहीं, यह ब्राउज़र में बिना किसी अकाउंट या Premium के काम करता है।",
-      },
-      { question: "क्या यह सीधे Spotify से डाउनलोड करता है?", answer: "नहीं, Spotify लिंक से गाने का नाम लेकर पब्लिक सोर्स से वही गाना ढूँढता है।" },
-      { question: "प्लेलिस्ट डाउनलोड होगी?", answer: "अभी नहीं, सिर्फ़ सिंगल ट्रैक लिंक चलते हैं।" },
-      { question: "गाना थोड़ा अलग क्यों है?", answer: "कभी-कभी सबसे मिलता-जुलता वर्ज़न म्यूज़िक वीडियो या लाइव वाला होता है। सेव करने से पहले टाइटल देख लें।" },
-    ],
-    relatedTools: ["youtube-to-mp3", "instagram-reels-audio-downloader", "youtube-downloader"],
-    metadata: {
-      title: "Spotify गाना MP3 डाउनलोडर (320kbps फ्री) | FreeVid हिंदी",
-      description:
-        "Spotify के पब्लिक गाने 320kbps MP3 ऑडियो में सीधे अपने मोबाइल और कंप्यूटर पर फ्री डाउनलोड करें।",
-      canonicalPath: "/hi/spotify-downloader/",
-    },
-  },
 
   "instagram-reel-kaise-download-kare": {
     slug: "instagram-reel-kaise-download-kare",
@@ -709,7 +671,7 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       { question: "Poora gaana milega?", answer: "Nahi, sirf Reel wala hissa. Poore gaane ke liye audio naam par tap karke title dekhiye." },
       { question: "MP3 khaali kyun aaya?", answer: "Instagram ne Reel ka music aapke desh mein mute kiya hoga." },
     ],
-    relatedTools: ["instagram-reels-audio-downloader", "youtube-to-mp3", "spotify-downloader"],
+    relatedTools: ["instagram-reels-audio-downloader", "youtube-to-mp3", "youtube-shorts-downloader"],
     metadata: {
       title: "Instagram Reel Audio MP3 Download – 320kbps Free Online | FreeVid",
       description:
@@ -1003,13 +965,13 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
     ],
     guide: [
       "Video download karne ki website ka matlab hai aisa online tool jo browser mein hi chalta hai, jisme koi app install nahi karna padta. Iska sabse bada fayda ye hai ki phone ki storage aur permissions bachti hain: bahut si 'video downloader' apps contacts, files aur notifications ki permission maangti hain aur screen par ads bhar deti hain. Website mein bas link paste karna hota hai aur file seedha aapke Downloads mein aa jaati hai.",
-      "FreeVid ek hi box se kai sites ke link leta hai: Instagram Reels aur video posts, Facebook video aur Reels, Pinterest video Pins, X (Twitter) ke video aur GIF, Threads ke video, Dailymotion aur YouTube Shorts. Spotify ke track link par FreeVid wahi gaana kisi public source se dhoondh kar MP3 banata hai. Har site ke liye alag page par us site ki tips bhi likhi hain.",
+      "FreeVid ek hi box se kai sites ke link leta hai: Instagram Reels aur video posts, Facebook video aur Reels, Pinterest video Pins, X (Twitter) ke video aur GIF, Threads ke video, Dailymotion aur YouTube Shorts. Har site ke liye alag page par us site ki tips bhi likhi hain.",
       "Achhi download website pehchanne ke 3 tareeke: (1) woh kabhi aapka Instagram ya Facebook password nahi maangti — koi bhi site jo login maange, usse bachiye; (2) download button ke aas-paas nakli 'Download' wale ads nahi hote; (3) woh saaf batati hai ki kya download nahi ho sakta. Private account, Stories, private groups aur live stream kisi bhi online tool se download nahi hote, kyunki woh login ke bina dikhte hi nahi.",
       "Download hone ke baad Android mein file Downloads folder aur Gallery mein milti hai. iPhone par Safari file ko Files → Downloads mein rakhta hai; video kholkar Share → Save Video dabaiye. Doosron ke video apne use ke liye save kijiye; dobara post karna ho toh creator se permission lijiye.",
     ],
     faqs: [
       { question: "Kya video download karne ke liye app zaroori hai?", answer: "Nahi. FreeVid jaisi website browser mein chalti hai, Chrome ya Safari kaafi hai. App ki tarah permissions bhi nahi maangti." },
-      { question: "Ek hi website se kaun-kaun si sites ke video download ho sakte hain?", answer: "FreeVid par Instagram, Facebook, Pinterest, X (Twitter), Threads, Dailymotion aur YouTube Shorts ke public video, aur Spotify track ke link chalte hain." },
+      { question: "Ek hi website se kaun-kaun si sites ke video download ho sakte hain?", answer: "FreeVid par Instagram, Facebook, Pinterest, X (Twitter), Threads, Dailymotion aur YouTube Shorts ke public video ke link chalte hain." },
       { question: "Kya ye website free hai?", answer: "Haan, FreeVid bilkul free hai aur koi sign-up nahi chahiye. Site ads se chalti hai." },
       { question: "Private ya Story video download kyun nahi hota?", answer: "Private account, Instagram Stories aur private groups ke video login ke bina nahi dikhte, isliye koi bhi online tool unhe download nahi kar sakta." },
       { question: "Website password maange toh kya karein?", answer: "Kabhi password mat dijiye. Video download ke liye sirf link chahiye hota hai; password maangne wali site se account hack hone ka khatra hai." },
@@ -1530,6 +1492,78 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       title: "Instagram Reel Repost Kaise Kare – Credit Ke Saath Sahi Tarika",
       description: "Kisi ki Reel Story, Repost ya Remix se share kijiye, ya permission lekar credit ke saath post kijiye. Copyright aur mute hone se kaise bachein — Hindi guide.",
       canonicalPath: "/hi/reel-repost-kaise-kare/",
+    },
+  },
+  "instagram-saved-reels-kaise-dekhe": {
+    slug: "instagram-saved-reels-kaise-dekhe",
+    platform: "instagram",
+    name: "Instagram Saved Reels Kaise Dekhe",
+    badge: "Saved Reels, Collections, Tips",
+    h1: "Instagram Saved Reels Kaise Dekhe – Saved Folder Aur Collections",
+    intro: "Bookmark kiya hua Reel ab mil nahi raha? Instagram mein saved Reels ek alag Saved folder mein rehti hain, jo sirf aapko dikhta hai. Yahan dekhiye wo kahan hai, collections kaise banayein, aur kaam ki Reels hamesha ke liye kaise sambhaalein.",
+    toolType: "platform-info",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["HD MP4", "MP3 Audio"],
+    instructions: [
+      "Instagram app mein neeche right corner se apni profile photo dabaiye.",
+      "Upar right mein teen line (☰) wala menu kholiye aur 'Saved' chuniye.",
+      "'All posts' mein saari saved Reels milengi; kisi collection par dabakar us group ki Reels dekhiye.",
+    ],
+    guide: [
+      "Kisi Reel ke neeche bookmark (🔖) icon dabane par wo Reel aapke Saved folder mein chali jaati hai. Ye folder sirf aapko dikhta hai — jis creator ki Reel aapne save ki, use pata nahi chalta, aur aapke followers bhi ise nahi dekh sakte. Saved folder tak pahunchne ka raasta hai: Profile → upar ☰ menu → Saved. Computer par instagram.com kholkar apni profile par jaaiye aur 'Saved' tab dabaiye.",
+      "Bahut saari Reels save ho jaayein toh dhoondhna mushkil ho jaata hai. Iske liye Collections banaiye: bookmark icon ko lamba dabaiye ya save karte hi neeche aane wale 'Save to collection' par dabaiye, aur 'Recipes', 'Workout', 'Tips' jaise naam ke folder bana lijiye. Purani saved Reel ko baad mein collection mein daalna ho toh Saved → All posts mein Reel kholiye, bookmark icon dabaiye aur collection chun lijiye.",
+      "Saved Reel hamesha ke liye nahi rehti. Agar creator Reel delete kar de, account private kar de ya account band ho jaaye, toh wo Reel aapke Saved folder se bhi gayab ho jaati hai. Isliye jo Reel sach mein kaam ki hai — jaise recipe, exercise ya koi zaroori jaankari — uski kaam ki baatein alag se likh kar rakhna samajhdaari hai.",
+      "Iske liye FreeVid ka Reel Notes tool use kijiye: Reel ka link (Share → Copy link) paste kijiye aur caption se saaf notes ban jaate hain — recipe ho toh saaman ki list aur banane ka tarika alag-alag. Caption mein kuch na likha ho toh Reel ki awaaz se bhi notes ban sakte hain. Notes ko 'Meri Notes' mein save kijiye ya WhatsApp par bhej dijiye. Video bhi rakhna ho toh wahi link FreeVid ke Instagram downloader mein paste karke HD MP4 save kar sakte hain.",
+    ],
+    faqs: [
+      { question: "Instagram mein saved Reels kahan milti hain?", answer: "Profile → upar ☰ menu → Saved. Wahan 'All posts' mein saari saved Reels aur posts milti hain." },
+      { question: "Kya creator ko pata chalta hai ki maine uski Reel save ki?", answer: "Nahi. Creator ko sirf kitni baar save hui ye ginti dikhti hai, aapka naam nahi. Saved folder sirf aapko dikhta hai." },
+      { question: "Saved Reel gayab kyun ho gayi?", answer: "Creator ne Reel delete kar di, account private kar diya ya account band ho gaya, toh wo Saved folder se bhi hat jaati hai." },
+      { question: "Saved Reels ko folder mein kaise rakhein?", answer: "Bookmark icon ko lamba dabakar 'Save to collection' chuniye aur naya collection banaiye, jaise 'Recipes' ya 'Workout'." },
+      { question: "Saved Reel ki jaankari hamesha ke liye kaise rakhein?", answer: "FreeVid Reel Notes mein Reel ka link paste karke notes banaiye aur save ya WhatsApp kijiye. Reel hat bhi jaaye toh notes aapke paas rahenge." },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-downloader", "instagram-reels-audio-downloader"],
+    metadata: {
+      title: "Instagram Saved Reels Kaise Dekhe – Saved Folder Kahan Hai",
+      description: "Instagram mein saved Reels kahan milti hain, collections kaise banayein, aur Reel gayab hone se pehle uski kaam ki baatein notes mein save karein. Hindi guide.",
+      canonicalPath: "/hi/instagram-saved-reels-kaise-dekhe/",
+    },
+  },
+  "reel-se-recipe-kaise-save-kare": {
+    slug: "reel-se-recipe-kaise-save-kare",
+    platform: "instagram",
+    name: "Reel Se Recipe Kaise Save Kare",
+    badge: "Saaman List + Tarika, Free",
+    h1: "Reel Se Recipe Kaise Save Kare – Saaman Ki List Aur Tarika Notes Mein",
+    intro: "Recipe Reel dekhi, lekin bazaar mein saaman yaad nahi raha? Reel ka link paste kijiye aur FreeVid Reel Notes recipe ko saaman ki list aur banane ke tarike mein likh deta hai. Quantity 2× ya 3× karna ho toh ek button, aur bacha saaman seedha WhatsApp par.",
+    toolType: "platform-info",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["HD MP4", "MP3 Audio"],
+    instructions: [
+      "Instagram mein recipe Reel par Share (paper-plane) dabakar 'Copy link' chuniye.",
+      "freevid.in/reel-notes kholiye, link paste kijiye aur 'Notes banaiye' dabaiye.",
+      "Saaman tick kijiye, quantity badaliye, aur 'Bacha saaman WhatsApp karein' se list bhej dijiye.",
+    ],
+    guide: [
+      "Zyadatar recipe creators Reel ke caption mein saaman aur tarika likhte hain, lekin wo hashtags, emoji aur 'link in bio' jaisi lines ke beech chhupa hota hai. FreeVid Reel Notes caption padhkar saaman ki list ek taraf aur banane ke steps doosri taraf saaf likh deta hai — bina login, free, aur Hindi ya Hinglish caption ke saath bhi.",
+      "Recipe 2 logon ki hai aur aapko 6 logon ke liye banana hai? Notes ke upar ½×, 2×, 3×, 4× button hain. Inhe dabate hi 2 cup, 1 chammach, 250 g jaisi quantity apne aap badal jaati hai, aur ande ya pyaz jaisi ginti wali cheezein poori number mein aati hain. Banane ka tarika aur time (jaise 20 minute) nahi badalta. Namak aur masale swaad anusaar thode kam-zyada kar lijiye, kyunki wo seedha guna nahi hote.",
+      "Bazaar jaane se pehle jo saaman ghar mein hai use tick kar dijiye. Phir 'Bacha saaman WhatsApp karein' dabaiye — sirf wahi cheezein list ban kar WhatsApp par chali jaati hain, jo aap ghar walon ko ya khud ko bhej sakte hain. Poori recipe chahiye toh 'WhatsApp par bhejein' ya Copy button use kijiye, aur '⭐ Meri Notes' mein save karke baad mein bhi dekh sakte hain.",
+      "Kuch creators recipe caption mein nahi likhte, sirf bol kar batate hain. Aisi Reel par '🎙️ Reel ki awaaz se notes banaiye' button dabaiye — FreeVid Reel ko sunkar boli hui baatein notes mein likh deta hai. Video bhi chahiye toh 'Video bhi download karein' se wahi Reel HD MP4 mein save ho jaati hai.",
+    ],
+    faqs: [
+      { question: "Kya iske liye Instagram login chahiye?", answer: "Nahi. Public Reel ka link paste kijiye, notes ban jaate hain. Private account ki Reels nahi khulti." },
+      { question: "Recipe ki quantity double kaise karein?", answer: "Notes ke upar 2× button dabaiye. Saaman ki quantity apne aap double ho jaati hai, time aur tarika waise hi rehte hain." },
+      { question: "Shopping list WhatsApp par kaise bhejein?", answer: "Jo saaman ghar mein hai use tick kijiye, phir 'Bacha saaman WhatsApp karein' dabaiye. Sirf bacha hua saaman list mein jaata hai." },
+      { question: "Caption mein recipe nahi hai toh?", answer: "'Reel ki awaaz se notes banaiye' button dabaiye. FreeVid Reel mein boli hui baatein sunkar notes bana deta hai." },
+      { question: "Kya YouTube Shorts ki recipe bhi chalegi?", answer: "Haan, YouTube Shorts aur Facebook video ke link bhi paste kar sakte hain." },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-downloader", "youtube-shorts-downloader"],
+    metadata: {
+      title: "Reel Se Recipe Kaise Save Kare – Saaman List WhatsApp Par",
+      description: "Recipe Reel ka link paste kijiye: saaman ki list aur tarika saaf notes mein, quantity 2× 3× ek click mein, aur bacha saaman WhatsApp par. Free, bina login.",
+      canonicalPath: "/hi/reel-se-recipe-kaise-save-kare/",
     },
   },
 };

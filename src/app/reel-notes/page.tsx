@@ -44,6 +44,11 @@ const FAQS = [
       "Haan. Notes ke neeche 'Poora caption copy karein' dabaiye — Reel ka poora caption, hashtags samet, copy ho jaata hai.",
   },
   {
+    question: "Notes family ya dosto ko link se kaise bhejein?",
+    answer:
+      "Notes ke neeche '🔗 Notes ka link bhejiye' dabaiye. Ek chhota link banta hai jise WhatsApp group mein bhej sakte hain. Jo bhi link kholega use saaf notes dikhenge, wo saaman tick kar sakta hai aur bacha saaman apni list mein bhej sakta hai. Notes link ke andar hi rehte hain, kisi server par save nahi hote.",
+  },
+  {
     question: "Meri saved notes kahan rehti hain?",
     answer:
       "Aapke isi phone ke browser mein. Ye kisi server par nahi jaati, isliye browser ka data clear karne par hat sakti hain. Zaroori notes WhatsApp par khud ko bhej dijiye ya .txt download kar lijiye.",
@@ -51,7 +56,7 @@ const FAQS = [
   {
     question: "Kuch Reels ke notes kyun nahi bante?",
     answer:
-      "Agar Reel ke caption mein sirf hashtags hain aur jaankari sirf bol kar di gayi hai, toh abhi notes nahi banenge. Private account ki Reels bhi nahi khulti. Awaaz se notes banane wala feature hum jald la rahe hain.",
+      "Agar Reel ke caption mein sirf hashtags hain aur jaankari sirf bol kar di gayi hai, toh \"🎙️ Reel ki awaaz se notes banaiye\" button dabaiye. FreeVid Reel ko sunkar bola gaya text notes mein likh deta hai (Hindi, English, Hinglish). Abhi 4 minute tak ki Reels aur Shorts chalti hain. Private account ki Reels nahi khulti.",
   },
   {
     question: "Kya YouTube Shorts aur videos ke notes bhi bante hain?",

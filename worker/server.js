@@ -276,6 +276,128 @@ app.get("/api/transcript", async (req, res) => {
   }
 });
 
+
+// ---------------------------------------------------------------------------
+// Audio notes: Reel/Short audio -> text with whisper.cpp running on this Mac.
+// Setup once: bash setup-audio-notes.sh (installs whisper-cpp + model, free).
+// ---------------------------------------------------------------------------
+const MAX_AUDIO_SECONDS = 240;
+let audioBusy = 0;
+const AUDIO_MAX_PARALLEL = 2;
+
+function getWhisperBin() {
+  const candidates = [
+    process.env.WHISPER_BIN || "",
+    "/opt/homebrew/bin/whisper-cli",
+    "/usr/local/bin/whisper-cli",
+    "/opt/homebrew/bin/whisper-cpp",
+    "/usr/local/bin/whisper-cpp",
+  ];
+  for (const p of candidates) {
+    if (p && fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function getWhisperModel() {
+  const candidates = [
+    process.env.WHISPER_MODEL || "",
+    path.join(__dirname, "models", "ggml-large-v3-turbo-q5_0.bin"),
+    path.join(__dirname, "models", "ggml-large-v3-turbo.bin"),
+    path.join(__dirname, "models", "ggml-small.bin"),
+  ];
+  for (const p of candidates) {
+    if (p && fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function getFfmpegBin() {
+  return getFfmpegPath() || (fs.existsSync("/opt/homebrew/bin/ffmpeg") ? "/opt/homebrew/bin/ffmpeg" : "ffmpeg");
+}
+
+app.get("/audio-notes/status", (_req, res) => {
+  res.json({ ok: true, ready: Boolean(getWhisperBin() && getWhisperModel()) });
+});
+
+app.get("/audio-notes", authMiddleware, async (req, res) => {
+  const url = String(req.query.url || "").trim();
+  if (!url) return res.status(400).json({ error: "Missing url" });
+
+  const whisper = getWhisperBin();
+  const model = getWhisperModel();
+  if (!whisper || !model) {
+    return res.status(503).json({ error: "not_ready" });
+  }
+  if (audioBusy >= AUDIO_MAX_PARALLEL) {
+    return res.status(429).json({ error: "busy" });
+  }
+
+  audioBusy++;
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), "fv-audio-"));
+  try {
+    // 1) Audio only, short videos only.
+    const dlArgs = [
+      "--js-runtimes", "node", "--remote-components", "ejs:github",
+      "-f", "bestaudio/best", "--no-playlist", "--no-warnings",
+      "--match-filter", `duration <=? ${MAX_AUDIO_SECONDS}`,
+      "--max-filesize", "60M",
+      "-o", path.join(work, "in.%(ext)s"),
+    ];
+    if (PROXY_URL) dlArgs.push("--proxy", PROXY_URL);
+    const cookiesPath = getCookiesFilePath();
+    if (cookiesPath) dlArgs.push("--cookies", cookiesPath);
+    const ff = getFfmpegPath();
+    if (ff) dlArgs.push("--ffmpeg-location", ff);
+    dlArgs.push(url);
+    const dl = await execFileAsync(getYtDlpBin(), dlArgs, { timeout: 60000, env: getEnv(), maxBuffer: 10 * 1024 * 1024 });
+
+    const input = fs.readdirSync(work).find((f) => f.startsWith("in.") && !f.endsWith(".part"));
+    if (!input) {
+      const log = `${dl.stdout || ""}\n${dl.stderr || ""}`;
+      console.log("[audio-notes] no file:", log.slice(-1500));
+      const tooLong = /does not pass filter|max-filesize|larger than max/i.test(log);
+      return res.status(422).json({
+        error: tooLong ? "too_long" : "too_long_or_no_audio",
+        detail: log.replace(/\/Users\/[^\s]+/g, "~").replace(/\s+/g, " ").trim().slice(-300),
+      });
+    }
+
+    // 2) 16 kHz mono WAV for whisper.
+    const wav = path.join(work, "a.wav");
+    await execFileAsync(getFfmpegBin(), ["-y", "-i", path.join(work, input), "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", wav], {
+      timeout: 60000,
+    });
+
+    // 3) Speech -> text. Language auto-detect (Hindi, English, Hinglish...).
+    const outBase = path.join(work, "out");
+    await execFileAsync(
+      whisper,
+      ["-m", model, "-f", wav, "-l", "auto", "-otxt", "-of", outBase, "-np", "-t", String(Math.max(2, os.cpus().length - 2))],
+      { timeout: 150000, maxBuffer: 20 * 1024 * 1024 }
+    );
+    const text = fs.existsSync(outBase + ".txt") ? fs.readFileSync(outBase + ".txt", "utf8") : "";
+    const clean = text
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l && !/^\[(music|संगीत|applause|silence|blank_audio)\]$/i.test(l) && !/^\(.*\)$/.test(l))
+      .join("\n")
+      .slice(0, 8000);
+    res.json({ success: true, transcript: clean });
+  } catch (err) {
+    const msg = `${(err && err.message) || ""}\n${(err && err.stderr) || ""}`;
+    console.log("[audio-notes] error:", msg.slice(-1500));
+    if (/does not pass filter/i.test(msg)) return res.status(422).json({ error: "too_long" });
+    res.status(500).json({
+      error: "failed",
+      detail: msg.replace(/\/Users\/[^\s]+/g, "~").replace(/\s+/g, " ").trim().slice(-300),
+    });
+  } finally {
+    audioBusy--;
+    fs.rm(work, { recursive: true, force: true }, () => {});
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`FreeVid Media Worker listening on port ${PORT}`);
 });

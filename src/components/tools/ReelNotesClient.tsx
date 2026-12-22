@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { buildReelNotes, kindLabel, notesToText, scaleNotes, isMethodHeading, type ReelNotes } from "@/lib/notes/reelNotes";
+import { encodeShare, slimNotes } from "@/lib/notes/shareLink";
+import { buildReelNotes, kindLabel, notesToText, scaleNotes, isMethodHeading, type ReelNotes, mergeSpokenNotes, SPOKEN_HEADING } from "@/lib/notes/reelNotes";
 
 const STORAGE_KEY = "freevid_reel_notes_v1";
 const MAX_SAVED = 100;
@@ -42,6 +43,16 @@ function storeSaved(list: SavedNote[]) {
   }
 }
 
+// Google Analytics event (no-op if analytics is blocked or not loaded).
+function track(event: string, params: Record<string, string | number> = {}) {
+  try {
+    const g = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    g?.("event", event, params);
+  } catch {
+    // ignore
+  }
+}
+
 function extractUrl(text: string) {
   const m = text.match(/https?:\/\/[^\s]+/i);
   return (m ? m[0] : text).trim();
@@ -59,6 +70,10 @@ export default function ReelNotesClient() {
   const [toast, setToast] = useState<string | null>(null);
   const [saved, setSaved] = useState<SavedNote[]>([]);
   const [factor, setFactor] = useState(1);
+  const [audioLoading, setAudioLoading] = useState(false);
+  const [audioError, setAudioError] = useState<string | null>(null);
+  const [audioDone, setAudioDone] = useState(false);
+  const [failedUrl, setFailedUrl] = useState("");
 
   useEffect(() => {
     setSaved(loadSaved());
@@ -90,17 +105,28 @@ export default function ReelNotesClient() {
     setNotes(null);
     setChecked({});
     setFactor(1);
+    setAudioError(null);
+    setAudioDone(false);
+    setFailedUrl("");
     try {
       const resp = await fetch(`/api/reel-notes/?url=${encodeURIComponent(url)}`);
       const data = (await resp.json().catch(() => ({}))) as ApiResult;
       if (!resp.ok || !data.caption) {
         setError(data.error || "Notes nahi ban paaye. Link check karke dobara try kijiye.");
+        track("reel_notes_failed", { status: resp.status });
+        if (resp.status === 404) setFailedUrl(url);
         return;
       }
       setCaption(data.caption);
       setSourceUrl(data.url || url);
       setThumbnail(data.thumbnail);
-      setNotes(buildReelNotes({ caption: data.caption, title: data.title, uploader: data.uploader }));
+      const built = buildReelNotes({ caption: data.caption, title: data.title, uploader: data.uploader });
+      setNotes(built);
+      track("reel_notes_created", {
+        kind: built.kind,
+        sections: built.sections.length,
+        empty: built.sections.length === 0 && built.intro.length === 0 ? 1 : 0,
+      });
     } catch {
       setError("Internet ya server mein dikkat hai. Thodi der baad try kijiye.");
     } finally {
@@ -117,11 +143,63 @@ export default function ReelNotesClient() {
     }
   }
 
+  async function shareLink() {
+    if (!notes) return;
+    try {
+      const code = await encodeShare({ v: 1, n: slimNotes(scaleNotes(notes, factor)), u: sourceUrl || undefined, f: factor });
+      const url = `${window.location.origin}/n/#${code}`;
+      const text = `${kindLabel(notes.kind)}: ${notes.title}\n👉 ${url}`;
+      track("reel_notes_share_link", { kind: notes.kind, len: url.length });
+      const nav = navigator as Navigator & { share?: (d: { title?: string; text?: string; url?: string }) => Promise<void> };
+      if (nav.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
+        await nav.share({ title: notes.title, text: `${kindLabel(notes.kind)}: ${notes.title}`, url }).catch(() => undefined);
+        return;
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    } catch {
+      setToast("Link nahi ban paaya. 'WhatsApp' button se text bhej dijiye.");
+    }
+  }
+
   function shareWhatsApp() {
     if (!notes) return;
     const text = notesToText(scaleNotes(notes, factor), sourceUrl);
+    track("reel_notes_whatsapp", { kind: notes.kind });
+    track("reel_notes_shopping_list", { factor });
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   }
+
+  async function makeAudioNotes(where: string, urlOverride?: string) {
+    const url = urlOverride || sourceUrl;
+    if (!url || audioLoading) return;
+    setAudioLoading(true);
+    setAudioError(null);
+    track("audio_notes_start", { where, kind: notes?.kind || "none" });
+    try {
+      const resp = await fetch(`/api/reel-notes/audio/?url=${encodeURIComponent(url)}`);
+      const data = (await resp.json().catch(() => ({}))) as { transcript?: string; error?: string; code?: string };
+      if (!resp.ok || !data.transcript) {
+        setAudioError(data.error || "Awaaz se notes nahi ban paaye. Thodi der baad try kijiye.");
+        track("audio_notes_failed", { code: data.code || String(resp.status) });
+        return;
+      }
+      if (!notes) {
+        setSourceUrl(url);
+        setCaption("");
+        setError(null);
+        setFailedUrl("");
+      }
+      setNotes((n) => mergeSpokenNotes(n, data.transcript || ""));
+      setAudioDone(true);
+      track("audio_notes_created", { where, chars: (data.transcript || "").length });
+    } catch {
+      setAudioError("Internet ya server mein dikkat hai. Thodi der baad try kijiye.");
+    } finally {
+      setAudioLoading(false);
+    }
+  }
+
+  const audioLabel = audioLoading ? "🎙️ Reel sun rahe hain… (20–40 second)" : "🎙️ Reel ki awaaz se notes banaiye";
 
   function saveNote() {
     if (!notes) return;
@@ -137,6 +215,7 @@ export default function ReelNotesClient() {
     storeSaved(next);
     setSaved(next.slice(0, MAX_SAVED));
     setToast("Meri Notes mein save ho gaya ⭐");
+    track("reel_notes_saved", { kind: notes.kind });
   }
 
   function downloadTxt() {
@@ -189,7 +268,8 @@ export default function ReelNotesClient() {
     const text = [head, ...lines, "", "List banayi: freevid.in/reel-notes"].join("\n");
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   }
-  const checkable = (heading: string) => !(notes?.kind === "recipe" && /method|step|विधि/i.test(heading));
+  const checkable = (heading: string) =>
+    heading !== SPOKEN_HEADING && !(notes?.kind === "recipe" && /method|step|विधि/i.test(heading));
 
   return (
     <div className="space-y-6">
@@ -222,6 +302,20 @@ export default function ReelNotesClient() {
           Instagram Reel, YouTube Short/video, Facebook, Threads, Pinterest — public video ka link. Login ki zaroorat nahi.
         </p>
         {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+        {error && failedUrl && (
+          <div className="space-y-2">
+            <button
+              type="button"
+              disabled={audioLoading}
+              onClick={() => void makeAudioNotes("no_caption", failedUrl)}
+              className="w-full rounded-xl bg-amber-500 px-4 py-3 text-sm font-bold text-white hover:bg-amber-600 disabled:opacity-70"
+            >
+              {audioLabel}
+            </button>
+            {audioError && <p className="text-sm text-red-700">{audioError}</p>}
+          </div>
+        )}
+        {notes && !isEmpty && audioError && <p className="text-sm text-red-700">{audioError}</p>}
       </section>
 
       {notes && (
@@ -240,10 +334,21 @@ export default function ReelNotesClient() {
           </div>
 
           {isEmpty ? (
-            <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
-              Is Reel ke caption mein sirf hashtags hain, likhi hui jaankari nahi. Awaaz se notes banane wala feature jald
-              aa raha hai.
-            </p>
+            <div className="space-y-2">
+              <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+                Is Reel ke caption mein kaam ki baat likhi nahi hai. Koi baat nahi — Reel mein jo bola gaya hai, usse notes
+                bana dete hain.
+              </p>
+              <button
+                type="button"
+                disabled={audioLoading}
+                onClick={() => void makeAudioNotes("empty")}
+                className="w-full rounded-xl bg-amber-500 px-4 py-3 text-sm font-bold text-white hover:bg-amber-600 disabled:opacity-70"
+              >
+                {audioLabel}
+              </button>
+              {audioError && <p className="text-sm text-red-700">{audioError}</p>}
+            </div>
           ) : (
             <>
               {notes.intro.length > 0 && (
@@ -263,7 +368,10 @@ export default function ReelNotesClient() {
                       <button
                         key={f}
                         type="button"
-                        onClick={() => setFactor(f)}
+                        onClick={() => {
+                          setFactor(f);
+                          track("reel_notes_scale", { factor: f });
+                        }}
                         className={`rounded-full px-3 py-1.5 text-xs font-bold ${
                           factor === f ? "bg-indigo-600 text-white" : "bg-white text-indigo-700 border border-indigo-200"
                         }`}
@@ -318,6 +426,13 @@ export default function ReelNotesClient() {
             </p>
           )}
 
+          <button
+            type="button"
+            onClick={() => void shareLink()}
+            className="w-full rounded-xl border-2 border-green-600 bg-green-50 px-4 py-3 text-sm font-bold text-green-800 hover:bg-green-100"
+          >
+            🔗 Notes ka link bhejiye (family group ke liye)
+          </button>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <button type="button" onClick={saveNote} className="rounded-xl bg-indigo-600 px-3 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-indigo-700">
               ⭐ Save
@@ -341,6 +456,16 @@ export default function ReelNotesClient() {
             <button type="button" onClick={() => copy(caption, "Poora caption")} className="font-semibold text-indigo-700 hover:underline">
               Poora caption copy karein
             </button>
+            {!isEmpty && !audioDone && (
+              <button
+                type="button"
+                disabled={audioLoading}
+                onClick={() => void makeAudioNotes("link")}
+                className="font-semibold text-amber-700 hover:underline disabled:opacity-60"
+              >
+                {audioLoading ? "🎙️ Reel sun rahe hain…" : "🎙️ Reel mein jo bola gaya, wo bhi jodiye"}
+              </button>
+            )}
             <a href={`/?url=${encodeURIComponent(sourceUrl)}`} className="font-semibold text-indigo-700 hover:underline">
               Video bhi download karein →
             </a>

@@ -61,7 +61,12 @@ const nextConfig = {
       { source: `/${from}`, destination: `/${to}/`, permanent: true },
       { source: `/${from}/`, destination: `/${to}/`, permanent: true },
     ]);
-    return [...removed, ...merged];
+    // Hindi Spotify page removed (protected music); send visitors to Hindi YouTube to MP3.
+    const hindiRemoved = [
+      { source: '/hi/spotify-downloader', destination: '/hi/youtube-to-mp3/', permanent: true },
+      { source: '/hi/spotify-downloader/', destination: '/hi/youtube-to-mp3/', permanent: true },
+    ];
+    return [...removed, ...merged, ...hindiRemoved];
   },
   async headers() {
     return [

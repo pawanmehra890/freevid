@@ -64,6 +64,7 @@ export const TOOL_ROUTES: Record<string, ToolPageConfig> = {
       "Most Shorts are 1080×1920. If the creator uploaded a smaller size, you get the best size available. Only public Shorts can be saved, and music in Shorts may be copyrighted — keep downloads for personal use.",
       "Want a Short as your WhatsApp status? Save it as MP4 here, then post it from your gallery. Most Shorts are under 60 seconds, so they fit in a single status without trimming. To keep just a song or dialogue, choose Audio Only to get an MP3, which you can also turn into a ringtone with the FreeVid Ringtone Maker.",
       "Shortcut: replace youtube.com with freevid.in in any Shorts link (youtube.com/shorts/abc → freevid.in/shorts/abc) and FreeVid opens with the link already filled in. On Android you can also install FreeVid as an app and use Share → FreeVid from the YouTube app.",
+      "Many people call Shorts \"YouTube reels\". Same thing: paste any YouTube reel or Shorts link to save it as an MP4 video, or pick MP3 if you only want the Shorts audio. It is free, needs no login, and works on any phone browser.",
     ],
     faqs: [
       { question: "Does the Short download with sound?", answer: "Yes. The audio track is merged into the MP4, so it plays with sound in your gallery." },
