@@ -83,6 +83,19 @@ function authMiddleware(req, res, next) {
   next();
 }
 
+async function hasAudioStream(filePath) {
+  const ff = getFfmpegPath() || (fs.existsSync("/opt/homebrew/bin/ffmpeg") ? "/opt/homebrew/bin/ffmpeg" : "ffmpeg");
+  try {
+    await execFileAsync(ff, ["-hide_banner", "-i", filePath], { timeout: 20000 });
+    return true;
+  } catch (err) {
+    // ffmpeg -i with no output always exits non-zero; the stream list is in stderr.
+    const info = String((err && err.stderr) || "");
+    if (!info) return true; // can't tell: don't block the download
+    return /Stream #\S+.*Audio:/.test(info);
+  }
+}
+
 app.get("/health", (_req, res) => {
   res.json({ ok: true, service: "freevid-media-worker" });
 });
@@ -181,6 +194,17 @@ app.post("/download", authMiddleware, async (req, res) => {
 
     const filePath = path.join(tmpDir, downloaded);
     filePathToClean = filePath;
+
+    // Never send a silent video: some sites (e.g. Instagram on cloud IPs) only give
+    // video-only streams. Refuse so the site can fall back to another worker.
+    if (quality !== "audio" && !(await hasAudioStream(filePath))) {
+      try {
+        fs.unlinkSync(filePath);
+      } catch { }
+      filePathToClean = null;
+      return res.status(422).json({ error: "no_audio" });
+    }
+
     const stat = fs.statSync(filePath);
     const ext = path.extname(downloaded).replace(".", "").toLowerCase() || "mp4";
     const fileName = `freevid_${Date.now()}.${ext}`;
