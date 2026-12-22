@@ -340,7 +340,8 @@ app.get("/audio-notes", authMiddleware, async (req, res) => {
     // 1) Audio only, short videos only.
     const dlArgs = [
       "--js-runtimes", "node", "--remote-components", "ejs:github",
-      "-f", "bestaudio/best", "--no-playlist", "--no-warnings",
+      // Audio-only if offered; else any format that has sound; else merge video+audio.
+      "-f", "ba/b[acodec!=none]/bv*+ba/b", "--no-playlist", "--no-warnings",
       "--match-filter", `duration <=? ${MAX_AUDIO_SECONDS}`,
       "--max-filesize", "60M",
       "-o", path.join(work, "in.%(ext)s"),
@@ -366,7 +367,7 @@ app.get("/audio-notes", authMiddleware, async (req, res) => {
 
     // 2) 16 kHz mono WAV for whisper.
     const wav = path.join(work, "a.wav");
-    await execFileAsync(getFfmpegBin(), ["-y", "-i", path.join(work, input), "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", wav], {
+    await execFileAsync(getFfmpegBin(), ["-y", "-i", path.join(work, input), "-vn", "-map", "0:a:0", "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", wav], {
       timeout: 60000,
     });
 
