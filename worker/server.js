@@ -178,32 +178,50 @@ app.post("/download", authMiddleware, async (req, res) => {
 
     args.push("--no-playlist", "--no-warnings", "-o", outputTemplate, String(url).trim());
 
-    await execFileAsync(getYtDlpBin(), args, {
-      timeout: 0,
-      env: getEnv(),
-      maxBuffer: 50 * 1024 * 1024,
-    });
+    const findOutput = () =>
+      fs
+        .readdirSync(tmpDir)
+        .filter((f) => f.startsWith(`${jobId}_`) && !f.endsWith(".part") && !f.endsWith(".ytdl"))[0];
+    const runYtDlp = (a) =>
+      execFileAsync(getYtDlpBin(), a, { timeout: 0, env: getEnv(), maxBuffer: 50 * 1024 * 1024 });
 
-    const downloaded = fs
-      .readdirSync(tmpDir)
-      .filter((f) => f.startsWith(`${jobId}_`) && !f.endsWith(".part") && !f.endsWith(".ytdl"))[0];
-
+    await runYtDlp(args);
+    let downloaded = findOutput();
     if (!downloaded) {
       return res.status(500).json({ error: "Output file not found" });
     }
 
+    // Never send a silent video. With login cookies Instagram often returns split
+    // (video-only + audio) streams that may lack sound; without cookies it usually
+    // returns one file with sound. So: no sound -> retry once without cookies.
+    if (quality !== "audio" && !(await hasAudioStream(path.join(tmpDir, downloaded)))) {
+      try {
+        fs.unlinkSync(path.join(tmpDir, downloaded));
+      } catch { }
+      const ci = args.indexOf("--cookies");
+      if (ci !== -1) {
+        const noCookieArgs = args.filter((_, i) => i !== ci && i !== ci + 1);
+        try {
+          await runYtDlp(noCookieArgs);
+        } catch (e) {
+          console.log("[download] retry without cookies failed:", String((e && e.message) || e).slice(0, 300));
+        }
+        downloaded = findOutput();
+      } else {
+        downloaded = undefined;
+      }
+      if (!downloaded || !(await hasAudioStream(path.join(tmpDir, downloaded)))) {
+        if (downloaded) {
+          try {
+            fs.unlinkSync(path.join(tmpDir, downloaded));
+          } catch { }
+        }
+        return res.status(422).json({ error: "no_audio" });
+      }
+    }
+
     const filePath = path.join(tmpDir, downloaded);
     filePathToClean = filePath;
-
-    // Never send a silent video: some sites (e.g. Instagram on cloud IPs) only give
-    // video-only streams. Refuse so the site can fall back to another worker.
-    if (quality !== "audio" && !(await hasAudioStream(filePath))) {
-      try {
-        fs.unlinkSync(filePath);
-      } catch { }
-      filePathToClean = null;
-      return res.status(422).json({ error: "no_audio" });
-    }
 
     const stat = fs.statSync(filePath);
     const ext = path.extname(downloaded).replace(".", "").toLowerCase() || "mp4";
@@ -378,7 +396,20 @@ app.get("/audio-notes", authMiddleware, async (req, res) => {
     dlArgs.push(url);
     const dl = await execFileAsync(getYtDlpBin(), dlArgs, { timeout: 60000, env: getEnv(), maxBuffer: 10 * 1024 * 1024 });
 
-    const input = fs.readdirSync(work).find((f) => f.startsWith("in.") && !f.endsWith(".part"));
+    let input = fs.readdirSync(work).find((f) => f.startsWith("in.") && !f.endsWith(".part"));
+    if (input && !(await hasAudioStream(path.join(work, input))) && cookiesPath) {
+      try {
+        fs.unlinkSync(path.join(work, input));
+      } catch { }
+      const ci = dlArgs.indexOf("--cookies");
+      const noCookieArgs = dlArgs.filter((_, i) => i !== ci && i !== ci + 1);
+      try {
+        await execFileAsync(getYtDlpBin(), noCookieArgs, { timeout: 60000, env: getEnv(), maxBuffer: 10 * 1024 * 1024 });
+      } catch (e) {
+        console.log("[audio-notes] retry without cookies failed:", String((e && e.message) || e).slice(0, 300));
+      }
+      input = fs.readdirSync(work).find((f) => f.startsWith("in.") && !f.endsWith(".part"));
+    }
     if (!input) {
       const log = `${dl.stdout || ""}\n${dl.stderr || ""}`;
       console.log("[audio-notes] no file:", log.slice(-1500));

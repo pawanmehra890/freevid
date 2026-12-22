@@ -13,10 +13,10 @@ export async function fetchMediaDownload(
     process.env.NEXT_PUBLIC_MEDIA_WORKER_URL || DEFAULT_WORKER_URL
   ).replace(/\/$/, "");
 
-  // Instagram/Facebook/Threads give the cloud worker video-only streams (no sound),
-  // so those always go through /api/download, which uses the main worker.
-  const NO_DIRECT = new Set(["spotify", "tiktok", "instagram", "facebook", "threads"]);
-  const useDirectWorker = Boolean(workerBase) && !NO_DIRECT.has(platform || "");
+  // The worker refuses videos without sound (422), so a failed direct attempt
+  // falls back to /api/download, which uses the main worker.
+  const useDirectWorker =
+    Boolean(workerBase) && platform !== "spotify" && platform !== "tiktok";
 
   if (useDirectWorker) {
     try {
