@@ -18,6 +18,14 @@ const STANDALONE_EN_SLUGS = new Set([
   "youtube-transcript",
 ]);
 
+const PHOTO_CTA_SLUGS = new Set([
+  "whatsapp-par-hd-video-kaise-bheje",
+  "video-se-photo-kaise-nikale",
+  "iphone-video-files-se-photos",
+  "android-downloaded-video-kahan",
+  "youtube-thumbnail-downloader",
+]);
+
 const RINGTONE_CTA_SLUGS = new Set([
   "gaane-se-ringtone-kaise-banaye",
   "reel-ka-gaana-kaise-nikale",
@@ -236,6 +244,19 @@ export default function HindiToolPage({ params }: PageProps) {
               ringtone banaiye.
             </span>
             <span className="shrink-0 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white">Kholiye →</span>
+          </a>
+        )}
+
+        {PHOTO_CTA_SLUGS.has(slug) && (
+          <a
+            href="/video-se-photo/"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5 hover:bg-amber-100"
+          >
+            <span className="text-xs sm:text-sm text-amber-900">
+              <strong>📸 Naya: Video Se Photo</strong> — video ki asli HD quality mein photo, ya ek click mein 9 sabse
+              saaf photos.
+            </span>
+            <span className="shrink-0 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-white">Kholiye →</span>
           </a>
         )}
 
