@@ -43,6 +43,7 @@ export const HINDI_TOOL_SLUGS = [
   "reel-se-recipe-kaise-save-kare",
   "video-se-photo-kaise-nikale",
   "whatsapp-par-hd-video-kaise-bheje",
+  "instagram-reel-caption-kaise-copy-kare",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -1638,6 +1639,42 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       title: "WhatsApp Par HD Video Kaise Bheje – Quality Kharab Kiye Bina",
       description: "WhatsApp par video dhundhli kyun hoti hai aur HD ya original quality mein kaise bhejein: HD button aur Document tarika, Android aur iPhone dono par.",
       canonicalPath: "/hi/whatsapp-par-hd-video-kaise-bheje/",
+    },
+  },
+  "instagram-reel-caption-kaise-copy-kare": {
+    slug: "instagram-reel-caption-kaise-copy-kare",
+    platform: "instagram",
+    name: "Instagram Reel Ka Caption Kaise Copy Kare",
+    badge: "Poora Caption + Hashtags",
+    h1: "Instagram Reel Ka Caption Kaise Copy Kare – Hashtags Samet, Bina App",
+    intro: "Reel ke caption mein recipe, shayari, quote ya hashtags pasand aaye lekin copy nahi ho rahe? Reel ka link FreeVid Reel Notes mein paste kijiye aur ek button se poora caption copy kijiye. Saath mein caption saaf notes mein bhi badal jaata hai.",
+    toolType: "platform-info",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["Caption Text", "Saaf Notes"],
+    instructions: [
+      "Instagram mein Reel par Share (paper-plane) dabakar 'Copy link' chuniye.",
+      "freevid.in/reel-notes kholiye, link paste kijiye aur 'Notes banaiye' dabaiye.",
+      "Neeche 'Poora caption copy karein' dabaiye aur jahan chahiye wahan paste kijiye.",
+    ],
+    guide: [
+      "Instagram app mein Reel ka caption seedha select karke copy karna aksar mushkil hota hai, khaas kar lamba caption jo 'more' ke peeche chhupa ho. FreeVid Reel Notes Reel ke link se uska caption padh leta hai, isliye aapko screenshot lekar text dobara type nahi karna padta.",
+      "Link paste karne ke baad tool caption ko notes mein dikhata hai: recipe ho toh saaman aur tarika alag, workout ho toh exercises ki list, baaki ho toh points. Hashtags aur @mentions alag line mein dikhte hain. Neeche 'Poora caption copy karein' dabane par original caption, hashtags samet, clipboard mein aa jaata hai, jise aap WhatsApp, Notes ya kisi bhi app mein paste kar sakte hain.",
+      "Kuch Reels mein caption mein sirf hashtags hote hain aur asli baat bol kar batayi jaati hai. Aisi Reel ke liye Reel Notes mein '🎙️ Reel ki awaaz se notes banaiye' button hai, jo bola gaya text points mein likh deta hai (abhi 4 minute tak ki Reels). Private account ki Reels ka caption nahi khulta, kyunki wo sirf followers ko dikhti hain.",
+      "Computer par ho toh browser mein instagram.com par Reel kholkar caption ka text mouse se select karke bhi copy kar sakte hain. Caption copy karke apne kaam ke liye rakhiye; kisi aur ka likha caption ya shayari apne naam se post karni ho toh creator ko credit zaroor dijiye.",
+    ],
+    faqs: [
+      { question: "Instagram Reel ka caption copy kaise karein?", answer: "Reel ka link copy kijiye, freevid.in/reel-notes par paste kijiye aur 'Poora caption copy karein' dabaiye." },
+      { question: "Kya hashtags bhi copy hote hain?", answer: "Haan. Poora caption hashtags aur mentions samet copy hota hai. Hashtags notes ke neeche alag bhi dikhte hain." },
+      { question: "Kya iske liye app install karna padega?", answer: "Nahi. Ye phone ke browser mein chalta hai, login bhi nahi chahiye." },
+      { question: "Private account ki Reel ka caption kyun nahi aata?", answer: "Private Reels sirf followers ko dikhti hain, isliye unka caption link se nahi padha ja sakta." },
+      { question: "Caption mein kuch nahi likha, sirf bola gaya hai. Kya karein?", answer: "Reel Notes mein '🎙️ Reel ki awaaz se notes banaiye' dabaiye. Bola gaya text points mein aa jaata hai." },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-reels-audio-downloader", "instagram-downloader"],
+    metadata: {
+      title: "Instagram Reel Ka Caption Kaise Copy Kare – Hashtags Samet",
+      description: "Instagram Reel ka poora caption, hashtags samet, ek button se copy kijiye. Link paste kijiye, bina app, bina login. Caption saaf notes mein bhi milta hai.",
+      canonicalPath: "/hi/instagram-reel-caption-kaise-copy-kare/",
     },
   },
 };

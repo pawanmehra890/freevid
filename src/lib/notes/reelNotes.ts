@@ -343,15 +343,80 @@ export const SPOKEN_HEADING = "🎙️ Reel mein bola gaya";
 const RECIPE_WORDS_RE =
   /(chammach|chamach|katori|cup|tablespoon|teaspoon|tbsp|tsp|namak|haldi|mirch|masala|tel|ghee|pyaz|tamatar|aata|maida|recipe|चम्मच|कटोरी|नमक|हल्दी|मिर्च|मसाला|तेल|घी|प्याज|टमाटर|आटा|मैदा|रेसिपी)/i;
 
+// Speech-to-text gives short fragments ("toh sabse pehle hum" / "ek katori aata lenge")
+// and often no punctuation, so we re-flow it into readable points:
+// drop [Music]-type tags, join fragments, then split on sentence ends and on
+// step words like "phir", "uske baad", "फिर", "then".
+const SPOKEN_TAG_RE = /[\[(（【][^\])）】]{0,30}[\])）】]|[♪♫*]+/g;
+const STEP_SPLIT_RE =
+  /(?<=[।?!.])\s+|\s+(?=(?:sabse pehle|sabse phle|phir|fir|uske baad|iske baad|uske bad|iske bad|ab hum|ab aap|then|after that|next|सबसे पहले|फिर|उसके बाद|इसके बाद|अब हम|अब आप)\s)/i;
+const LEADING_FILLER_RE =
+  /^(?:(?:to|toh|tou|so|okay|ok|guys|dosto|doston|friends|hello|hi|haan|तो|दोस्तों|ओके|हाँ|हां)[\s,!.]+)+/i;
+const SENTENCE_END_RE = /[।?!.]$/;
+const MAX_POINT = 180;
+
+function splitLong(line: string): string[] {
+  if (line.length <= MAX_POINT) return [line];
+  const out: string[] = [];
+  let cur = "";
+  for (const piece of line.split(/(?<=,)\s+/)) {
+    if (cur && (cur + " " + piece).length > MAX_POINT) {
+      out.push(cur);
+      cur = piece;
+    } else {
+      cur = cur ? cur + " " + piece : piece;
+    }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+function tidyPoint(l: string): string {
+  let t = l.replace(/\s+/g, " ").trim();
+  const stripped = (t + " ").replace(LEADING_FILLER_RE, "").trim();
+  if (!stripped) return "";
+  if (stripped.length >= 8) t = stripped;
+  t = t.replace(/^[,;:\-–—]+\s*/, "");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 export function spokenLines(transcript: string): string[] {
-  const parts = (transcript || "")
+  const raw = (transcript || "")
     .replace(/\r\n?/g, "\n")
-    .split(/\n+|(?<=[।?!.])\s+/)
-    .map((l) => l.replace(/\s+/g, " ").trim())
-    .filter((l) => l.length >= 3 && /[\p{L}\p{N}]/u.test(l) && !/^[\[(].*[\])]$/.test(l));
+    .split(/\n+/)
+    .map((l) => l.replace(SPOKEN_TAG_RE, " ").replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+
+  // Join fragments: a line that doesn't end a sentence flows into the next one.
+  let flowed = "";
+  for (const l of raw) {
+    if (!flowed) flowed = l;
+    else flowed += (SENTENCE_END_RE.test(flowed) ? "\n" : " ") + l;
+  }
+
+  const pieces = flowed
+    .split(/\n+/)
+    .flatMap((l) => l.split(STEP_SPLIT_RE))
+    .map((l) => (l || "").trim())
+    .filter(Boolean);
+
+  // Very short bits ("haan", "theek hai") get attached to the point before them.
+  const merged: string[] = [];
+  let carry = "";
+  for (const p of pieces) {
+    const piece = carry ? carry + " " + p : p;
+    carry = "";
+    if (piece.length < 12 && !merged.length) carry = piece;
+    else if (piece.length < 12) merged[merged.length - 1] += " " + piece;
+    else merged.push(piece);
+  }
+  if (carry) merged.push(carry);
+
   const seen = new Set<string>();
   const out: string[] = [];
-  for (const l of parts) {
+  for (const m of merged.flatMap(splitLong)) {
+    const l = tidyPoint(m);
+    if (l.length < 3 || !/[\p{L}\p{N}]/u.test(l)) continue;
     const k = l.toLowerCase();
     if (seen.has(k)) continue;
     seen.add(k);
