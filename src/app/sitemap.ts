@@ -60,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/ringtone-maker/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/video-se-photo/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/reel-notes/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/badhai-post/`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/about/`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/contact/`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/privacy-policy/`, lastModified, changeFrequency: "monthly", priority: 0.5 },

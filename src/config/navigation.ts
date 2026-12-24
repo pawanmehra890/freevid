@@ -44,6 +44,7 @@ export const DIRECT_PLATFORM_LINKS = [
   { label: "Ringtone Maker", href: "/ringtone-maker/" },
   { label: "Video Se Photo", href: "/video-se-photo/" },
   { label: "Reel Notes", href: "/reel-notes/" },
+  { label: "🎄 Badhai Post", href: "/badhai-post/" },
 ];
 
 export const FOOTER_LINKS = {
@@ -57,6 +58,7 @@ export const FOOTER_LINKS = {
     { label: "Ringtone Maker", href: "/ringtone-maker/" },
     { label: "Video Se Photo", href: "/video-se-photo/" },
     { label: "Reel Notes (Recipe, Tips)", href: "/reel-notes/" },
+    { label: "Christmas & New Year Post Maker", href: "/badhai-post/" },
   ],
   platforms: [
     { label: "Spotify MP3 Downloader", href: "/spotify-downloader/" },

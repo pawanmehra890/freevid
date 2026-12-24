@@ -1,0 +1,218 @@
+/* Badhai Post: sirf .badhai ke andar lagta hai */
+.badhai {
+  --page: #e6eeeb;
+  --card: #ffffff;
+  --ink: #12302a;
+  --soft: #4c655f;
+  --line: #c3d2cd;
+  --pine: #0f5a44;
+  --red: #b9182f;
+  --display: "Baloo 2", "Mukta", system-ui, sans-serif;
+  --body: "Mukta", system-ui, sans-serif;
+}
+.badhai * { box-sizing: border-box; }
+.badhai [hidden] { display: none !important; }
+.badhai {
+  margin: 0;
+  background: var(--page);
+  transition: background-color .5s;
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--body);
+}
+.badhai .top {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 24px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 16px;
+  color: var(--page-ink, var(--ink));
+}
+.badhai .brand { grid-column: 1; }
+.badhai #music { grid-column: 2; grid-row: 1 / 3; }
+.badhai .brand {
+  margin: 0;
+  font: 700 1.125rem/1.3 var(--display);
+}
+.badhai h1 {
+  margin: 0;
+  font: 700 clamp(1.6rem, 4vw, 2.4rem)/1.15 var(--display);
+  text-wrap: balance;
+}
+.badhai .app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: 32px;
+  align-items: start;
+}
+.badhai .stage {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.badhai #post {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 170px);
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgb(18 48 42 / .22);
+}
+.badhai .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.badhai .status { min-height: 1.5em; margin: 0; color: var(--page-ink, var(--soft)); text-align: center; }
+.badhai .btn {
+  min-height: 46px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--pine);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--pine);
+  font: 700 1rem/1.2 var(--body);
+  cursor: pointer;
+}
+.badhai .btn:hover { background: #dcebe5; }
+.badhai .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.badhai .btn.primary:hover { background: #981125; }
+.badhai .btn:disabled { opacity: .6; cursor: wait; }
+.badhai .effects { display: flex; flex-wrap: wrap; gap: 8px; }
+.badhai .effect { min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 8px; background: none; color: var(--ink); font: 600 1rem/1.2 var(--body); cursor: pointer; }
+.badhai .effect:hover { border-color: var(--pine); }
+.badhai .effect[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+.badhai .panel { background: var(--card); border-radius: 12px; padding: 4px 22px; min-width: 0; }
+.badhai fieldset { border: 0; margin: 0; padding: 20px 0; min-width: 0; }
+.badhai fieldset + fieldset { border-top: 1px solid var(--line); }
+.badhai legend { float: left; width: 100%; margin-bottom: 10px; padding: 0; font: 700 1.15rem/1.3 var(--display); }
+.badhai legend + * { clear: both; }
+.badhai .occasions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.badhai .occasion {
+  padding: 9px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: 700 .95rem/1.25 var(--body);
+  text-align: left;
+  cursor: pointer;
+}
+.badhai .occasion small { display: block; color: var(--soft); font-weight: 400; font-size: .82rem; }
+.badhai .occasion:hover { border-color: var(--pine); }
+.badhai .occasion[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+.badhai .occasion[aria-pressed="true"] small { color: #d5eae2; }
+.badhai .designs { display: flex; gap: 10px; }
+.badhai .design { width: 108px; padding: 3px; border: 2px solid transparent; border-radius: 9px; background: none; cursor: pointer; }
+.badhai .design canvas { display: block; width: 100%; border-radius: 5px; }
+.badhai .design[aria-pressed="true"] { border-color: var(--red); }
+.badhai .palettes { display: flex; gap: 10px; margin-top: 12px; }
+.badhai .palette { width: 44px; height: 44px; padding: 0; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--line); cursor: pointer; }
+.badhai .palette[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--red); }
+.badhai .seg { display: flex; border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; }
+.badhai .seg label { flex: 1; }
+.badhai .seg input { position: absolute; opacity: 0; }
+.badhai .seg span { display: grid; place-items: center; min-height: 44px; padding: 4px 6px; text-align: center; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.badhai .seg label + label span { border-left: 1.5px solid var(--line); }
+.badhai .seg input:checked + span { background: var(--pine); color: #fff; }
+.badhai .seg input:focus-visible + span { outline: 3px solid var(--red); outline-offset: -4px; }
+.badhai .field { display: block; margin-top: 14px; font-weight: 600; }
+.badhai .field input, .badhai .field textarea, .badhai .field select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1rem/1.45 var(--body);
+}
+.badhai .field textarea { resize: vertical; }
+.badhai ::placeholder { color: #6d827d; opacity: 1; }
+.badhai .link { padding: 8px 0; border: 0; background: none; color: var(--red); font: 600 .95rem/1.3 var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.badhai .uploads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.badhai .upload { position: relative; display: grid; place-items: center; min-height: 48px; border: 1.5px dashed var(--pine); border-radius: 8px; color: var(--pine); font-weight: 700; cursor: pointer; }
+.badhai .upload:hover, .badhai .upload:focus-within { background: #e6f1ed; }
+.badhai .upload:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
+.badhai .upload input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.badhai .hint { margin: 8px 0 0; color: var(--soft); font-size: .92rem; }
+.badhai :where(button, .badhai input, .badhai textarea, .badhai select):focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+@media (max-width: 860px) {
+.badhai .top { padding: 16px 16px 10px; }
+.badhai .app { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 16px 32px; }
+.badhai .stage { z-index: 2; top: 0; margin: 0 -16px; padding: 10px 16px 4px; gap: 8px; background: var(--page); transition: background-color .5s; }
+.badhai #post { max-height: 38vh; }
+.badhai .actions { width: 100%; flex-wrap: nowrap; gap: 6px; }
+.badhai .actions .btn { flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: .82rem; }
+.badhai .wide { display: none; }
+.badhai #music { font-size: .82rem; }
+.badhai .status { min-height: 0; font-size: .9rem; }
+.badhai .panel { padding: 0 16px; }
+
+}
+@media (max-width: 400px) {
+.badhai .occasions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+}
+.badhai dialog { width: min(480px, calc(100vw - 32px)); max-height: 88vh; overflow: auto; border: 0; border-radius: 12px; padding: 20px; color: var(--ink); background: var(--card); }
+.badhai dialog::backdrop { background: rgb(18 48 42 / .7); }
+.badhai dialog h2 { margin: 0; font: 700 1.3rem/1.3 var(--display); }
+.badhai dialog img { display: block; width: 100%; margin-bottom: 14px; border-radius: 6px; }
+.badhai #post { cursor: pointer; }
+.badhai #post.has-photo { touch-action: none; cursor: grab; }
+.badhai #post.dragging { cursor: grabbing; }
+.badhai .photo-tools { margin-top: 14px; }
+.badhai .photo-tools .btn { width: 100%; }
+.badhai .field input[type=range] { padding: 0; min-height: 32px; border: 0; accent-color: var(--red); }
+.badhai .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.badhai .card { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; gap: 12px; padding: 16px; background: #0c211c; }
+.badhai .card canvas { max-width: 100%; max-height: 100%; min-height: 0; border-radius: 8px; cursor: pointer; }
+.badhai .btn i { font-style: normal; }
+.badhai .stage :focus-visible, .badhai .top :focus-visible, .badhai .card :focus-visible { outline-color: #fff; box-shadow: 0 0 0 7px var(--ink); }
+.badhai .card .card-actions { justify-content: center; margin: 0; }
+.badhai dialog video { display: block; width: 100%; margin-bottom: 14px; }
+@media (prefers-reduced-motion: reduce) {
+.badhai, .badhai .stage { transition: none; }
+ }
+.badhai .designs { flex-wrap: wrap; }
+.badhai .design { width: calc((100% - 30px) / 4); }
+.badhai .dance-tools { margin-top: 18px; }
+.badhai .dance-tools h2 { margin: 0 0 10px; font: 700 1.05rem/1.3 var(--display); }
+.badhai .faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.badhai .face { display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; }
+.badhai .face canvas { width: 82px; height: 82px; border-radius: 50%; cursor: pointer; }
+.badhai .face.has-face canvas { cursor: grab; touch-action: none; }
+.badhai .face .upload { width: 100%; min-height: 44px; font-size: .92rem; }
+.badhai .face input[type=range] { width: 100%; min-height: 28px; accent-color: var(--red); }
+.badhai .face:not(.has-face) .face-extra { display: none; }
+.badhai #share-box { display: none; }
+.badhai #share-box[open] { display: grid; gap: 14px; }
+.badhai #share-box h3 { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); font: 700 1.05rem/1.3 var(--display); }
+.badhai #share-box .hint { margin: 0; min-height: 1.5em; }
+.badhai #share-box .link { justify-self: center; }
+.badhai .share-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.badhai .share-row .btn { flex: 1 1 170px; text-align: center; }
+.badhai a.btn { display: grid; place-items: center; text-decoration: none; }
+.badhai .made { max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; }
+.badhai .made a { display: flex; align-items: center; gap: 20px; padding: 16px 22px; border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; }
+.badhai .made a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.badhai .made img { flex: none; width: 128px; height: auto; }
+.badhai .card { grid-template-rows: auto minmax(0, 1fr) auto; }
+.badhai .card-logo { order: -1; box-sizing: content-box; padding: 6px 12px; border-radius: 10px; background: #fff; }
+@media (max-width: 860px) {
+.badhai .made { padding: 0 16px 28px; }
+.badhai .made img { width: 100px; }
+ }
+.badhai .card > canvas { grid-row: 2; }
+.badhai .card > .card-actions { grid-row: 3; }
+.badhai .card-logo { grid-row: 1; }
+
+
+/* FreeVid ka header sticky hai, isliye preview uske neeche chipke */
+@media (min-width: 861px) { .badhai .stage { top: 80px; } }
+@media (max-width: 860px) { .badhai .stage { top: 64px; } }
+.badhai { border-radius: 24px; }

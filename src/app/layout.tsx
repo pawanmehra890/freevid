@@ -3,6 +3,8 @@ import Script from "next/script";
 import "./globals.css";
 import CookieConsent from "@/components/layout/CookieConsent";
 import InstallAppBanner from "@/components/layout/InstallAppBanner";
+import { SeasonalBanner, SeasonalSnow } from "@/components/layout/SeasonalTheme";
+import { seasonalActive } from "@/config/seasonal";
 
 export const viewport: Viewport = {
   themeColor: "#4f46e5",
@@ -104,7 +106,9 @@ export default function RootLayout({
             />
           </noscript>
         )}
+        <SeasonalBanner initial={seasonalActive()} />
         {children}
+        <SeasonalSnow />
         <CookieConsent />
         <InstallAppBanner />
       </body>
