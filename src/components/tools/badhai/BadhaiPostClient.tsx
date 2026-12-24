@@ -32,8 +32,8 @@ export default function BadhaiPostClient() {
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link rel="stylesheet" href={FONTS} />
       <header className="top">
-        <p className="brand">🎄 FreeVid Badhai Post</p>
-        <h1>Apne naam ka festival post banayein</h1>
+        <p className="brand">🎄 FreeVid Badhai Post • Free, bina login</p>
+        <h1>Christmas &amp; New Year 2027 Wishes – Apne Naam Aur Photo Ke Saath</h1>
         <button id="music" className="btn" type="button">Music chalayein</button>
       </header>
 
