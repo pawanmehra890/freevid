@@ -86,6 +86,7 @@ export default function VideoFrameClient() {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [collage, setCollage] = useState<Shot | null>(null);
 
   useEffect(() => {
     if (!toast) return;
@@ -104,6 +105,8 @@ export default function VideoFrameClient() {
     if (!f) return;
     shots.forEach((s) => URL.revokeObjectURL(s.url));
     setShots([]);
+    if (collage) URL.revokeObjectURL(collage.url);
+    setCollage(null);
     setError(null);
     setSize(null);
     setDuration(0);
@@ -233,6 +236,49 @@ export default function VideoFrameClient() {
     }
   }
 
+  /** Joins up to 9 photos into one grid image (2×2 or 3×3) for WhatsApp/Status. Runs only in the browser. */
+  async function makeCollage() {
+    const pick = shots.slice(0, 9);
+    if (pick.length < 2) return;
+    setBusy("Collage ban raha hai…");
+    try {
+      const imgs = await Promise.all(pick.map((s) => createImageBitmap(s.blob)));
+      const cols = pick.length <= 4 ? 2 : 3;
+      const rows = Math.ceil(pick.length / cols);
+      const cellW = cols === 2 ? 720 : 600;
+      const ratio = imgs[0].height / imgs[0].width || 1;
+      const cellH = Math.round(cellW * Math.min(Math.max(ratio, 0.5), 1.8));
+      const gap = 8;
+      const c = document.createElement("canvas");
+      c.width = cols * cellW + (cols + 1) * gap;
+      c.height = rows * cellH + (rows + 1) * gap;
+      const ctx = c.getContext("2d");
+      if (!ctx) throw new Error("no canvas");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      imgs.forEach((img, i) => {
+        const x = gap + (i % cols) * (cellW + gap);
+        const y = gap + Math.floor(i / cols) * (cellH + gap);
+        // object-fit: cover
+        const scale = Math.max(cellW / img.width, cellH / img.height);
+        const sw = cellW / scale;
+        const sh = cellH / scale;
+        ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, cellW, cellH);
+        img.close();
+      });
+      const blob: Blob | null = await new Promise((res) => c.toBlob(res, "image/jpeg", 0.92));
+      if (!blob) throw new Error("no blob");
+      if (collage) URL.revokeObjectURL(collage.url);
+      setCollage({ url: URL.createObjectURL(blob), blob, time: 0, name: `${fileName}-collage.jpg` });
+      setToast("Collage taiyaar 🧩");
+      track("video_photo_collage", { count: pick.length });
+    } catch {
+      setError("Collage nahi ban paaya. Chrome mein try kijiye.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
   function remove(i: number) {
     setShots((list) => {
       URL.revokeObjectURL(list[i].url);
@@ -333,10 +379,34 @@ export default function VideoFrameClient() {
         <section className="rounded-2xl sm:rounded-3xl border border-indigo-200 bg-white p-4 sm:p-6 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-base sm:text-lg font-extrabold text-zinc-900">Aapki photos ({shots.length})</h2>
-            <button type="button" onClick={() => void downloadAll()} className="text-xs font-bold text-indigo-700 hover:underline">
-              ⬇ Sab download karein
-            </button>
+            <span className="flex gap-3">
+              {shots.length >= 2 && (
+                <button type="button" onClick={() => void makeCollage()} disabled={!!busy} className="text-xs font-bold text-amber-700 hover:underline disabled:opacity-60">
+                  🧩 Ek collage banaiye
+                </button>
+              )}
+              <button type="button" onClick={() => void downloadAll()} className="text-xs font-bold text-indigo-700 hover:underline">
+                ⬇ Sab download karein
+              </button>
+            </span>
           </div>
+          {collage && (
+            <figure className="space-y-2 rounded-xl border border-amber-200 bg-amber-50/50 p-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={collage.url} alt="Photos ka collage" className="w-full rounded-lg border border-zinc-200" />
+              <figcaption className="flex items-center justify-between gap-2 text-xs">
+                <span className="text-zinc-600">Pehli {Math.min(shots.length, 9)} photos ek hi photo mein. Status ya DP ke liye.</span>
+                <span className="flex gap-3">
+                  <button type="button" onClick={() => void share(collage)} className="font-bold text-green-700">
+                    Share
+                  </button>
+                  <button type="button" onClick={() => download(collage)} className="font-bold text-indigo-700">
+                    Save
+                  </button>
+                </span>
+              </figcaption>
+            </figure>
+          )}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {shots.map((s, i) => (
               <figure key={s.url} className="space-y-1.5">

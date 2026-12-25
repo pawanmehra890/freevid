@@ -44,6 +44,7 @@ export const HINDI_TOOL_SLUGS = [
   "video-se-photo-kaise-nikale",
   "whatsapp-par-hd-video-kaise-bheje",
   "instagram-reel-caption-kaise-copy-kare",
+  "reel-ko-whatsapp-status-kaise-lagaye",
 ] as const;
 
 export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
@@ -1675,6 +1676,42 @@ export const HINDI_TOOL_ROUTES: Record<string, ToolPageConfig> = {
       title: "Instagram Reel Ka Caption Kaise Copy Kare – Hashtags Samet",
       description: "Instagram Reel ka poora caption, hashtags samet, ek button se copy kijiye. Link paste kijiye, bina app, bina login. Caption saaf notes mein bhi milta hai.",
       canonicalPath: "/hi/instagram-reel-caption-kaise-copy-kare/",
+    },
+  },
+  "reel-ko-whatsapp-status-kaise-lagaye": {
+    slug: "reel-ko-whatsapp-status-kaise-lagaye",
+    platform: "instagram",
+    name: "Reel Ko WhatsApp Status Kaise Lagaye",
+    badge: "Awaaz Ke Saath, Saaf Quality",
+    h1: "Instagram Reel Ko WhatsApp Status Kaise Lagaye – Awaaz Aur Quality Ke Saath",
+    intro: "Koi Reel pasand aayi aur use WhatsApp Status par lagana hai? Instagram se seedha WhatsApp par share karne par aksar sirf link jaata hai, video nahi. Pehle Reel ko phone mein MP4 save kijiye, phir Status par lagaiye. Poora tarika yahan hai.",
+    toolType: "platform-info",
+    capability: "authorized_source_only",
+    inputModes: ["authorized_direct_url"],
+    outputFormats: ["HD MP4", "MP3 Audio"],
+    instructions: [
+      "Instagram mein Reel par Share (paper-plane) dabakar 'Copy link' chuniye.",
+      "freevid.in kholiye, link paste kijiye aur Reel ko MP4 mein phone mein save kijiye.",
+      "WhatsApp → Updates (Status) → camera/pencil ke paas '+' → Gallery se wahi video chuniye, HD chuniye aur bhejiye.",
+    ],
+    guide: [
+      "Instagram ka 'Share to WhatsApp' option Reel ka link bhejta hai, video file nahi. Status par link lagane se dekhne wale ko video wahin nahi chalti, unhe Instagram kholna padta hai. Isliye Reel ko Status par chalti hui video ki tarah lagane ke liye use pehle phone ki Gallery mein MP4 file ki tarah save karna zaroori hai.",
+      "Save karne ke liye Reel ka link copy kijiye aur freevid.in par paste kijiye. Video awaaz ke saath MP4 mein download hoti hai (Android par aam taur par Download folder ya Gallery mein, iPhone par Files app mein, jahan se 'Save Video' karke Photos mein rakh sakte hain). Sirf public Reels hi khulti hain; private account ki Reel link se nahi aati.",
+      "Ab WhatsApp kholiye, Updates (Status) tab mein '+' ya camera dabaiye aur Gallery se video chuniye. WhatsApp ek status mein limited lambai ki video leta hai (app version ke hisaab se lagbhag 30 second se 1 minute). Lambi Reel ho toh WhatsApp use trim karne ka option deta hai ya hisson mein baant deta hai; jo hissa lagana hai wo chuniye. Preview par 'HD' option ho toh use chuniye taaki video kam dhundhli ho. Status 24 ghante baad apne aap hat jaata hai.",
+      "Doosre ki Reel lagate waqt creator ka naam ya @username caption mein likh dijiye, ye achhi aadat hai aur creator ki mehnat ki izzat bhi. Sirf gaana chahiye toh FreeVid se Reel ka MP3 nikaal kar ringtone ya apni video mein laga sakte hain, aur Reel se koi saaf photo chahiye toh Video Se Photo tool video ki asli quality mein photo nikaal deta hai.",
+    ],
+    faqs: [
+      { question: "Instagram se WhatsApp share karne par video kyun nahi jaati?", answer: "Instagram ka share button sirf Reel ka link bhejta hai. Video lagane ke liye pehle Reel ko MP4 mein save kijiye." },
+      { question: "WhatsApp Status par kitni lambi video lag sakti hai?", answer: "Ek status mein limited lambai hi jaati hai (version ke hisaab se lagbhag 30 second se 1 minute). Lambi video ko WhatsApp trim karne deta hai ya hisson mein baant deta hai." },
+      { question: "Status par Reel bina awaaz ke kyun lag rahi hai?", answer: "Check kijiye ki saved video mein awaaz hai aur Status preview mein speaker icon band (mute) na ho. FreeVid Reel ko awaaz ke saath hi deta hai." },
+      { question: "Status par video dhundhli kyun dikhti hai?", answer: "WhatsApp video compress karta hai. Lagate waqt preview par HD option chuniye aur WhatsApp update rakhiye." },
+      { question: "Kya iske liye koi app chahiye?", answer: "Nahi. FreeVid phone ke browser mein chalta hai, bina login aur bina app ke." },
+    ],
+    relatedTools: ["instagram-reels-downloader", "instagram-reels-audio-downloader", "instagram-downloader"],
+    metadata: {
+      title: "Reel Ko WhatsApp Status Kaise Lagaye – Awaaz Ke Saath",
+      description: "Instagram Reel ko WhatsApp Status par video ki tarah lagaiye, sirf link nahi. Reel MP4 mein save karke Status par lagane ka aasaan tarika, Android aur iPhone dono.",
+      canonicalPath: "/hi/reel-ko-whatsapp-status-kaise-lagaye/",
     },
   },
 };
